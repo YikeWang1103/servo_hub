@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<JScopeProject>
+    <FileVersion major="1" minor="1" />
+    <Project>
+        <Configuration>
+            <JLink>
+                <Options Connection="1" IsRTTSession="0" IsRTTWithTimeStamp="0" SamplingPeriod="100" SerialNo="0" JTAG_IRPre="0" JTAG_DRPre="0" IP="" TargetDevice="STM32G474VE" TargetInterface="SWD" InterfaceSpeed="4000" />
+            </JLink>
+            <ElfFile Name="D:\class\servo_hub\embedded_project\STM32G474VET6\STM32G474VET6\MDK-ARM\STM32G474VET6\STM32G474VET6.axf" />
+            <Scope>
+                <Options TimeResolutionUs="1000000" />
+            </Scope>
+        </Configuration>
+        <Windows>
+            <Graph Show="1" />
+            <Watch Show="1" />
+        </Windows>
+        <SelectedSymbols>
+            <Symbol>
+                <Options Name="idq_tar_A[1]" Address="0x200000F0" Type="float" TypeID="1" Size="4" GraphColorRed="255" GraphColorGreen="0" GraphColorBlue="0" YMinSampled="0" YMaxSampled="1" YAvgSampled="0.0065325" Offset="4" ShowInGraph="1" YOffset="0" IsAutoConfig="0" YResolution="1" MaxValue="-2147483648" File="D:\class\servo_hub\embedded_project\STM32G474VET6\STM32G474VET6\MDK-ARM/../../../../simulink_code_gen\current_loop_ctl.c" DrawStyle="0" NameWithParents="_rt_U.idq_tar_A[1]" />
+            </Symbol>
+            <Symbol>
+                <Options Name="idq_now_A[1]" Address="0x200000E8" Type="float" TypeID="1" Size="4" GraphColorRed="0" GraphColorGreen="0" GraphColorBlue="255" YMinSampled="-0.371613" YMaxSampled="1.47586" YAvgSampled="0.00162684" Offset="8" ShowInGraph="1" YOffset="0" IsAutoConfig="0" YResolution="1" MaxValue="-2147483648" File="D:\class\servo_hub\embedded_project\STM32G474VET6\STM32G474VET6\MDK-ARM/../../../../simulink_code_gen\current_loop_ctl.c" DrawStyle="0" NameWithParents="_rt_Y.idq_now_A[1]" />
+            </Symbol>
+        </SelectedSymbols>
+    </Project>
+</JScopeProject>

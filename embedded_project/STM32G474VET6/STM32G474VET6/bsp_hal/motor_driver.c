@@ -1,0 +1,164 @@
+#include "motor_driver.h"
+#include "current_loop_ctl.h"
+#include "arm_math.h"
+
+
+//转换因子用户定义
+#define CURRENT_SAMP_ADC_K (0.0067138671875F)   // 电流采样 ADC 转化系数  12bitADC  采样电阻  0.02Ω  放大系数 6倍   3.3/4096/(6*0.02)
+uint32_t kCurrentSampAdcMean[3] = {1495, 1495, 1495};  //ADC中心偏移值  可调可校准  在 PWM 使能状态 相间电压实际都为0V时候，校准该值
+
+#define pwm_FRQ (20000)
+#define PWM_ARR_HALF (4250)
+#define PWM_K (354.1667f)   //PWM 占空比 和 实际电压转化系数  母线电压  24V  对应  PWM 占空比 8500  PWM_K = 4250 /  24V 
+
+uint32_t kEncoderRes = 4000;  //编码器分辨率 一圈多少脉冲
+float kEncoderResInv = 2.5000e-04f;  //编码器分辨率倒数
+
+float kMotorPn = 4.0f;  //电机极对数
+
+
+typedef struct 
+{
+    float vbus;
+    float iabc_now_A[3];
+    float uabc_tar_V[3];
+    float uabc_tar_com_V[3];  //死区补偿后的电压
+    uint32_t encoder_cnt;
+    int64_t encoder_sum;
+    uint32_t hall_state;
+    float elec_angle_bias;  // 电角度偏移值 0~2pi
+    uint8_t elec_angle_bias_cal;  //电角度偏移值校准标志位 0未校准  1校准完成
+}MotorDriver;
+
+
+MotorDriver kMotorDriver;
+
+//用户接口注册函数接口
+void MotorDriverInit(void)
+{
+    kMotorDriver.elec_angle_bias_cal = 0;  //校准完成 为 1
+    kMotorDriver.elec_angle_bias = 0.0f;
+     current_loop_ctl_initialize();
+    _rt_U.i_noise_A = 0.0134f; //实测得到   
+    _rt_U.comp_du_V = 0.08f;   //实测得到   
+}
+
+void MotorDriverVbusUpdata(void)
+{
+     kMotorDriver.vbus = 24.0f;
+}
+
+void MotorDriverIabcUpdata(void)
+{
+    kMotorDriver.iabc_now_A[0] = (float)(int32_t)(hadc1.Instance->JDR1 - kCurrentSampAdcMean[0]) * CURRENT_SAMP_ADC_K;
+    kMotorDriver.iabc_now_A[1] = (float)(int32_t)(hadc2.Instance->JDR1 - kCurrentSampAdcMean[1]) * CURRENT_SAMP_ADC_K;
+    kMotorDriver.iabc_now_A[2] = - kMotorDriver.iabc_now_A[0] - kMotorDriver.iabc_now_A[1];
+}
+
+void MotorDriverUabcOutput(void)
+{
+		uint32_t uabc_tar[3] = {0};
+
+        for (uint8_t i = 0; i < 3; i++)
+        {
+            uabc_tar[i] = kMotorDriver.uabc_tar_com_V[i] * PWM_K + PWM_ARR_HALF;
+            if (uabc_tar[i] > htim1.Instance->ARR)
+            {
+                uabc_tar[i] = htim1.Instance->ARR;
+            }
+        }
+
+		htim1.Instance->CCR1 = uabc_tar[0];   //更新目标电压
+		htim1.Instance->CCR2 = uabc_tar[1];
+		htim1.Instance->CCR3 = uabc_tar[2]; 
+
+}
+
+void MotorDriverEncoderUpdata(void)
+{
+    kMotorDriver.encoder_cnt = htim3.Instance->CNT;
+    
+    //kMotorDriver.encoder_sum = 0;  TODO 计算编码器累计值
+}
+
+void MotorDriverHallStateUpdata(void)
+{
+    //hall_state   TODO
+}
+
+
+//电流环中断处理函数  ADC注入采集完成中断回调函数
+void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+    volatile static uint8_t adc1_jeoc_flag = 0;
+    volatile static uint8_t adc2_jeoc_flag = 0;
+    static uint32_t elec_angle_bias_cal_cnt = 0;
+
+
+    if(hadc->Instance == ADC1) 
+    {
+         adc1_jeoc_flag++;
+    }
+
+    if(hadc->Instance == ADC2) 
+    {
+         adc2_jeoc_flag++;
+    }
+	
+	if (adc1_jeoc_flag >= 1  && adc2_jeoc_flag >= 1)
+    {
+        if (adc1_jeoc_flag >= 2 || adc2_jeoc_flag >= 2)
+        {
+            /* code */ //中断执行错误
+            __NOP();
+            __NOP();
+            __NOP();
+        }
+        
+        adc1_jeoc_flag = 0;
+        adc2_jeoc_flag = 0;
+
+        MotorDriverVbusUpdata();
+        MotorDriverIabcUpdata();
+    	MotorDriverEncoderUpdata();
+						
+        //FOC  
+		
+		//input
+		_rt_U.iabc_now_A[0] = kMotorDriver.iabc_now_A[0];
+        _rt_U.iabc_now_A[1] = kMotorDriver.iabc_now_A[1];
+        _rt_U.iabc_now_A[2] = kMotorDriver.iabc_now_A[2];
+
+        if (kMotorDriver.elec_angle_bias_cal == 0)
+        {
+            _rt_U.idq_tar_A[0] = 3.0f;
+            _rt_U.idq_tar_A[1] = 0.0f;
+            _rt_U.elec_theta_rad = 0.0f;  
+              //持续2s
+            if (elec_angle_bias_cal_cnt++ >= 40000)
+            {
+                  //计算电角度偏移值
+                kMotorDriver.elec_angle_bias = (float)(kMotorDriver.encoder_cnt) * kEncoderResInv * kMotorPn * 2.0f * PI;
+  				_rt_U.idq_tar_A[0] = 0.0f;
+  				_rt_U.idq_tar_A[1] = 0.0f;
+                kMotorDriver.elec_angle_bias_cal = 1; //校准完成
+            }
+        }
+        else
+        {
+            _rt_U.elec_theta_rad = ((float)(kMotorDriver.encoder_cnt) * kEncoderResInv * kMotorPn * 2.0f * PI - kMotorDriver.elec_angle_bias);  // 1/4000*4
+        }
+             
+		current_loop_ctl_step1();
+		
+		//output
+        kMotorDriver.uabc_tar_com_V[0] = _rt_Y.uabc_tar_comp_V[0];
+		kMotorDriver.uabc_tar_com_V[1] = _rt_Y.uabc_tar_comp_V[1];
+        kMotorDriver.uabc_tar_com_V[2] = _rt_Y.uabc_tar_comp_V[2];
+
+
+        MotorDriverUabcOutput();
+    }  
+}
+
+

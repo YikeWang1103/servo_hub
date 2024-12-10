@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "motor_driver.h": "c",
+        "main.h": "c",
+        "rtwtypes.h": "c",
+        "deadband_comp.h": "c"
+    }
+}
