@@ -30,3 +30,4 @@ codegen/
 # Octave session info
 octave-workspace
 /simulink_project/sldv_output
+/simulink_project/code_gen
