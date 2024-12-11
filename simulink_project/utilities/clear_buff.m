@@ -1,3 +1,11 @@
+cd ..\simulink_code_gen
+
+delete('*.c');
+delete('*.cpp');
+delete('*.h');
+delete('*.hpp');
+
+cd ..\simulink_project;
 
 cd work\cache\;
 
