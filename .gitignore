@@ -31,3 +31,4 @@ codegen/
 octave-workspace
 /simulink_project/sldv_output
 /simulink_project/code_gen
+/embedded_project/uservo_6.1.16_mbd

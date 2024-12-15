@@ -1,0 +1,189 @@
+clc;close all;
+
+%% 更新工程配置参数
+project_config_updata;
+
+%% 初始化固定参数
+nx = 2;  %电气辨识模型固定二阶
+T_unit = 0.001;  %离线波形采集的时间单位是ms
+V_uint = 0.001;  %离线波形采集的电压单位是mV
+A_uint = 0.001;  %离线波形采集的电流单位是mA
+
+if pc.disp_figure == 0
+    figure('Visible', 'off');
+end
+
+%% 搜索匹配文件
+% 指定要搜索的文件名前缀
+prefix = 'elec_id_data';
+extension = '.csv';
+% 获取当前目录中的所有文件
+files = dir();
+
+% 初始化一个空的 cell 数组来存储符合条件的文件名
+matchingFiles = {};
+
+% 遍历文件列表并找出匹配的文件
+for i = 1:length(files)
+    fileName = files(i).name;
+    % 检查文件名是否以指定前缀开头并且是 .csv 文件
+    if startsWith(fileName, prefix) && endsWith(fileName, extension)
+        matchingFiles{end + 1} = fileName;  
+    end
+end
+filename = matchingFiles{1}; % 替换为你的CSV文件名  
+
+% 显示匹配的文件
+disp('匹配的文件:');
+disp(matchingFiles);
+
+
+%% 瀵煎叆杈ㄨ瘑鏁版嵁
+subplot(2,2,1);
+
+%% 导入辨识数据
+data = readmatrix(filename);
+tr = data(:,1) * T_unit;
+ur = data(:,2) * V_uint;
+yr = data(:,3) * A_uint;
+
+% 去掉第一个采样点 因为离线波形数据第一个采样点可能异常
+t = tr(2:end);
+u = ur(2:end);
+y = yr(2:end);
+
+if pc.disp_figure == 1
+    plot(t,u,t,y);
+    legend('input u','response y');
+    title('System input and output raw data');
+    grid on;
+end
+
+
+%% 辨识系统模型，辨识模型输出和实际模型输出对比
+subplot(2,2,2);
+% Create object for time series data
+estimationData = iddata(y, u, pc.ts_s);
+
+% 设定传递函数模型的阶数 
+num_poles = nx;
+num_zeros = 0;
+
+orders = [num_poles', num_zeros'];
+
+models = cell(size(orders, 1), 1);
+fit_percents = zeros(size(orders, 1), 1);
+
+for i = 1:size(orders, 1)
+    % 创建传递函数模型
+    model = tfest(estimationData, orders(i, 1), orders(i, 2));
+    models{i} = model;
+    
+    % 估算模型的拟合度
+    fit_percents(i) = model.Report.Fit.FitPercent;
+end
+
+% 使用最高匹配度模型
+[~, best_index] = max(fit_percents);
+
+best_model = models{best_index};
+
+% 鏄剧ず鍖归厤搴︽渶楂樼殑妯″瀷
+% 显示匹配度最高的模型
+disp('匹配度最高的传递函数模型为:');
+disp(best_model);
+disp(['拟合度: ', num2str(fit_percents(best_index)), '%']);
+
+compare(estimationData, best_model);
+
+% 归一化分子
+G_normalized = tf_zeros(best_model);
+display(G_normalized);
+
+if nx == 2  % 如果是2阶传递函数拟合
+    % 对二阶传递函数分解
+    ZH = tf_div(G_normalized);
+    H1 = ZH(1);
+    H2 = ZH(2);
+    display(H1);
+    display(H2);
+
+    %选择时间常数更大的传递函数
+    [num1, den1] = tfdata(H1, 'v');     % 获取原始分子和分母系数
+    tt1 = den1(1) / den1(2);
+    
+    [num2, den2] = tfdata(H2, 'v');     % 获取原始分子和分母系数
+    tt2 = den2(1) / den2(2);
+    
+    if tt1 < tt2
+        disp('H2 is RL tf');
+        HRL = H2;  %H2为 电阻电感传递函数
+    else
+        disp('H1 is RL tf');
+        HRL = H1;  %H1为 电阻电感传递函数
+    end
+
+else
+    HRL = G_normalized;
+end
+
+ 
+%% 计算相间电阻电感
+% PMSM  R_p2p = 2 * Rs  motor_type == 1
+% DC coil  R_p2p = Rs  motor_type == 2
+[num_rl, den_rl] = tfdata(HRL, 'v');     % 鑾峰彇鍘熷鍒嗗瓙鍜屽垎姣嶇郴鏁?
+if pc.motor_type == 1  
+    L_p2p = den_rl(1) * 2;
+    R_p2p = den_rl(2) * 2;
+elseif pc.motor_type == 2
+    L_p2p = den_rl(1);
+    R_p2p = den_rl(2);
+end
+
+display(L_p2p);
+display(R_p2p);
+
+
+%% 辨识模型转化为离散模型和原始模型对比伯德图
+subplot(2,2,3);
+% Convert model from continuous to discrete time
+sys_d = c2d(G_normalized, pc.ts_s);
+
+% Visualize the results
+if pc.disp_figure == 1
+    bodeplot(G_normalized, sys_d);
+    legend('Original Model','Converted Model');
+    grid on;    
+end
+
+
+%% 阶跃响应 离散模型和辨识连续模型对比
+subplot(2,2,4);
+if pc.disp_figure == 1
+    step(G_normalized, sys_d);
+    legend('identified model sys_id','discretized model sys_d');
+    grid on;
+end
+
+
+%% 定义日志文件名
+logFileName = 'logfile.txt';
+
+% 记录日志信息
+% 错误处理
+if max(fit_percents) < pc.elec_id_fit_percent 
+    logMessage(logFileName, 'L_p2p is Error');
+    logMessage(logFileName, 'R_p2p is Error');
+elseif L_p2p <= 0 || R_p2p <= 0
+    logMessage(logFileName, 'L_p2p is Error');
+    logMessage(logFileName, 'R_p2p is Error');
+else
+    logMessage(logFileName, ['L_p2p is ',num2str(L_p2p),' H']);
+    logMessage(logFileName, ['R_p2p is ',num2str(R_p2p),' Ω']);
+end  
+
+%% 对PI参数进行整定
+% figure;
+% pc.current_ctl_bw_tar_rad_s = 0.35 / (pc.iq_ctl_dt_s * 4) * 2 * pi;  %参考带宽计算公式
+% pid_turn_auto(G_normalized, pc.current_ctl_bw_tar_rad_s);
+
