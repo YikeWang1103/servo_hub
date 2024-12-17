@@ -32,3 +32,5 @@ octave-workspace
 /simulink_project/sldv_output
 /simulink_project/code_gen
 /embedded_project/uservo_6.1.16_mbd
+/simulink_project/ext/mec_sys_id/mec_sys_id
+/simulink_project/ext/elec_sys_id/elec_sys_id
