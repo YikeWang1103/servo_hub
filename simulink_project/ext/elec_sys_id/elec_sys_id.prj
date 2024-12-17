@@ -82,7 +82,6 @@
     <fileset.resources />
     <fileset.package />
     <fileset.depfun>
-      <file>${PROJECT_ROOT}\project_config.json</file>
       <file>D:\class\servo_hub\simulink_project\utilities\logMessage.m</file>
       <file>D:\class\servo_hub\simulink_project\utilities\project_config_updata.m</file>
       <file>D:\class\servo_hub\simulink_project\utilities\tf_div.m</file>

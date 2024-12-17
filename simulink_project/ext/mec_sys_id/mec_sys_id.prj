@@ -9,7 +9,7 @@
     <param.company />
     <param.summary />
     <param.description />
-    <param.screenshot>${PROJECT_ROOT}\加载启动.gif</param.screenshot>
+    <param.screenshot />
     <param.guid />
     <param.installpath.string>\mec_sys_id\</param.installpath.string>
     <param.installpath.combo>option.installpath.programfiles</param.installpath.combo>
@@ -50,6 +50,7 @@
       <param.company />
       <param.summary />
       <param.description />
+      <param.screenshot />
       <param.guid />
       <param.installpath.string />
       <param.installpath.combo />
@@ -80,7 +81,6 @@
     <fileset.resources />
     <fileset.package />
     <fileset.depfun>
-      <file>${PROJECT_ROOT}\project_config.json</file>
       <file>D:\class\servo_hub\simulink_project\utilities\logMessage.m</file>
       <file>D:\class\servo_hub\simulink_project\utilities\project_config_updata.m</file>
       <file>D:\class\servo_hub\simulink_project\utilities\tf_div.m</file>
