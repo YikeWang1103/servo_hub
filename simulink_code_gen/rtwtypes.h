@@ -5,11 +5,11 @@
  *
  * File: rtwtypes.h
  *
- * Code generated for Simulink model 'mec_id_chirp'.
+ * Code generated for Simulink model 'pos_speed_ctl_loop'.
  *
- * Model version                  : 2.589
+ * Model version                  : 2.777
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Sun Dec 15 21:14:47 2024
+ * C/C++ source code generated on : Tue Dec 17 18:39:09 2024
  */
 
 #ifndef RTWTYPES_H

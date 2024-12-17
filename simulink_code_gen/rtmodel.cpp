@@ -5,11 +5,11 @@
  *
  * File: rtmodel.c
  *
- * Code generated for Simulink model 'mec_id_chirp'.
+ * Code generated for Simulink model 'pos_speed_ctl_loop'.
  *
- * Model version                  : 2.589
+ * Model version                  : 2.777
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Sun Dec 15 21:14:47 2024
+ * C/C++ source code generated on : Tue Dec 17 18:39:09 2024
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -22,16 +22,16 @@
 #include "rtmodel.h"
 
 /* Use this function only if you need to maintain compatibility with an existing static main program. */
-void mec_id_chirp_step(int_T tid)
+void pos_speed_ctl_loop_step(int_T tid)
 {
     switch (tid)
     {
       case 0 :
-        mec_id_chirp_step0();
+        pos_speed_ctl_loop_step0();
         break;
 
       case 1 :
-        mec_id_chirp_step1();
+        pos_speed_ctl_loop_step1();
         break;
 
       default :

@@ -5,11 +5,11 @@
  *
  * File: rtmodel.h
  *
- * Code generated for Simulink model 'mec_id_chirp'.
+ * Code generated for Simulink model 'pos_speed_ctl_loop'.
  *
- * Model version                  : 2.589
+ * Model version                  : 2.777
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Sun Dec 15 21:14:47 2024
+ * C/C++ source code generated on : Tue Dec 17 18:39:09 2024
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -21,7 +21,7 @@
 
 #ifndef RTW_HEADER_rtmodel_h_
 #define RTW_HEADER_rtmodel_h_
-#include "mec_id_chirp.h"
+#include "pos_speed_ctl_loop.h"
 
 /* Macros generated for backwards compatibility  */
 #ifndef rtmGetStopRequested
@@ -30,7 +30,7 @@
 
 /* Model wrapper function */
 /* Use this function only if you need to maintain compatibility with an existing static main program. */
-extern void mec_id_chirp_step(int_T tid);
+extern void pos_speed_ctl_loop_step(int_T tid);
 
 #endif                                 /* RTW_HEADER_rtmodel_h_ */
 
