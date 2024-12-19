@@ -5,11 +5,11 @@
  *
  * File: rtwtypes.h
  *
- * Code generated for Simulink model 'pos_speed_ctl_loop'.
+ * Code generated for Simulink model 'current_ctl_pi'.
  *
- * Model version                  : 2.777
+ * Model version                  : 2.95
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Tue Dec 17 18:39:09 2024
+ * C/C++ source code generated on : Thu Dec 19 18:07:05 2024
  */
 
 #ifndef RTWTYPES_H

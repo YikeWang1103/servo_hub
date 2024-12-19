@@ -619,8 +619,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\..\..\simulink_code_gen\current_ctl_pi_pre.c</PathWithFileName>
-      <FilenameWithoutPath>current_ctl_pi_pre.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\deadband_comp.c</PathWithFileName>
+      <FilenameWithoutPath>deadband_comp.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -631,8 +631,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\..\..\simulink_code_gen\current_loop_ctl.c</PathWithFileName>
-      <FilenameWithoutPath>current_loop_ctl.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\rtmodel.c</PathWithFileName>
+      <FilenameWithoutPath>rtmodel.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -643,8 +643,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\..\..\simulink_code_gen\deadband_comp.c</PathWithFileName>
-      <FilenameWithoutPath>deadband_comp.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\current_ctl_loop.c</PathWithFileName>
+      <FilenameWithoutPath>current_ctl_loop.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -655,8 +655,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\..\..\simulink_code_gen\rtmodel.c</PathWithFileName>
-      <FilenameWithoutPath>rtmodel.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\current_ctl_pi.c</PathWithFileName>
+      <FilenameWithoutPath>current_ctl_pi.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

@@ -48,9 +48,9 @@ ur = data(:,2) * V_uint;
 yr = data(:,3) * A_uint;
 
 % 去掉第一个采样点 因为离线波形数据第一个采样点可能异常
-t = tr(2:end);
-u = ur(2:end);
-y = yr(2:end);
+t = tr(3:end);
+u = ur(3:end);
+y = yr(3:end)-yr(1);
 
 if pc.disp_figure == 1
     plot(t,u,t,y);

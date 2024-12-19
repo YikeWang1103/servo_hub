@@ -58,7 +58,7 @@ u = ur(3:end) * pc.kt_NM_A;  %当前电流信号 A
 
 pos_red = (yr - yr(1)) / pc.enc_line_p_n * 2*pi;  %转化为位置单位  rad
 
-pos_red_sgo = sgolayfilt(pos_red, 3, 7);  %多项式拟合
+pos_red_sgo = sgolayfilt(pos_red, 3, 11);  %多项式拟合
 dify = (pos_red_sgo(3:end) - pos_red_sgo(1:end-2)) / (2 * pc.ts_s); % 中心差分方法, 这将减少两个点的长度
 
 

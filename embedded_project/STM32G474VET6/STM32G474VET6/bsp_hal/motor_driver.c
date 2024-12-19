@@ -1,5 +1,5 @@
 #include "motor_driver.h"
-#include "current_loop_ctl.h"
+#include "current_ctl_loop.h"
 #include "arm_math.h"
 
 
@@ -38,7 +38,7 @@ void MotorDriverInit(void)
 {
     kMotorDriver.elec_angle_bias_cal = 0;  //校准完成 为 1
     kMotorDriver.elec_angle_bias = 0.0f;
-     current_loop_ctl_initialize();
+     current_ctl_loop_initialize();
     _rt_U.i_noise_A = 0.0134f; //实测得到   
     _rt_U.comp_du_V = 0.08f;   //实测得到   
 }
@@ -149,7 +149,7 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
             _rt_U.elec_theta_rad = ((float)(kMotorDriver.encoder_cnt) * kEncoderResInv * kMotorPn * 2.0f * PI - kMotorDriver.elec_angle_bias);  // 1/4000*4
         }
              
-		current_loop_ctl_step1();
+		current_ctl_loop_step1();
 		
 		//output
         kMotorDriver.uabc_tar_com_V[0] = _rt_Y.uabc_tar_comp_V[0];
