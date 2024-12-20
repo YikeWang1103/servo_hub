@@ -59,14 +59,30 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define EN_Pin GPIO_PIN_13
-#define EN_GPIO_Port GPIOC
+#define PM1_CTRL_SD_Pin GPIO_PIN_13
+#define PM1_CTRL_SD_GPIO_Port GPIOC
 #define BEEP_Pin GPIO_PIN_10
 #define BEEP_GPIO_Port GPIOF
-#define IU_Pin GPIO_PIN_1
-#define IU_GPIO_Port GPIOC
-#define IV_Pin GPIO_PIN_2
-#define IV_GPIO_Port GPIOC
+#define PM1_AMPU_Pin GPIO_PIN_1
+#define PM1_AMPU_GPIO_Port GPIOC
+#define PM1_AMPV_Pin GPIO_PIN_2
+#define PM1_AMPV_GPIO_Port GPIOC
+#define PM1_ENCA_Pin GPIO_PIN_6
+#define PM1_ENCA_GPIO_Port GPIOA
+#define PM1_ENCB_Pin GPIO_PIN_7
+#define PM1_ENCB_GPIO_Port GPIOA
+#define PM1_PWM_UL_Pin GPIO_PIN_13
+#define PM1_PWM_UL_GPIO_Port GPIOB
+#define PM1_PWM_VL_Pin GPIO_PIN_14
+#define PM1_PWM_VL_GPIO_Port GPIOB
+#define PM1_PWM_WL_Pin GPIO_PIN_15
+#define PM1_PWM_WL_GPIO_Port GPIOB
+#define PM1_PWM_UH_Pin GPIO_PIN_8
+#define PM1_PWM_UH_GPIO_Port GPIOA
+#define PM1_PWM_VH_Pin GPIO_PIN_9
+#define PM1_PWM_VH_GPIO_Port GPIOA
+#define PM1_PWM_WH_Pin GPIO_PIN_10
+#define PM1_PWM_WH_GPIO_Port GPIOA
 #define LED0_Pin GPIO_PIN_0
 #define LED0_GPIO_Port GPIOE
 #define LED1_Pin GPIO_PIN_1
