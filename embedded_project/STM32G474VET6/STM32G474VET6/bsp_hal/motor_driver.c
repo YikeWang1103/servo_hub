@@ -7,7 +7,7 @@
 #define CURRENT_SAMP_ADC_K (0.0067138671875F)   // 电流采样 ADC 转化系数  12bitADC  采样电阻  0.02Ω  放大系数 6倍   3.3/4096/(6*0.02)
 uint32_t kCurrentSampAdcMean[3] = {1495, 1495, 1495};  //ADC中心偏移值  可调可校准  在 PWM 使能状态 相间电压实际都为0V时候，校准该值
 
-#define pwm_FRQ (20000)
+#define pwm_FRQ (20000) 
 #define PWM_ARR_HALF (4250)
 #define PWM_K (354.1667f)   //PWM 占空比 和 实际电压转化系数  母线电压  24V  对应  PWM 占空比 8500  PWM_K = 4250 /  24V 
 
@@ -20,13 +20,13 @@ float kMotorPn = 4.0f;  //电机极对数
 typedef struct 
 {
     float vbus;
-    float iabc_now_A[3];
-    float uabc_tar_V[3];
-    float uabc_tar_com_V[3];  //死区补偿后的电压
-    uint32_t encoder_cnt;
-    int64_t encoder_sum;
-    uint32_t hall_state;
-    float elec_angle_bias;  // 电角度偏移值 0~2pi
+    float iabc_now_A[3];        //三相实际电流
+    float uabc_tar_V[3];        //三相目标电压
+    float uabc_tar_com_V[3];    //死区补偿后的电压
+    uint32_t encoder_cnt;       //编码器计数值
+    int64_t encoder_sum;        //编码器累计值
+    uint32_t hall_state;        //霍尔状态
+    float elec_angle_bias;      // 电角度偏移值 0~2pi
     uint8_t elec_angle_bias_cal;  //电角度偏移值校准标志位 0未校准  1校准完成
 }MotorDriver;
 
@@ -160,5 +160,3 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
         MotorDriverUabcOutput();
     }  
 }
-
-

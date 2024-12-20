@@ -100,30 +100,22 @@ int main(void)
   MX_TIM1_Init();
   MX_ADC2_Init();
   /* USER CODE BEGIN 2 */
+  MotorDriverInit();
 
 	HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL); 
-	
-//	HAL_ADCEx_InjectedStart(&hadc1);
-//	HAL_ADCEx_InjectedStart(&hadc2);
-  HAL_ADCEx_InjectedStart_IT(&hadc1);
-	HAL_ADCEx_InjectedStart_IT(&hadc2);
-//	__HAL_ADC_ENABLE_IT(&hadc1, ADC_IT_JEOC);
-//	__HAL_ADC_ENABLE_IT(&hadc2, ADC_IT_JEOC);
-	
-	
+
 	HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
 	HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_1); 
 	HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
 	HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_2); 
 	HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
 	HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_3); 
-	
-	
-  MotorDriverInit();
-
-	HAL_Delay(500);
-	
+  
+	HAL_Delay(1);
 	HAL_GPIO_WritePin(EN_GPIO_Port, EN_Pin, GPIO_PIN_SET);
+  HAL_Delay(1); 
+  HAL_ADCEx_InjectedStart_IT(&hadc1);
+	HAL_ADCEx_InjectedStart_IT(&hadc2);
 
   /* USER CODE END 2 */
 

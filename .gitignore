@@ -35,3 +35,5 @@ octave-workspace
 /simulink_project/ext/mec_sys_id/mec_sys_id
 /simulink_project/ext/elec_sys_id/elec_sys_id
 /embedded_project/uservo_test
+/embedded_project/STM32G474VET6/STM32G474VET6/.vscode
+/embedded_project/STM32G474VET6/STM32G474VET6/MDK-ARM/.vscode

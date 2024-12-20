@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'current_ctl_pi'.
  *
- * Model version                  : 2.95
+ * Model version                  : 2.96
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Thu Dec 19 18:07:05 2024
+ * C/C++ source code generated on : Thu Dec 19 19:35:52 2024
  */
 
 #ifndef RTWTYPES_H
