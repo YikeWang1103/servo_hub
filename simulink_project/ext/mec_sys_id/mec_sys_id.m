@@ -8,6 +8,7 @@ project_config_updata;
 %% 配置参数读取
 search_max_nx = 8; %辨识对象阶数 搜索最大阶数 固定阶数
 T_unit = 0.001;  %离线波形采集的时间单位是ms
+end_frq_hz = 1000;
 
 if pc.disp_figure  == 0
     figure('Visible', 'off');
@@ -58,13 +59,18 @@ u = ur(3:end) * pc.kt_NM_A;  %当前电流信号 A
 
 pos_red = (yr - yr(1)) / pc.enc_line_p_n * 2*pi;  %转化为位置单位  rad
 
-pos_red_sgo = sgolayfilt(pos_red, 3, 11);  %多项式拟合
+fit_point_num = 1 / end_frq_hz / pc.ts_s;
+
+%将fit_point_num  设置为奇数
+if mod(fit_point_num, 2) == 0
+     fit_point_num = fit_point_num + 1; 
+end
+if fit_point_num < 5
+    fit_point_num = 5;
+end
+
+pos_red_sgo = sgolayfilt(pos_red, 3, fit_point_num);  %多项式拟合
 dify = (pos_red_sgo(3:end) - pos_red_sgo(1:end-2)) / (2 * pc.ts_s); % 中心差分方法, 这将减少两个点的长度
-
-
-% t = tr(2:end);  
-% u = ur(2:end);  %当前电流信号 A
-% dify = diff(pos_red);
 
 y = dify;
 
@@ -199,6 +205,3 @@ end
 
 % % %% 将辨识的传递函数 导入到simulink 模型
 % set_motor_tf;
-
-
-
