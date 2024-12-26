@@ -8,7 +8,7 @@ project_config_updata;
 %% 配置参数读取
 search_max_nx = 8; %辨识对象阶数 搜索最大阶数 固定阶数
 T_unit = 0.001;  %离线波形采集的时间单位是ms
-end_frq_hz = 1000;
+end_frq_hz = 50;
 
 if pc.disp_figure  == 0
     figure('Visible', 'off');
@@ -136,9 +136,10 @@ G_normalized = best_model;
 display(G_normalized);
 
 
-%% 计算系统带宽
-bw = bandwidth(G_normalized);
-disp(['Bandwidth: ', num2str(bw), ' Hz']);
+% %% 计算系统带宽
+% bw = bandwidth(G_normalized)/2/pi;
+% 
+% disp(['Bandwidth: ', num2str(bw), ' Hz']);
 
 
 %% 辨识模型转化为离散模型和原始模型对比伯德图
@@ -199,6 +200,8 @@ if best_index == 1
     logMessage(logFileName, ['J is ',num2str(J),' kg*m^2']);
     logMessage(logFileName, ['B is ',num2str(B),' N*m/(rad/s)']);
 end
+
+filter_parameter_tune();
 
 %% 返回工程路径
 % cd('..\');
