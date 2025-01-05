@@ -5,11 +5,11 @@
  *
  * File: rtmodel.h
  *
- * Code generated for Simulink model 'current_ctl_loop'.
+ * Code generated for Simulink model 'sys_id'.
  *
- * Model version                  : 1.56
+ * Model version                  : 2.601
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Thu Dec 19 19:35:58 2024
+ * C/C++ source code generated on : Sun Jan  5 16:32:04 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -21,16 +21,24 @@
 
 #ifndef RTW_HEADER_rtmodel_h_
 #define RTW_HEADER_rtmodel_h_
-#include "current_ctl_loop.h"
+#include "sys_id.h"
 
 /* Macros generated for backwards compatibility  */
+#ifndef rtmGetErrorStatus
+#define rtmGetErrorStatus(rtm)         ((void*) 0)
+#endif
+
+#ifndef rtmSetErrorStatus
+#define rtmSetErrorStatus(rtm, val)    ((void) 0)
+#endif
+
 #ifndef rtmGetStopRequested
 #define rtmGetStopRequested(rtm)       ((void*) 0)
 #endif
 
 /* Model wrapper function */
 /* Use this function only if you need to maintain compatibility with an existing static main program. */
-extern void current_ctl_loop_step(int_T tid);
+extern void sys_id_step(int_T tid);
 
 #endif                                 /* RTW_HEADER_rtmodel_h_ */
 

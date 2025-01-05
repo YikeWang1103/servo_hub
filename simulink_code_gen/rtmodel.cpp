@@ -5,11 +5,11 @@
  *
  * File: rtmodel.c
  *
- * Code generated for Simulink model 'current_ctl_loop'.
+ * Code generated for Simulink model 'sys_id'.
  *
- * Model version                  : 1.56
+ * Model version                  : 2.601
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Thu Dec 19 19:35:58 2024
+ * C/C++ source code generated on : Sun Jan  5 16:32:04 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -22,16 +22,16 @@
 #include "rtmodel.h"
 
 /* Use this function only if you need to maintain compatibility with an existing static main program. */
-void current_ctl_loop_step(int_T tid)
+void sys_id_step(int_T tid)
 {
     switch (tid)
     {
       case 0 :
-        current_ctl_loop_step0();
+        sys_id_step0();
         break;
 
       case 1 :
-        current_ctl_loop_step1();
+        sys_id_step1();
         break;
 
       default :

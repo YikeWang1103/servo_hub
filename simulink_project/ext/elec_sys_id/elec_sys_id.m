@@ -131,7 +131,7 @@ end
 %% 计算相间电阻电感
 % PMSM  R_p2p = 2 * Rs  motor_type == 1
 % DC coil  R_p2p = Rs  motor_type == 2
-[num_rl, den_rl] = tfdata(HRL, 'v');     % 鑾峰彇鍘熷鍒嗗瓙鍜屽垎姣嶇郴鏁?
+[num_rl, den_rl] = tfdata(HRL, 'v');      
 if pc.motor_type == 1  
     L_p2p = den_rl(1) * 2;
     R_p2p = den_rl(2) * 2;
@@ -165,7 +165,14 @@ if pc.disp_figure == 1
     grid on;
 end
 
-
+%% 对PI参数进行整定  根据辨识的二阶系统进行参数整定 
+% figure;
+current_ctl_bw_tar_rad_s = 1/(3*pc.iq_ctl_dt_s) * 0.5;  
+%绘制电流环离散模型阶跃响应和伯德图曲线 输出性能指标
+kp = current_ctl_bw_tar_rad_s *  (L_p2p);
+ki = current_ctl_bw_tar_rad_s *  (R_p2p);
+display(kp);
+display(ki);
 %% 定义日志文件名
 logFileName = 'logfile.txt';
 
@@ -178,12 +185,12 @@ elseif L_p2p <= 0 || R_p2p <= 0
     logMessage(logFileName, 'L_p2p is Error');
     logMessage(logFileName, 'R_p2p is Error');
 else
+    logMessage(logFileName, ['**************************** ']);
     logMessage(logFileName, ['L_p2p is ',num2str(L_p2p),' H']);
     logMessage(logFileName, ['R_p2p is ',num2str(R_p2p),' Ω']);
+    logMessage(logFileName, ['kp is ',num2str(kp),' V/A']);
+    logMessage(logFileName, ['ki is ',num2str(ki),' V/(A*s)']);
 end  
 
-%% 对PI参数进行整定
-% figure;
-% pc.current_ctl_bw_tar_rad_s = 0.35 / (pc.iq_ctl_dt_s * 4) * 2 * pi;  %参考带宽计算公式
-% pid_turn_auto(G_normalized, pc.current_ctl_bw_tar_rad_s);
+
 

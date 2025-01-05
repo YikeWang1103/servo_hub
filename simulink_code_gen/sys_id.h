@@ -3,13 +3,13 @@
  * course requirements at degree granting institutions only.  Not for
  * government, commercial, or other organizational use.
  *
- * File: current_ctl_loop.h
+ * File: sys_id.h
  *
- * Code generated for Simulink model 'current_ctl_loop'.
+ * Code generated for Simulink model 'sys_id'.
  *
- * Model version                  : 1.56
+ * Model version                  : 2.601
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Thu Dec 19 19:35:58 2024
+ * C/C++ source code generated on : Sun Jan  5 16:32:04 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -19,31 +19,19 @@
  * Validation result: Not run
  */
 
-#ifndef RTW_HEADER_current_ctl_loop_h_
-#define RTW_HEADER_current_ctl_loop_h_
-#ifndef current_ctl_loop_COMMON_INCLUDES_
-#define current_ctl_loop_COMMON_INCLUDES_
+#ifndef RTW_HEADER_sys_id_h_
+#define RTW_HEADER_sys_id_h_
+#ifndef sys_id_COMMON_INCLUDES_
+#define sys_id_COMMON_INCLUDES_
 #include "rtwtypes.h"
-#endif                                 /* current_ctl_loop_COMMON_INCLUDES_ */
+#endif                                 /* sys_id_COMMON_INCLUDES_ */
 
-#include "current_ctl_pi.h"
-#include "deadband_comp.h"
+#include "elec_id_sin.h"
+#include "zero_crossing_types.h"
 
 /* Macros for accessing real-time model data structure */
 #ifndef rtmCounterLimit
 #define rtmCounterLimit(rtm, idx)      ((rtm)->Timing.TaskCounters.cLimit[(idx)])
-#endif
-
-#ifndef rtmGetErrorStatus
-#define rtmGetErrorStatus(rtm)         ((rtm)->errorStatus)
-#endif
-
-#ifndef rtmSetErrorStatus
-#define rtmSetErrorStatus(rtm, val)    ((rtm)->errorStatus = (val))
-#endif
-
-#ifndef rtmGetErrorStatusPointer
-#define rtmGetErrorStatusPointer(rtm)  ((const char_T **)(&((rtm)->errorStatus)))
 #endif
 
 #ifndef rtmStepTask
@@ -54,7 +42,7 @@
 #define rtmTaskCounter(rtm, idx)       ((rtm)->Timing.TaskCounters.TID[(idx)])
 #endif
 
-#define current_ctl_loop_M             (_rt_M)
+#define sys_id_M                       (_rt_M)
 
 /* Forward declaration for rtModel */
 typedef struct tag_RTM RT_MODEL;
@@ -62,49 +50,37 @@ typedef struct tag_RTM RT_MODEL;
 /* Block signals and states (default storage) for system '<Root>' */
 typedef struct
 {
-    current_ctl_pi_MdlrefDW current_loop_ctl_InstanceData;/* '<Root>/current_loop_ctl' */
-    deadband_comp_MdlrefDW ua_comp_InstanceData;/* '<Root>/ua_comp' */
-    deadband_comp_MdlrefDW ub_comp_InstanceData;/* '<Root>/ub_comp' */
-    deadband_comp_MdlrefDW uc_comp_InstanceData;/* '<Root>/uc_comp' */
-    real32_T sv_uabc[3];               /* '<Root>/current_loop_ctl' */
-    real32_T u_tar_comp;               /* '<Root>/ua_comp' */
-    real32_T u_tar_comp_o;             /* '<Root>/ub_comp' */
-    real32_T u_tar_comp_n;             /* '<Root>/uc_comp' */
-    real32_T n_ang;                    /* '<Root>/mod2pi_fun' */
+    elec_id_sin_MdlrefDW Model_InstanceData;/* '<Root>/Model' */
 }
 DW;
 
 /* instance parameters, for system '<Root>' */
 typedef struct
 {
-    current_ctl_pi_InstP current_ctl_loop_rt_current_loop_ctl;/* '<Root>/current_loop_ctl' */
+    elec_id_sin_InstP sys_id_rt_Model; /* '<Root>/Model' */
 }
 InstP;
 
 /* External inputs (root inport signals with default storage) */
 typedef struct
 {
-    real32_T idq_tar_A[2];             /* '<Root>/idq_tar_A' */
-    real32_T iabc_now_A[3];            /* '<Root>/iabc_now_A' */
-    real32_T elec_theta_rad;           /* '<Root>/elec_theta_rad' */
-    real32_T i_noise_A;                /* '<Root>/i_noise_A' */
-    real32_T comp_du_V;                /* '<Root>/comp_du_V' */
+    real32_T current_now_A;            /* '<Root>/current_now_A' */
+    real32_T i_max_A;                  /* '<Root>/i_max_A' */
 }
 ExtU;
 
 /* External outputs (root outports fed by signals with default storage) */
 typedef struct
 {
-    real32_T uabc_tar_comp_V[3];       /* '<Root>/uabc_tar_comp_V' */
-    real32_T idq_now_A[2];             /* '<Root>/idq_now_A' */
+    real32_T target_voltage_V;         /* '<Root>/target_voltage_V' */
+    real32_T iq_tar_A;                 /* '<Root>/iq_tar_A' */
+    int8_T state_now;                  /* '<Root>/state_now' */
 }
 ExtY;
 
 /* Real-time Model Data Structure */
 struct tag_RTM
 {
-    const char_T *errorStatus;
-
     /*
      * Timing:
      * The following substructure contains information regarding
@@ -135,9 +111,9 @@ extern ExtU _rt_U;
 extern ExtY _rt_Y;
 
 /* Model entry point functions */
-extern void current_ctl_loop_initialize(void);
-extern void current_ctl_loop_step0(void);
-extern void current_ctl_loop_step1(void);
+extern void sys_id_initialize(void);
+extern void sys_id_step0(void);
+extern void sys_id_step1(void);
 
 /* Real-time Model object */
 extern RT_MODEL *const _rt_M;
@@ -156,15 +132,14 @@ extern RT_MODEL *const _rt_M;
  *
  * Here is the system hierarchy for this model
  *
- * '<Root>' : 'current_ctl_loop'
- * '<S1>'   : 'current_ctl_loop/mod2pi_fun'
+ * '<Root>' : 'sys_id'
  */
 
 /*-
- * Requirements for '<Root>': current_ctl_loop
+ * Requirements for '<Root>': sys_id
 
  */
-#endif                                 /* RTW_HEADER_current_ctl_loop_h_ */
+#endif                                 /* RTW_HEADER_sys_id_h_ */
 
 /*
  * File trailer for generated code.

@@ -5,11 +5,11 @@
  *
  * File: rtwtypes.h
  *
- * Code generated for Simulink model 'current_ctl_pi'.
+ * Code generated for Simulink model 'elec_id_sin'.
  *
- * Model version                  : 2.96
+ * Model version                  : 2.703
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Thu Dec 19 19:35:52 2024
+ * C/C++ source code generated on : Sun Jan  5 16:32:01 2025
  */
 
 #ifndef RTWTYPES_H
