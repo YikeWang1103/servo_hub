@@ -1,7 +1,0 @@
-{
-    "motor_type": 1,
-    "ts_s": 0.0001,
-    "iq_ctl_dt_s": 5e-05,
-    "disp_figure": 1,
-    "elec_id_fit_percent": 80
-}

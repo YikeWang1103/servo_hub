@@ -5,11 +5,11 @@
  *
  * File: rtmodel.c
  *
- * Code generated for Simulink model 'sys_id'.
+ * Code generated for Simulink model 'elec_id_sin'.
  *
- * Model version                  : 2.601
+ * Model version                  : 2.712
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Sun Jan  5 16:32:04 2025
+ * C/C++ source code generated on : Sun Jan  5 20:18:13 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -22,16 +22,16 @@
 #include "rtmodel.h"
 
 /* Use this function only if you need to maintain compatibility with an existing static main program. */
-void sys_id_step(int_T tid)
+void elec_id_sin_step(int_T tid)
 {
     switch (tid)
     {
       case 0 :
-        sys_id_step0();
+        elec_id_sin_step0();
         break;
 
       case 1 :
-        sys_id_step1();
+        elec_id_sin_step1();
         break;
 
       default :

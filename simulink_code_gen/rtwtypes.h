@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'elec_id_sin'.
  *
- * Model version                  : 2.703
+ * Model version                  : 2.712
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Sun Jan  5 16:32:01 2025
+ * C/C++ source code generated on : Sun Jan  5 20:18:13 2025
  */
 
 #ifndef RTWTYPES_H

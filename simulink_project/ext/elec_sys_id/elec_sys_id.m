@@ -48,9 +48,9 @@ ur = data(:,2) * V_uint;
 yr = data(:,3) * A_uint;
 
 % 去掉第一个采样点 因为离线波形数据第一个采样点可能异常
-t = tr(3:end);
-u = ur(3:end);
-y = yr(3:end)-yr(1);
+t = tr(1:end);
+u = ur(1:end);
+y = yr(1:end);
 
 if pc.disp_figure == 1
     plot(t,u,t,y);
@@ -169,8 +169,8 @@ end
 % figure;
 current_ctl_bw_tar_rad_s = 1/(3*pc.iq_ctl_dt_s) * 0.5;  
 %绘制电流环离散模型阶跃响应和伯德图曲线 输出性能指标
-kp = current_ctl_bw_tar_rad_s *  (L_p2p);
-ki = current_ctl_bw_tar_rad_s *  (R_p2p);
+kp = current_ctl_bw_tar_rad_s * (L_p2p);
+ki = current_ctl_bw_tar_rad_s * (R_p2p);
 display(kp);
 display(ki);
 %% 定义日志文件名
