@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'elec_id_sin'.
  *
- * Model version                  : 2.716
+ * Model version                  : 2.722
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Mon Jan  6 09:44:48 2025
+ * C/C++ source code generated on : Mon Jan  6 19:27:22 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -28,25 +28,10 @@
 
 #include "zero_crossing_types.h"
 
-/* Macros for accessing real-time model data structure */
-#ifndef rtmCounterLimit
-#define rtmCounterLimit(rtm, idx)      ((rtm)->Timing.TaskCounters.cLimit[(idx)])
-#endif
-
-#ifndef rtmStepTask
-#define rtmStepTask(rtm, idx)          ((rtm)->Timing.TaskCounters.TID[(idx)] == 0)
-#endif
-
-#ifndef rtmTaskCounter
-#define rtmTaskCounter(rtm, idx)       ((rtm)->Timing.TaskCounters.TID[(idx)])
-#endif
-
-#define elec_id_sin_M                  (_rt_M)
-
 /* Forward declaration for rtModel */
-typedef struct tag_RTM RT_MODEL;
+typedef struct elec_id_sin_tag_RTM elec_id_sin_RT_MODEL;
 
-/* Block signals and states (default storage) for system '<Root>' */
+/* Block signals and states (default storage) for model 'elec_id_sin' */
 typedef struct
 {
     real32_T u_tar_V;                  /* '<S7>/MATLAB Function' */
@@ -64,103 +49,71 @@ typedef struct
     boolean_T Delay_DSTATE_n;          /* '<S6>/Delay' */
     boolean_T fs_tar_not_empty;        /* '<S7>/MATLAB Function' */
 }
-DW;
+elec_id_sin_DW_f;
 
-/* Zero-crossing (trigger) state */
+/* Zero-crossing (trigger) state for model 'elec_id_sin' */
+typedef struct
+{
+    real_T FunctionCallSubsystem_Trig_ZC;/* '<S3>/Function-Call Subsystem' */
+}
+elec_id_sin_ZCV_g;
+
+/* Zero-crossing (trigger) state for model 'elec_id_sin' */
 typedef struct
 {
     ZCSigState FunctionCallSubsystem_Trig_ZCE;/* '<S3>/Function-Call Subsystem' */
 }
-PrevZCX;
+elec_id_sin_ZCE;
 
-/* instance parameters, for system '<Root>' */
+/* instance parameters, for model 'elec_id_sin' */
 typedef struct
 {
     real32_T dt_s;                     /* Variable: dt_s
-                                        * Referenced by: '<S3>/Constant'
+                                        * Referenced by:
                                         */
     real32_T end_fs_Hz;                /* Variable: end_fs_Hz
-                                        * Referenced by: '<S3>/Constant8'
+                                        * Referenced by:
                                         */
     real32_T i_max_A;                  /* Variable: i_max_A
-                                        * Referenced by: '<S1>/Constant'
+                                        * Referenced by:
                                         */
     real32_T init_fs_Hz;               /* Variable: init_fs_Hz
-                                        * Referenced by: '<S3>/Constant7'
+                                        * Referenced by:
                                         */
     real32_T target_time_s;            /* Variable: target_time_s
                                         * Referenced by:
-                                        *   '<S3>/Constant2'
-                                        *   '<S3>/Constant5'
                                         */
     real32_T u_max_V;                  /* Variable: u_max_V
-                                        * Referenced by: '<S1>/Constant1'
+                                        * Referenced by:
                                         */
     real32_T wait_time_s;              /* Variable: wait_time_s
-                                        * Referenced by: '<S3>/Constant6'
+                                        * Referenced by:
                                         */
 }
-InstP;
-
-/* External inputs (root inport signals with default storage) */
-typedef struct
-{
-    real32_T i_abc_now_A[3];           /* '<Root>/i_abc_now_A' */
-}
-ExtU;
-
-/* External outputs (root outports fed by signals with default storage) */
-typedef struct
-{
-    int8_T state_now;                  /* '<Root>/state_now' */
-    real32_T u_abc_V[3];               /* '<Root>/u_abc_V' */
-    real32_T u_alpha_V;                /* '<Root>/u_alpha_V' */
-    real32_T i_alpha_A;                /* '<Root>/i_alpha_A' */
-}
-ExtY;
+elec_id_sin_InstP;
 
 /* Real-time Model Data Structure */
-struct tag_RTM
+struct elec_id_sin_tag_RTM
 {
-    /*
-     * Timing:
-     * The following substructure contains information regarding
-     * the timing information for the model.
-     */
-    struct
-    {
-        struct
-        {
-            uint8_T TID[2];
-            uint8_T cLimit[2];
-        }
-        TaskCounters;
-    }
-    Timing;
+    elec_id_sin_InstP *elec_id_sin_InstP_ref;
 };
 
-/* Block signals and states (default storage) */
-extern DW _rt_DW;
+typedef struct
+{
+    elec_id_sin_DW_f rtdw;
+    elec_id_sin_RT_MODEL rtm;
+    elec_id_sin_ZCE rtzce;
+}
+elec_id_sin_MdlrefDW;
 
-/* Zero-crossing (trigger) state */
-extern PrevZCX _rt_PrevZCX;
-
-/* instance parameters */
-extern InstP _rt_InstP;
-
-/* External inputs (root inport signals with default storage) */
-extern ExtU _rt_U;
-
-/* External outputs (root outports fed by signals with default storage) */
-extern ExtY _rt_Y;
-
-/* Model entry point functions */
-extern void elec_id_sin_initialize(void);
-extern void elec_id_sin_step0(void);
-extern void elec_id_sin_step1(void);
-
-/* Real-time Model object */
-extern RT_MODEL *const _rt_M;
+/* Model reference registration function */
+extern void elec_id_sin_initialize(elec_id_sin_ZCE *localZCE);
+extern void elec_id_sin_Init(elec_id_sin_DW_f *localDW);
+extern void elec_id_sin(elec_id_sin_RT_MODEL * const elec_id_sin_rt_M, const
+                        real32_T rtu_i_abc_now_A[3], int8_T *rty_state_now,
+                        real32_T rty_u_abc_V[3], real32_T *rty_u_alpha_V,
+                        real32_T *rty_i_alpha_A, elec_id_sin_DW_f *localDW,
+                        elec_id_sin_ZCE *localZCE);
 
 /*-
  * These blocks were eliminated from the model due to optimizations:
@@ -174,7 +127,6 @@ extern RT_MODEL *const _rt_M;
  * Block '<S9>/Data Type Propagation' : Unused code path elimination
  * Block '<S6>/Data Type Conversion' : Eliminate redundant data type conversion
  * Block '<S7>/Data Type Conversion' : Eliminate redundant data type conversion
- * Block '<S5>/Gain1' : Eliminated nontunable gain of 1
  */
 
 /*-

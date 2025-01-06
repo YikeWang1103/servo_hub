@@ -5,11 +5,11 @@
  *
  * File: rtmodel.h
  *
- * Code generated for Simulink model 'elec_id_sin'.
+ * Code generated for Simulink model 'servo_comp_lib'.
  *
- * Model version                  : 2.716
+ * Model version                  : 1.120
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Mon Jan  6 09:44:48 2025
+ * C/C++ source code generated on : Mon Jan  6 19:27:25 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -21,7 +21,7 @@
 
 #ifndef RTW_HEADER_rtmodel_h_
 #define RTW_HEADER_rtmodel_h_
-#include "elec_id_sin.h"
+#include "servo_comp_lib.h"
 
 /* Macros generated for backwards compatibility  */
 #ifndef rtmGetErrorStatus
@@ -35,11 +35,6 @@
 #ifndef rtmGetStopRequested
 #define rtmGetStopRequested(rtm)       ((void*) 0)
 #endif
-
-/* Model wrapper function */
-/* Use this function only if you need to maintain compatibility with an existing static main program. */
-extern void elec_id_sin_step(int_T tid);
-
 #endif                                 /* RTW_HEADER_rtmodel_h_ */
 
 /*
