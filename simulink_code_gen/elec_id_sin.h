@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'elec_id_sin'.
  *
- * Model version                  : 2.712
+ * Model version                  : 2.716
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Sun Jan  5 20:18:13 2025
+ * C/C++ source code generated on : Mon Jan  6 09:44:48 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -114,6 +114,8 @@ typedef struct
 {
     int8_T state_now;                  /* '<Root>/state_now' */
     real32_T u_abc_V[3];               /* '<Root>/u_abc_V' */
+    real32_T u_alpha_V;                /* '<Root>/u_alpha_V' */
+    real32_T i_alpha_A;                /* '<Root>/i_alpha_A' */
 }
 ExtY;
 

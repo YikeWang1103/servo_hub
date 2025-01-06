@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'elec_id_sin'.
  *
- * Model version                  : 2.712
+ * Model version                  : 2.716
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Sun Jan  5 20:18:13 2025
+ * C/C++ source code generated on : Mon Jan  6 09:44:48 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -93,6 +93,7 @@ void elec_id_sin_step1(void)           /* Sample time: [0.0001s, 0.0s] */
 {
     real32_T f;
     real32_T k;
+    real32_T rtb_Gain1_idx_0;
     real32_T rtb_Reset;
     real32_T time;
     boolean_T rtb_Delay_n;
@@ -100,6 +101,13 @@ void elec_id_sin_step1(void)           /* Sample time: [0.0001s, 0.0s] */
     boolean_T rtb_RelationalOperator2;
 
     /* Outputs for Atomic SubSystem: '<Root>/elec_id_sin' */
+    /* Gain: '<S4>/Gain1' incorporates:
+     *  Fcn: '<S4>/d'
+     *  Inport: '<Root>/i_abc_now_A'
+     */
+    rtb_Gain1_idx_0 = ((-0.5F * _rt_U.i_abc_now_A[1] + _rt_U.i_abc_now_A[0]) +
+                       -0.500000179F * _rt_U.i_abc_now_A[2]) * 0.666666687F;
+
     /* Delay: '<S3>/Delay' */
     rtb_Delay_n = _rt_DW.Delay_DSTATE;
 
@@ -139,9 +147,6 @@ void elec_id_sin_step1(void)           /* Sample time: [0.0001s, 0.0s] */
     /* Switch: '<S14>/Reset' incorporates:
      *  Abs: '<S3>/Abs'
      *  Constant: '<S14>/Initial Condition'
-     *  Fcn: '<S4>/d'
-     *  Gain: '<S4>/Gain1'
-     *  Inport: '<Root>/i_abc_now_A'
      *  Memory: '<S14>/Memory'
      *  MinMax: '<S8>/MinMax'
      *  S-Function (sdspboolconv): '<S6>/Logical Converter'
@@ -152,10 +157,7 @@ void elec_id_sin_step1(void)           /* Sample time: [0.0001s, 0.0s] */
     }
     else
     {
-        rtb_Reset = fmaxf(fabsf(((-0.5F * _rt_U.i_abc_now_A[1] +
-                             _rt_U.i_abc_now_A[0]) + -0.500000179F *
-                            _rt_U.i_abc_now_A[2]) * 0.666666687F),
-                          _rt_DW.Memory_PreviousInput);
+        rtb_Reset = fmaxf(fabsf(rtb_Gain1_idx_0), _rt_DW.Memory_PreviousInput);
     }
 
     /* End of Switch: '<S14>/Reset' */
@@ -457,6 +459,12 @@ void elec_id_sin_step1(void)           /* Sample time: [0.0001s, 0.0s] */
 
     /* End of Switch: '<S3>/Switch1' */
     /* End of Outputs for SubSystem: '<Root>/elec_id_sin' */
+
+    /* Outport: '<Root>/u_alpha_V' */
+    _rt_Y.u_alpha_V = f;
+
+    /* Outport: '<Root>/i_alpha_A' */
+    _rt_Y.i_alpha_A = rtb_Gain1_idx_0;
 }
 
 /* Model initialize function */
