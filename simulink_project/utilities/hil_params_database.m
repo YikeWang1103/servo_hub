@@ -4,7 +4,7 @@ clear
 % 文件和系统路径
 sldd_path = ".\data\hil_params_database.sldd";
 filepath = './document/';
-filename = 'hil_params_数据表_表格.csv';
+filename = 'hil_params_数据表_表格.xlsx';
 
 %关闭所有打开的字典
 eval('Simulink.data.dictionary.closeAll'); %#ok<*EVLCS>
