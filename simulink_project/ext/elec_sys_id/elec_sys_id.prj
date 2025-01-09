@@ -1,9 +1,9 @@
 <deployment-project plugin="plugin.ezdeploy" plugin-version="1.0">
-  <configuration build-checksum="4103612174" file="D:\class\servo_hub\simulink_project\ext\elec_sys_id\elec_sys_id.prj" location="D:\class\servo_hub\simulink_project\ext\elec_sys_id" name="elec_sys_id" preferred-package-location="D:\class\servo_hub\simulink_project\ext\elec_sys_id\elec_sys_id\for_redistribution" preferred-package-type="package.type.exe" target="target.ezdeploy.standalone" target-name="Application Compiler">
+  <configuration build-checksum="3776635369" file="D:\class\servo_hub\simulink_project\ext\elec_sys_id\elec_sys_id.prj" location="D:\class\servo_hub\simulink_project\ext\elec_sys_id" name="elec_sys_id" preferred-package-location="D:\class\servo_hub\simulink_project\ext\elec_sys_id\elec_sys_id\for_redistribution" preferred-package-type="package.type.exe" target="target.ezdeploy.standalone" target-name="Application Compiler">
     <param.appname>elec_sys_id</param.appname>
     <param.icon />
     <param.icons />
-    <param.version>1.1</param.version>
+    <param.version>1.4</param.version>
     <param.authnamewatermark />
     <param.email />
     <param.company />
@@ -31,8 +31,8 @@
     <param.package.mcr.name>elec_sys_id</param.package.mcr.name>
     <param.no.mcr.name>MyAppInstaller_app</param.no.mcr.name>
     <param.windows.command.prompt>true</param.windows.command.prompt>
-    <param.create.log>false</param.create.log>
-    <param.log.file />
+    <param.create.log>true</param.create.log>
+    <param.log.file>exe_run_log.txt</param.log.file>
     <param.native.matlab>false</param.native.matlab>
     <param.checkbox>false</param.checkbox>
     <param.example />
@@ -69,8 +69,6 @@
       <param.web.mcr.name />
       <param.no.mcr.name />
       <param.windows.command.prompt />
-      <param.create.log />
-      <param.log.file />
       <param.native.matlab />
       <param.checkbox />
       <param.example />
@@ -81,7 +79,6 @@
     <fileset.resources />
     <fileset.package />
     <fileset.depfun>
-      <file>D:\class\servo_hub\simulink_project\data\project_config.json</file>
       <file>D:\class\servo_hub\simulink_project\utilities\logMessage.m</file>
       <file>D:\class\servo_hub\simulink_project\utilities\project_config_updata.m</file>
       <file>D:\class\servo_hub\simulink_project\utilities\tf_div.m</file>
