@@ -5,11 +5,9 @@
  *
  * File: rtmodel.h
  *
- * Code generated for Simulink model 'servo_comp_lib'.
+ * Code generated for Simulink model 'current_ctl_loop'.
  *
- * Model version                  : 1.120
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
- * C/C++ source code generated on : Mon Jan  6 19:27:25 2025
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: ARM Compatible->ARM Cortex
@@ -21,7 +19,7 @@
 
 #ifndef RTW_HEADER_rtmodel_h_
 #define RTW_HEADER_rtmodel_h_
-#include "servo_comp_lib.h"
+#include "current_ctl_loop.h"
 
 /* Macros generated for backwards compatibility  */
 #ifndef rtmGetErrorStatus
@@ -35,6 +33,11 @@
 #ifndef rtmGetStopRequested
 #define rtmGetStopRequested(rtm)       ((void*) 0)
 #endif
+
+/* Model wrapper function */
+/* Use this function only if you need to maintain compatibility with an existing static main program. */
+extern void current_ctl_loop_step(int_T tid);
+
 #endif                                 /* RTW_HEADER_rtmodel_h_ */
 
 /*

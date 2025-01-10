@@ -124,7 +124,10 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 		_rt_U.iabc_now_A[0] = kMotorDriver.iabc_now_A[0];
         _rt_U.iabc_now_A[1] = kMotorDriver.iabc_now_A[1];
         _rt_U.iabc_now_A[2] = kMotorDriver.iabc_now_A[2];
-
+        
+        _rt_U.dc_bus_now_V = kMotorDriver.vbus;
+            
+        
         if (kMotorDriver.elec_angle_bias_cal == 0)
         {
             _rt_U.idq_tar_A[0] = 3.0f;
