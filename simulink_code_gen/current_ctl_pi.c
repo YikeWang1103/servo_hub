@@ -50,7 +50,6 @@ void current_ctl_piTID1(current_ctl_pi_RT_MODEL * const current_ctl_pi_rt_M,
     real32_T b_vmin;
     real32_T rtb_Add3;
     real32_T rtb_Delay;
-    real32_T rtb_Delay_tmp;
     real32_T rtb_Gain1_idx_0;
     real32_T rtb_Gain1_idx_1;
     real32_T rtb_Gain_g_tmp;
@@ -113,19 +112,13 @@ void current_ctl_piTID1(current_ctl_pi_RT_MODEL * const current_ctl_pi_rt_M,
     rtb_kp = current_ctl_pi_InstP_arg->bw * rtb_kp * 0.01F * rtb_kp_tmp *
         current_ctl_pi_InstP_arg->ld;
 
-    /* Gain: '<S9>/ki' incorporates:
-     *  Gain: '<S10>/ki'
-     */
-    rtb_Delay_tmp = current_ctl_pi_InstP_arg->r *
-        current_ctl_pi_InstP_arg->ld_inv;
-
     /* Sum: '<S9>/Add' incorporates:
      *  Delay: '<S9>/Delay'
      *  Gain: '<S9>/Gain2'
      *  Gain: '<S9>/ki'
      */
-    rtb_Delay = rtb_Delay_tmp * rtb_kp * current_ctl_pi_InstP_arg->dt +
-        localDW->id_ki_int;
+    rtb_Delay = current_ctl_pi_InstP_arg->r * current_ctl_pi_InstP_arg->ld_inv *
+        rtb_kp * current_ctl_pi_InstP_arg->dt + localDW->id_ki_int;
 
     /* Switch: '<S11>/Switch2' incorporates:
      *  Gain: '<S3>/Gain1'
@@ -183,15 +176,15 @@ void current_ctl_piTID1(current_ctl_pi_RT_MODEL * const current_ctl_pi_rt_M,
      *  Gain: '<S10>/current_ctl_bw_rad_s'
      */
     rtb_kp = current_ctl_pi_InstP_arg->bw * rtb_kp * 0.01F * rtb_kp_tmp *
-        current_ctl_pi_InstP_arg->ld;
+        current_ctl_pi_InstP_arg->lq;
 
     /* Sum: '<S10>/Add' incorporates:
      *  Delay: '<S10>/Delay'
      *  Gain: '<S10>/Gain2'
      *  Gain: '<S10>/ki'
      */
-    rtb_Add3 = rtb_Delay_tmp * rtb_kp * current_ctl_pi_InstP_arg->dt +
-        localDW->id_ki_int_c;
+    rtb_Add3 = current_ctl_pi_InstP_arg->r * current_ctl_pi_InstP_arg->lq_inv *
+        rtb_kp * current_ctl_pi_InstP_arg->dt + localDW->iq_ki_int;
 
     /* Switch: '<S12>/Switch2' incorporates:
      *  Gain: '<S3>/Gain1'
@@ -332,7 +325,7 @@ void current_ctl_piTID1(current_ctl_pi_RT_MODEL * const current_ctl_pi_rt_M,
     localDW->id_ki_int = rtb_Delay;
 
     /* Update for Delay: '<S10>/Delay' */
-    localDW->id_ki_int_c = rtb_Add3;
+    localDW->iq_ki_int = rtb_Add3;
 
     /* End of Outputs for SubSystem: '<Root>/current_ctl_pi' */
 

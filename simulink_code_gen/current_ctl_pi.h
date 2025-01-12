@@ -31,7 +31,7 @@ typedef struct current_ctl_pi_tag_RTM current_ctl_pi_RT_MODEL;
 typedef struct
 {
     real32_T id_ki_int;                /* '<S9>/Delay' */
-    real32_T id_ki_int_c;              /* '<S10>/Delay' */
+    real32_T iq_ki_int;                /* '<S10>/Delay' */
 }
 current_ctl_pi_DW_f;
 
@@ -51,6 +51,12 @@ typedef struct
                                         * Referenced by:
                                         */
     real32_T ld_inv;                   /* Variable: ld_inv
+                                        * Referenced by:
+                                        */
+    real32_T lq;                       /* Variable: lq
+                                        * Referenced by:
+                                        */
+    real32_T lq_inv;                   /* Variable: lq_inv
                                         * Referenced by:
                                         */
     real32_T r;                        /* Variable: r
@@ -117,9 +123,9 @@ extern void current_ctl_piTID1(current_ctl_pi_RT_MODEL * const
  * '<S7>'   : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/Saturation Dynamic'
  * '<S8>'   : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/Saturation Dynamic1'
  * '<S9>'   : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/id_pi_ctl'
- * '<S10>'  : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/id_pi_ctl1'
+ * '<S10>'  : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/iq_pi_ctl'
  * '<S11>'  : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/id_pi_ctl/Saturation Dynamic'
- * '<S12>'  : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/id_pi_ctl1/Saturation Dynamic'
+ * '<S12>'  : 'current_ctl_pi/current_ctl_pi/current_ctl_pi/iq_pi_ctl/Saturation Dynamic'
  */
 
 /*-

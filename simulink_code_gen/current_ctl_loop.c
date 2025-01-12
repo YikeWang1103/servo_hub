@@ -58,6 +58,18 @@ InstP _rt_InstP =
 
         /*
          * current_ctl_loop/current_loop_ctl
+         *   current_ctl_pi:lq
+         */
+        0.00059F,
+
+        /*
+         * current_ctl_loop/current_loop_ctl
+         *   current_ctl_pi:lq_inv
+         */
+        1694.91528F,
+
+        /*
+         * current_ctl_loop/current_loop_ctl
          *   current_ctl_pi:r
          */
         1.02F
