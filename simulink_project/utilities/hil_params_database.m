@@ -4,7 +4,7 @@ clear
 % 文件和系统路径
 sldd_path = ".\data\hil_params_database.sldd";
 filepath = './document/';
-filename = 'hil_params_数据表_表格.xlsx';
+filename = 'hil_params_数据表_表格.csv';
 
 %关闭所有打开的字典
 eval('Simulink.data.dictionary.closeAll'); %#ok<*EVLCS>
@@ -19,54 +19,45 @@ simulink_signal_source = "hil_params_database_define.c";
 %打开当前目录选择excl文件
 % [filename,filepath] = uigetfile('*.csv','选择文件');
 
-%读取excl文件
-[~,~,raw] = xlsread([filepath,filename]); %#ok<XLSRD>
+%读取csv文件
+raw = readtable(fullfile(filepath, filename));
 
-%将NaN替换为''，方便后续处理
+VariableNameContent = {};
+NameZhContent = {};
+CategoryContent = {};
+DataTypeContent = {};
+DefaultValueContent = {};
+ArraySizeContent = {};
+
 for i = 1:size(raw,1)
     for j = 1:size(raw,2)
-        if isnan(raw{i,j})
-            raw{i,j} = '';
+
+        str = string(raw{i,j});
+
+        if j == 1
+            VariableNameContent{i} = str;
+            VariableNameContent{i} = VariableNameContent{i}{1};
         end
-    end
-end
-
-%循环判断第一行的单元格内容是否为指定字符串，如果是，提取对应的列内容
-for i = 1:size(raw,2)
-
-    if strcmp(raw{1,i},'VariableName')
-        for j = 2:size(raw,1)
-            VariableNameContent{j-1} = raw{j,i}; %#ok<SAGROW>
+        if j == 2
+            NameZhContent{i} = str;
+            NameZhContent{i} = NameZhContent{i}{1};
         end
-    end
-
-    if strcmp(raw{1,i},'DataType')
-        for j = 2:size(raw,1)
-            DataTypeContent{j-1} = raw{j,i}; %#ok<SAGROW>
+        if j == 3
+            CategoryContent{i} = str;
+            CategoryContent{i} = CategoryContent{i}{1};
         end
-    end
-
-    if strcmp(raw{1,i},'Category')
-        for j = 2:size(raw,1)
-            CategoryContent{j-1} = raw{j,i}; %#ok<SAGROW>
+        if j == 5
+            DataTypeContent{i} = str;
+            DataTypeContent{i} = DataTypeContent{i}{1};
         end
-    end
-
-    if strcmp(raw{1,i},'NameZh')
-        for j = 2:size(raw,1)
-            NameZhContent{j-1} = raw{j,i}; %#ok<SAGROW>
+        if j == 6
+            ArraySizeContent{i} = str;
+            ArraySizeContent{i} = ArraySizeContent{i}{1};
         end
-    end
-
-    if strcmp(raw{1,i},'DefaultValue')
-        for j = 2:size(raw,1)
-            DefaultValueContent{j-1} = raw{j,i}; %#ok<SAGROW>
-        end
-    end
-
-    if strcmp(raw{1,i},'Dimension')
-        for j = 2:size(raw,1)
-            ArraySizeContent{j-1} = raw{j,i}; %#ok<SAGROW>
+        if j == 7
+            DefaultValueContent{i} = string(raw{i,j});
+            DefaultValueContent{i}(ismissing(DefaultValueContent{i})) = "0";
+            DefaultValueContent{i} = DefaultValueContent{i}{1};
         end
     end
 
@@ -105,9 +96,9 @@ StructObject = StructObject(StructObject ~= "");
 
 %根据StructObject元素创建simulink.Bus,并修改属性
 for i = 1:size(StructObject,1)
-    eval([StructObject{i},' = Simulink.Bus;']); %创建simulink.Bus
-    eval([StructObject{i},'.DataScope = "Exported"']);%修改代码生成属性，将结构体类型定义导出到头文件(simulink_bus_header)
-    eval([StructObject{i},'.HeaderFile = simulink_bus_header;']);
+    evalc([StructObject{i},' = Simulink.Bus;']); %创建simulink.Bus
+    evalc([StructObject{i},'.DataScope = "Exported"']);%修改代码生成属性，将结构体类型定义导出到头文件(simulink_bus_header)
+    evalc([StructObject{i},'.HeaderFile = simulink_bus_header;']);
 end
 
 %根据StructObject元素创建simulink.BusElement(创建结构体成员变量,例:CmdValue.controlword)
