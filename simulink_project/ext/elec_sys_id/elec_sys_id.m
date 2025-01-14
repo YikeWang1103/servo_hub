@@ -1,3 +1,6 @@
+num = input('请输入一个数值：');
+disp(['你输入的数值是：', num2str(num)]);
+
 clc;close all;
 
 %% 更新工程配置参数
@@ -145,12 +148,11 @@ display(R_p2p);
 
 
 %% 辨识模型转化为离散模型和原始模型对比伯德图
-subplot(2,2,3);
-% Convert model from continuous to discrete time
-sys_d = c2d(G_normalized, pc.ts_s);
-
 % Visualize the results
 if pc.disp_figure == 1
+    subplot(2,2,3);
+    % Convert model from continuous to discrete time
+    sys_d = c2d(G_normalized, pc.ts_s);
     bodeplot(G_normalized, sys_d);
     legend('Original Model','Converted Model');
     grid on;    
