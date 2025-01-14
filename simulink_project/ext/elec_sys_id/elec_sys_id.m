@@ -1,5 +1,5 @@
-num = input('请输入一个数值：');
-disp(['你输入的数值是：', num2str(num)]);
+% num = input('请输入一个数值：');
+% disp(['你输入的数值是：', num2str(num)]);
 
 clc;close all;
 
