@@ -120,7 +120,6 @@
         <SetRegEntry>
           <Number>0</Number>
           <Key>DLGUARM</Key>
-          <Name></Name>
         </SetRegEntry>
         <SetRegEntry>
           <Number>0</Number>
@@ -168,62 +167,42 @@
         <Ww>
           <count>1</count>
           <WinNumber>1</WinNumber>
-          <ItemText>kAdcValue,0x0A</ItemText>
+          <ItemText>htim1,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>2</count>
           <WinNumber>1</WinNumber>
-          <ItemText>kAdcValue/(46),0x0A</ItemText>
+          <ItemText>hadc1,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>3</count>
           <WinNumber>1</WinNumber>
-          <ItemText>kVbus</ItemText>
+          <ItemText>hadc2,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>4</count>
           <WinNumber>1</WinNumber>
-          <ItemText>htim1,0x0A</ItemText>
+          <ItemText>kMotorDriver,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>5</count>
           <WinNumber>1</WinNumber>
-          <ItemText>hadc1,0x0A</ItemText>
+          <ItemText>_rt_U,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>6</count>
           <WinNumber>1</WinNumber>
-          <ItemText>hadc2,0x0A</ItemText>
+          <ItemText>_rt_Y</ItemText>
         </Ww>
         <Ww>
           <count>7</count>
           <WinNumber>1</WinNumber>
-          <ItemText>\\STM32G474VET6\../Core/Src/main.c\hadc1.Instance-&gt;JDR1,0x0A</ItemText>
+          <ItemText>_rt_DW</ItemText>
         </Ww>
         <Ww>
           <count>8</count>
           <WinNumber>1</WinNumber>
-          <ItemText>\\STM32G474VET6\../Core/Src/main.c\hadc2.Instance-&gt;JDR1,0x0A</ItemText>
-        </Ww>
-        <Ww>
-          <count>9</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>kMotorDriver,0x0A</ItemText>
-        </Ww>
-        <Ww>
-          <count>10</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>_rt_U</ItemText>
-        </Ww>
-        <Ww>
-          <count>11</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>_rt_Y</ItemText>
-        </Ww>
-        <Ww>
-          <count>12</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>_rt_DW</ItemText>
+          <ItemText>_rt_InstP,0x0A</ItemText>
         </Ww>
       </WatchWindow1>
       <Tracepoint>
@@ -643,8 +622,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\..\..\simulink_code_gen\current_ctl_loop.c</PathWithFileName>
-      <FilenameWithoutPath>current_ctl_loop.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\current_ctl_pi.c</PathWithFileName>
+      <FilenameWithoutPath>current_ctl_pi.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -655,8 +634,32 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\..\..\simulink_code_gen\current_ctl_pi.c</PathWithFileName>
-      <FilenameWithoutPath>current_ctl_pi.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\pmsm_pid_ctl.c</PathWithFileName>
+      <FilenameWithoutPath>pmsm_pid_ctl.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>6</GroupNumber>
+      <FileNumber>29</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\speed_ctl_pi.c</PathWithFileName>
+      <FilenameWithoutPath>speed_ctl_pi.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>6</GroupNumber>
+      <FileNumber>30</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\..\..\..\simulink_code_gen\speed_obs_pll.c</PathWithFileName>
+      <FilenameWithoutPath>speed_obs_pll.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

@@ -692,14 +692,24 @@
               <FilePath>..\..\..\..\simulink_code_gen\rtmodel.c</FilePath>
             </File>
             <File>
-              <FileName>current_ctl_loop.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\..\..\simulink_code_gen\current_ctl_loop.c</FilePath>
-            </File>
-            <File>
               <FileName>current_ctl_pi.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\..\simulink_code_gen\current_ctl_pi.c</FilePath>
+            </File>
+            <File>
+              <FileName>pmsm_pid_ctl.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\..\simulink_code_gen\pmsm_pid_ctl.c</FilePath>
+            </File>
+            <File>
+              <FileName>speed_ctl_pi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\..\simulink_code_gen\speed_ctl_pi.c</FilePath>
+            </File>
+            <File>
+              <FileName>speed_obs_pll.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\..\simulink_code_gen\speed_obs_pll.c</FilePath>
             </File>
           </Files>
         </Group>

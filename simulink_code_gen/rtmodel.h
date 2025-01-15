@@ -5,7 +5,7 @@
  *
  * File: rtmodel.h
  *
- * Code generated for Simulink model 'current_ctl_loop'.
+ * Code generated for Simulink model 'pmsm_pid_ctl'.
  *
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
  *
@@ -19,7 +19,7 @@
 
 #ifndef RTW_HEADER_rtmodel_h_
 #define RTW_HEADER_rtmodel_h_
-#include "current_ctl_loop.h"
+#include "pmsm_pid_ctl.h"
 
 /* Macros generated for backwards compatibility  */
 #ifndef rtmGetErrorStatus
@@ -36,7 +36,7 @@
 
 /* Model wrapper function */
 /* Use this function only if you need to maintain compatibility with an existing static main program. */
-extern void current_ctl_loop_step(int_T tid);
+extern void pmsm_pid_ctl_step(int_T tid);
 
 #endif                                 /* RTW_HEADER_rtmodel_h_ */
 

@@ -1,5 +1,5 @@
 #include "motor_driver.h"
-#include "current_ctl_loop.h"
+#include "pmsm_pid_ctl.h"
 #include "arm_math.h"
 
 //转换因子用户根据硬件定义
@@ -34,9 +34,12 @@ void MotorDriverInit(void)
 {
     kMotorDriver.elec_angle_bias_cal = 0;  //校准完成 为 1
     kMotorDriver.elec_angle_bias = 0.0f;    
-     current_ctl_loop_initialize();
+    pmsm_pid_ctl_initialize();
     _rt_U.i_noise_A = 0.0134f; //实测得到   
-    _rt_U.comp_du_V = 0.08f;   //实测得到   
+    _rt_U.comp_du_V = 0.08f;   //实测得到  
+    _rt_InstP.enc_line = kEncoderRes;
+    _rt_InstP.pmsm_pid_ctl_rt_speed_obs.enc_line_inv_p_n = 1.0f / (float)kEncoderRes;
+    
 }
 
 //母线电压更新
@@ -91,6 +94,7 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
     volatile static uint8_t adc1_jeoc_flag = 0;
     volatile static uint8_t adc2_jeoc_flag = 0;
     static uint32_t elec_angle_bias_cal_cnt = 0;
+    static uint32_t speed_ctl_div = 0;
 
     if(hadc->Instance == ADC1) 
     {
@@ -124,32 +128,41 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 		_rt_U.iabc_now_A[0] = kMotorDriver.iabc_now_A[0];
         _rt_U.iabc_now_A[1] = kMotorDriver.iabc_now_A[1];
         _rt_U.iabc_now_A[2] = kMotorDriver.iabc_now_A[2];
-        
+        _rt_U.enc_counts_now = kMotorDriver.encoder_cnt;
+
         _rt_U.dc_bus_now_V = kMotorDriver.vbus;
             
         
         if (kMotorDriver.elec_angle_bias_cal == 0)
         {
-            _rt_U.idq_tar_A[0] = 3.0f;
-            _rt_U.idq_tar_A[1] = 0.0f;
+            _rt_U.id_tar_A = 3.0f;
             _rt_U.elec_theta_rad = 0.0f;  
+            _rt_InstP.iq_max = 0.0f;
               //持续2s
             if (elec_angle_bias_cal_cnt++ >= 40000)
             {
                   //计算电角度偏移值
                 kMotorDriver.elec_angle_bias = (float)(kMotorDriver.encoder_cnt) * kEncoderResInv * kMotorPn * 2.0f * PI;
-  				_rt_U.idq_tar_A[0] = 0.0f;
-  				_rt_U.idq_tar_A[1] = 0.0f;
+  				_rt_U.id_tar_A = 0.0f;
                 kMotorDriver.elec_angle_bias_cal = 1; //校准完成
             }
         }
         else
         {
+            _rt_InstP.iq_max = 6.0f;  //恢复速度环输出限制
             _rt_U.elec_theta_rad = ((float)(kMotorDriver.encoder_cnt) * kEncoderResInv * kMotorPn * 2.0f * PI - kMotorDriver.elec_angle_bias);  // 1/4000*4
         }
-             
-		current_ctl_loop_step1();  //电流环运行步骤
+
+
+        if (speed_ctl_div++ >= 1)
+        {
+            speed_ctl_div = 0;
+            pmsm_pid_ctl_step2();  //速度环运行步骤
+        } 
+
+		pmsm_pid_ctl_step1();  //电流环运行步骤
 		
+
 		//output
         kMotorDriver.uabc_tar_com_V[0] = _rt_Y.uabc_tar_comp_V[0];
 		kMotorDriver.uabc_tar_com_V[1] = _rt_Y.uabc_tar_comp_V[1];

@@ -5,7 +5,7 @@
  *
  * File: rtmodel.c
  *
- * Code generated for Simulink model 'current_ctl_loop'.
+ * Code generated for Simulink model 'pmsm_pid_ctl'.
  *
  * Simulink Coder version         : 9.9 (R2023a) 19-Nov-2022
  *
@@ -20,16 +20,20 @@
 #include "rtmodel.h"
 
 /* Use this function only if you need to maintain compatibility with an existing static main program. */
-void current_ctl_loop_step(int_T tid)
+void pmsm_pid_ctl_step(int_T tid)
 {
     switch (tid)
     {
       case 0 :
-        current_ctl_loop_step0();
+        pmsm_pid_ctl_step0();
         break;
 
       case 1 :
-        current_ctl_loop_step1();
+        pmsm_pid_ctl_step1();
+        break;
+
+      case 2 :
+        pmsm_pid_ctl_step2();
         break;
 
       default :
