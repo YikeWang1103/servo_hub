@@ -5,8 +5,8 @@
 //转换因子用户根据硬件定义
 #define CURRENT_SAMP_ADC_K (0.0067138671875F)   // 电流采样 ADC 转化系数  12bit ADC 采样电阻  0.02Ω  放大系数 6倍   3.3/4096/(6*0.02)
 #define pwm_FRQ (20000)     //PWM 频率 20KHz
-#define PWM_ARR_HALF (4250) //PWM 占空比 50%  8500/2
-#define PWM_K (354.1667f)   //PWM 占空比 和 实际电压转化系数  母线电压  24V  对应  PWM 占空比 8500  PWM_K = 4250 /  24V 
+#define PWM_ARR_HALF (2125) //PWM 占空比 50%  4250/2
+#define PWM_K (177.0833f)   //PWM 占空比 和 实际电压转化系数  母线电压  24V  对应  PWM 占空比 4250  PWM_K = 4250 /  24V 
 
 uint32_t kCurrentSampAdcMean[3] = {1495, 1495, 1495};  //ADC中心偏移值  可调可校准  在 PWM 使能状态 相间电压实际都为0V时候，校准该值
 uint32_t kEncoderRes = 4000;  //编码器分辨率 一圈多少脉冲
