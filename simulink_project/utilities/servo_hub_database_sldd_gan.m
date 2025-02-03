@@ -2,19 +2,19 @@
 clear
 
 % 文件和系统路径
-sldd_path = ".\data\hil_params_database.sldd";
+sldd_path = ".\data\servo_hub_database.sldd";
 filepath = './document/';
-filename = 'hil_params_数据表_表格.csv';
+filename = 'servo_hub_database_数据表_all.csv';
 
 %关闭所有打开的字典
 eval('Simulink.data.dictionary.closeAll'); %#ok<*EVLCS>
 
 %simulink总线代码生成头文件(数据库的结构体变量类型定义)
-simulink_bus_header = "hil_params_database_type.h";
+simulink_bus_header = "servo_hub_database_type.h";
 
 %simulink信号代码生成头文件&源文件(.c文件：数据库结构体变量实例化, h文件：extern变量)
-simulink_signal_header = "hil_params_database_define.h";
-simulink_signal_source = "hil_params_database_define.c";
+simulink_signal_header = "servo_hub_database_define.h";
+simulink_signal_source = "servo_hub_database_define.c";
 
 %打开当前目录选择excl文件
 % [filename,filepath] = uigetfile('*.csv','选择文件');
@@ -122,20 +122,20 @@ for j = 1:size(StructObject,1)
     end
 end
 
-%写入simulink.BusElement
-for i = 1:size(StructObject,1)
-    eval([StructObject{i},'.Elements = ',StructObject{i},'_elems;']);
-    %创建simulink.Signal
-    eval(['k',StructObject{i},' = Simulink.Signal;']);
-    eval(['k',StructObject{i},'.DataType = "Bus: ',StructObject{i},'";']);
-    eval(['k',StructObject{i},'.Dimensions = 1;']);
-    eval(['k',StructObject{i},'.DimensionsMode = "Fixed";']);
-    eval(['k',StructObject{i},'.Complexity = "real";']);
-    eval(['k',StructObject{i},'.CoderInfo.StorageClass = "Custom";']);
-    eval(['k',StructObject{i},'.CoderInfo.CustomStorageClass = "ExportToFile";']);
-    eval(['k',StructObject{i},'.CoderInfo.CustomAttributes.HeaderFile = simulink_signal_header;']);
-    eval(['k',StructObject{i},'.CoderInfo.CustomAttributes.DefinitionFile = simulink_signal_source;']);
-end
+
+% 创建 kAxis  单轴控制全局变量结构体
+eval([StructObject{1},'.Elements = ',StructObject{1},'_elems;']);
+%创建simulink.Signal
+eval(['kAxis',' = Simulink.Signal;']);
+eval(['kAxis','.DataType = "Bus: ','Axis','";']);
+eval(['kAxis','.Dimensions = 1;']);
+eval(['kAxis','.DimensionsMode = "Fixed";']);
+eval(['kAxis','.Complexity = "real";']);
+eval(['kAxis','.CoderInfo.StorageClass = "Custom";']);
+eval(['kAxis','.CoderInfo.CustomStorageClass = "ExportToFile";']);
+eval(['kAxis','.CoderInfo.CustomAttributes.HeaderFile = simulink_signal_header;']);
+eval(['kAxis','.CoderInfo.CustomAttributes.DefinitionFile = simulink_signal_source;']);
+
 
 %清除StructObject{i}_elems的基础工作区临时变量
 for i = 1:size(StructObject,1)
@@ -146,6 +146,7 @@ end
 clear i j k temp_string array_temp array_size first_index second_index num filename filepath raw raw_content raw_DefaultValue simulink_signal_source simulink_signal_header simulink_bus_header DataBaseTypedef
 clear StructObject StructObjectName CategoryContent VariableNameContent DataTypeContent NameZhContent DefaultValueContent ArraySizeContent
 clear ParamDataBase_elems
+clear str
 
 %如果'external_database.sldd'存在，删除
 if exist(sldd_path,'file')
@@ -159,5 +160,5 @@ clear sldd_path
 importFromBaseWorkspace(myDictionaryObj);
 saveChanges(myDictionaryObj)
 
-%清除基础工作区
+% %清除基础工作区
 clear
