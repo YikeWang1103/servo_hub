@@ -1,14 +1,14 @@
 clc;close all;
 
-% cd('mec_sys_id\');
-
 %% 更新工程配置参数
-project_config_updata;
+mec_sys_id_config_updata;
 
 %% 配置参数读取
 search_max_nx = 8; %辨识对象阶数 搜索最大阶数 固定阶数
 T_unit = 0.001;  %离线波形采集的时间单位是ms
-end_frq_hz = 50;
+J = 0;
+B = 0;
+
 
 if pc.disp_figure  == 0
     figure('Visible', 'off');
@@ -59,7 +59,7 @@ u = ur(3:end) * pc.kt_NM_A;  %当前电流信号 A
 
 pos_red = (yr - yr(1)) / pc.enc_line_p_n * 2*pi;  %转化为位置单位  rad
 
-fit_point_num = 1 / end_frq_hz / pc.ts_s;
+fit_point_num = 1 / pc.end_frq_hz / pc.ts_s;
 
 %将fit_point_num  设置为奇数
 if mod(fit_point_num, 2) == 0
@@ -193,18 +193,39 @@ if best_index == 1
     display(B);
 end
 
-
-% 定义日志文件名
-if best_index == 1
-    logFileName = 'mec_id_logfile.txt';
-    logMessage(logFileName, ['J is ',num2str(J),' kg*m^2']);
-    logMessage(logFileName, ['B is ',num2str(B),' N*m/(rad/s)']);
+%% 已知系统惯量进行参数整定
+wn = 1/ (2.12 * pc.iq_ctl_dt_s) * 0.01 * pc.current_bandwidth_percent;  %电流环闭环带宽
+if J > 0
+    km = pc.kt_NM_A / J;
+else
+    km = 1;
 end
 
-filter_parameter_tune();
+ki_s = wn / (pc.delta^2);
+kp_s = pc.delta * ki_s / km;
+wc = pc.delta * ki_s;
+kp_p = wc / 4 * 0.01 * pc.pos_bandwidth_percent;
 
-%% 返回工程路径
-% cd('..\');
+display(ki_s);
+display(kp_s);
+display(kp_p);
 
-% % %% 将辨识的传递函数 导入到simulink 模型
-% set_motor_tf;
+% 定义日志文件名
+logFileName = 'mec_id_logfile.txt';
+logMessage(logFileName, '**************************** ');
+
+if best_index == 1 && J > 0  %一阶惯量系统能够直接分解出转子惯量
+    logMessage(logFileName, ['J is ',num2str(J),' kg*m^2']);
+    logMessage(logFileName, ['B is ',num2str(B),' N*m/(rad/s)']);
+    logMessage(logFileName, ['kp_s is ',num2str(kp_s),' V/A']);
+    logMessage(logFileName, ['ki_s is ',num2str(ki_s),' V/(A*s)']);
+    logMessage(logFileName, ['kp_p is ',num2str(kp_p),' V/A']);
+else
+    logMessage(logFileName, 'J is Error ');
+    logMessage(logFileName, 'B is Error ');
+end
+
+%% 滤波器参数整定
+% filter_parameter_tune();
+
+ 

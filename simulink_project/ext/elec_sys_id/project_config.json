@@ -4,5 +4,5 @@
     "iq_ctl_dt_s": 10e-05,
     "disp_figure": 0,
     "elec_id_fit_percent": 80,
-    "target_bandwidth_percent": 80
+    "current_bandwidth_percent": 80
 }

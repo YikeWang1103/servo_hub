@@ -169,7 +169,7 @@ end
 
 %% 对PI参数进行整定  根据辨识的二阶系统进行参数整定 
 % figure;
-current_ctl_bw_tar_rad_s = 1/(3*pc.iq_ctl_dt_s) * 0.5 * pc.target_bandwidth_percent * 0.01;  
+current_ctl_bw_tar_rad_s = 1/(3*pc.iq_ctl_dt_s) * 0.5 * pc.current_bandwidth_percent * 0.01;  
 %绘制电流环离散模型阶跃响应和伯德图曲线 输出性能指标
 kp = current_ctl_bw_tar_rad_s * (L_p2p);
 ki = current_ctl_bw_tar_rad_s * (R_p2p);
@@ -177,7 +177,7 @@ display(kp);
 display(ki);
 %% 定义日志文件名
 logFileName = 'logfile.txt';
-
+logMessage(logFileName, '**************************** ');
 % 记录日志信息
 % 错误处理
 if max(fit_percents) < pc.elec_id_fit_percent 
@@ -187,7 +187,6 @@ elseif L_p2p <= 0 || R_p2p <= 0
     logMessage(logFileName, 'L_p2p is Error');
     logMessage(logFileName, 'R_p2p is Error');
 else
-    logMessage(logFileName, '**************************** ');
     logMessage(logFileName, ['L_p2p is ',num2str(L_p2p),' H']);
     logMessage(logFileName, ['R_p2p is ',num2str(R_p2p),' Ω']);
     logMessage(logFileName, ['kp is ',num2str(kp),' V/A']);
