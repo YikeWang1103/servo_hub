@@ -122,20 +122,20 @@ for j = 1:size(StructObject,1)
     end
 end
 
-
-% 创建 kAxis  单轴控制全局变量结构体
-eval([StructObject{1},'.Elements = ',StructObject{1},'_elems;']);
-%创建simulink.Signal
-eval(['kAxis',' = Simulink.Signal;']);
-eval(['kAxis','.DataType = "Bus: ','Axis','";']);
-eval(['kAxis','.Dimensions = 1;']);
-eval(['kAxis','.DimensionsMode = "Fixed";']);
-eval(['kAxis','.Complexity = "real";']);
-eval(['kAxis','.CoderInfo.StorageClass = "Custom";']);
-eval(['kAxis','.CoderInfo.CustomStorageClass = "ExportToFile";']);
-eval(['kAxis','.CoderInfo.CustomAttributes.HeaderFile = simulink_signal_header;']);
-eval(['kAxis','.CoderInfo.CustomAttributes.DefinitionFile = simulink_signal_source;']);
-
+%写入simulink.BusElement
+for i = 1:size(StructObject,1)
+    eval([StructObject{i},'.Elements = ',StructObject{i},'_elems;']);
+    %创建simulink.Signal
+    eval(['k',StructObject{i},' = Simulink.Signal;']);
+    eval(['k',StructObject{i},'.DataType = "Bus: ',StructObject{i},'";']);
+    eval(['k',StructObject{i},'.Dimensions = 1;']);
+    eval(['k',StructObject{i},'.DimensionsMode = "Fixed";']);
+    eval(['k',StructObject{i},'.Complexity = "real";']);
+    eval(['k',StructObject{i},'.CoderInfo.StorageClass = "Custom";']);
+    eval(['k',StructObject{i},'.CoderInfo.CustomStorageClass = "ExportToFile";']);
+    eval(['k',StructObject{i},'.CoderInfo.CustomAttributes.HeaderFile = simulink_signal_header;']);
+    eval(['k',StructObject{i},'.CoderInfo.CustomAttributes.DefinitionFile = simulink_signal_source;']);
+end
 
 %清除StructObject{i}_elems的基础工作区临时变量
 for i = 1:size(StructObject,1)

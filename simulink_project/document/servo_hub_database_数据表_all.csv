@@ -1,5 +1,5 @@
 ﻿VariableName,NameZh,Category,Access,DataType,Dimension,DefaultValue,Unit,Remarks
-b,速度阻尼系数,,RW,single,1,," Nm/(rad/s)",
+b,速度阻尼系数,PmsmConfig,RW,single,1,," Nm/(rad/s)",
 fc,静摩擦大小,PmsmConfig,RW,single,1,," NM/(rad/s)",
 flux,磁链系数,PmsmConfig,RW,single,1,," Wb",
 j,转子惯量,PmsmConfig,RW,single,1,," kg.m^2",
@@ -11,7 +11,7 @@ r,定子电阻,PmsmConfig,RW,single,1,," ohm",
 rated_current,电机额定电流,PmsmConfig,RW,single,1,," A",
 speed_max_rpm,电机最大转速,PmsmConfig,RW,single,1,," A",
 i_abc_now_A,当前三相电流,ElecIdSinInput,RO,single,3,0,A,
-state_now,激励信号状态标志位,ElecIdSinOutput,RO,uint8,1,0,,"-1：激励信号错误，无法搜索到满足信噪比条件的激励信号
+state_now,激励信号状态标志位,ElecIdSinOutput,RO,int8,1,0,,"-1：激励信号错误，无法搜索到满足信噪比条件的激励信号
 0：空闲状态，激励信号等待启动，重新使能电机进入电气辨识模式，将会重新复位该模块，状态从0开始
 1：激励信号搜索阶段
 2：激励信号稳定激励阶段，1->2上升沿时刻，立即开始离线波形采集
@@ -28,7 +28,3 @@ init_fs_Hz,初始激励频率,ElecIdSinConfig,RW,single,1,500,Hz,模块内部参
 target_time_s,激励信号持续时间,ElecIdSinConfig,RW,single,1,0.4,s,模块内部参数，根据硬件平台支持的离线波形采集最大时间来确定
 u_max_V,电气辨识最大电压,ElecIdSinConfig,RW,single,1,12,V,辨识过程中激励电压最大值，一般设定为母线电压一半，如母线电压24V，该参数应当设定为12V
 wait_time_s,激励信号自动调整等待时间,ElecIdSinConfig,RW,single,1,0.2,s,模块内部参数，一般不需要更改
-pmsm_config,电机参数,Axis,RW,Bus: PmsmConfig,1,,,电机参数结构体
-elec_id_input,电气辨识模块输入,Axis,RW,Bus: ElecIdSinInput,1,,,电气辨识模块输入结构体
-elec_id_config,电气辨识模块配置,Axis,RW,Bus: ElecIdSinConfig,1,,,电气辨识模块配置结构体
-elec_id_output,电器辨识模块输出,Axis,RW,Bus: ElecIdSinOutput,1,,,电器辨识模块输出结构体
