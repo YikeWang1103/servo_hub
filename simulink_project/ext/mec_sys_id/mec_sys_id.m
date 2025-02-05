@@ -193,6 +193,9 @@ if best_index == 1
     display(B);
 end
 
+%% 滤波器参数整定
+filter_parameter_tune();
+
 %% 已知系统惯量进行参数整定
 wn = 1/ (2.12 * pc.iq_ctl_dt_s) * 0.01 * pc.current_bandwidth_percent;  %电流环闭环带宽
 if J > 0
@@ -217,15 +220,14 @@ logMessage(logFileName, '**************************** ');
 if best_index == 1 && J > 0  %一阶惯量系统能够直接分解出转子惯量
     logMessage(logFileName, ['J is ',num2str(J),' kg*m^2']);
     logMessage(logFileName, ['B is ',num2str(B),' N*m/(rad/s)']);
-    logMessage(logFileName, ['kp_s is ',num2str(kp_s),' V/A']);
-    logMessage(logFileName, ['ki_s is ',num2str(ki_s),' V/(A*s)']);
-    logMessage(logFileName, ['kp_p is ',num2str(kp_p),' V/A']);
+    logMessage(logFileName, ['kp_s is ',num2str(kp_s),' A/(rad/s)']);
+    logMessage(logFileName, ['ki_s is ',num2str(ki_s),' A/rad']);
+    logMessage(logFileName, ['kp_p is ',num2str(kp_p),' Hz']);
 else
     logMessage(logFileName, 'J is Error ');
     logMessage(logFileName, 'B is Error ');
 end
 
-%% 滤波器参数整定
-% filter_parameter_tune();
+
 
  
