@@ -194,7 +194,7 @@ if best_index == 1
 end
 
 %% 滤波器参数整定
-filter_parameter_tune();
+%filter_parameter_tune();
 
 %% 已知系统惯量进行参数整定
 wn = 1/ (2.12 * pc.iq_ctl_dt_s) * 0.01 * pc.current_bandwidth_percent;  %电流环闭环带宽
@@ -204,10 +204,15 @@ else
     km = 1;
 end
 
+%默认输出串联PI控制器参数
 ki_s = wn / (pc.delta^2);
 kp_s = pc.delta * ki_s / km;
 wc = pc.delta * ki_s;
 kp_p = wc / 4 * 0.01 * pc.pos_bandwidth_percent;
+
+if pc.ctl_type == 1  %转化输出并联PI控制器参数
+    ki_s = ki_s * kp_s;
+end
 
 display(ki_s);
 display(kp_s);
