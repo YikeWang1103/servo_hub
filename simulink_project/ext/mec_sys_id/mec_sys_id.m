@@ -205,9 +205,19 @@ else
 end
 
 %默认输出串联PI控制器参数
-ki_s = wn / (pc.delta^2);
-kp_s = pc.delta * ki_s / km;
-wc = pc.delta * ki_s;
+ki_s = wn / (pc.delta^2) * 0.01 * pc.speed_bandwidth_percent;
+kp_s = pc.delta * ki_s / km * 0.01 * pc.speed_bandwidth_percent;
+
+%计算速度闭环控制带宽wc
+wc_e = pc.delta * ki_s;  %根据理论穿越频率估计
+wc_r = 0.35 / (J / (pc.kt_NM_A * pc.iq_max) * 0.8);   %根据最大iq_max 限制估计闭环带宽
+if wc_r < wc_e  %选取最小的限制
+    wc = wc_r;
+else
+    wc = wc_e;
+end
+%TODO 考虑速度观测滤波环路影响
+
 kp_p = wc / 4 * 0.01 * pc.pos_bandwidth_percent;
 
 if pc.ctl_type == 1  %转化输出并联PI控制器参数
@@ -233,6 +243,3 @@ else
     logMessage(logFileName, 'B is Error ');
 end
 
-
-
- 

@@ -10,6 +10,8 @@
     "search_end_fit_percent": 50,
     "end_frq_hz": 1000,
     "delta": 6,
+    "speed_bandwidth_percent": 100,
     "pos_bandwidth_percent": 80,
-    "ctl_type": 1
+    "ctl_type": 1,
+    "iq_max": 10
 }
