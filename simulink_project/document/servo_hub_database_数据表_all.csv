@@ -35,3 +35,8 @@ end_fs_Hz,扫描终止频率,MecIdConfig,RW,single,1,1000,Hz,
 start_fs_Hz,扫描起始频率,MecIdConfig,RW,single,1,100,Hz,
 target_time_s,激励信号持续时间,MecIdConfig,RW,single,1,0.4,s,离线波形需要采集到完整的激励信号
 i_max_A,辨识过程中最大目标力矩电流iq,MecIdConfig,RW,single,1,1,A,一般设置为电机额定电流，注意这里是iq的电流最大值，是峰值电流，不是电机额定电流有效值
+state_now,激励信号状态标志位,MecIdOutput,RO,int8,1,0,,"-1：激励信号错误，无法搜索到满足信噪比条件的激励信号
+0：空闲状态，激励信号等待启动，重新使能电机进入电气辨识模式，将会重新复位该模块，状态从0开始
+1：激励信号搜索阶段
+2：激励信号稳定激励阶段，1->2上升沿时刻，立即开始离线波形采集
+3：激励信号结束"
