@@ -57,7 +57,7 @@ yr = yr(2:end);
 t = tr(3:end);  
 u = ur(3:end) * pc.kt_NM_A;  %当前电流信号 A
 
-pos_red = (yr - yr(1)) / pc.enc_line_p_n * 2*pi;  %转化为位置单位  rad
+pos_red = (yr - yr(1)) / pc.enc_line_p_n * 2*pi;  %转化为位置单位  rad  减去第一个位置偏移
 
 fit_point_num = 1 / pc.end_frq_hz / pc.ts_s;
 
@@ -88,9 +88,9 @@ estimationData = iddata(y, u, pc.ts_s);
 % 自动搜索拟合阶数，选择匹配度最大的模型 
  
 % 设定传递函数模型的阶数 
-num_poles = 2:2:search_max_nx;
+num_poles = 1:2:search_max_nx;
 % num_zeros = num_poles;
-num_zeros = num_poles-2;
+num_zeros = num_poles-1;
 
 orders = [num_poles', num_zeros'];
 
@@ -119,6 +119,9 @@ else
     disp('没有找到大于 pc.search_end_fit_percent  的值');
 end
 
+display(fit_percents);
+
+
 % % 使用最高匹配度模型
 % [~, best_index] = max(fit_percents);
 
@@ -134,13 +137,6 @@ compare(estimationData, best_model);
 %% 归一化分子
 G_normalized = best_model;
 display(G_normalized);
-
-
-% %% 计算系统带宽
-% bw = bandwidth(G_normalized)/2/pi;
-% 
-% disp(['Bandwidth: ', num2str(bw), ' Hz']);
-
 
 %% 辨识模型转化为离散模型和原始模型对比伯德图
 subplot(2,2,3);
@@ -162,30 +158,10 @@ if pc.disp_figure  == 1
     grid on;
 end
 
-%% 如果是二阶系统 计算系统惯量
+%% 如果是一阶系统 计算系统惯量
 if best_index == 1
-    ZH = tf_div(G_normalized);
-    % 对二阶传递函数分解
-    ZH = tf_div(G_normalized);
-    H1 = ZH(1);
-    H2 = ZH(2);
-    display(H1);
-    display(H2);
-    %选择时间常数更大的传递函数
-    [num1, den1] = tfdata(H1, 'v');     % 获取原始分子和分母系数
-    tt1 = den1(1) / den1(2);
-    
-    [num2, den2] = tfdata(H2, 'v');     % 获取原始分子和分母系数
-    tt2 = den2(1) / den2(2);
-    
-    if tt1 < tt2
-        disp('H2 is J B tf');
-        HRL = H2;  %H2为 机械传递函数
-    else
-        disp('H1 is J B tf');
-        HRL = H1;  %H1为 机械传递函数
-    end
-
+    ZH = tf_div(G_normalized);  
+    HRL = ZH(1);
     [num_rl, den_rl] = tfdata(HRL, 'v');     % 获取原始分子和分母系数
     J = den_rl(1);
     B = den_rl(2);
@@ -229,7 +205,7 @@ display(kp_s);
 display(kp_p);
 
 % 定义日志文件名
-logFileName = 'mec_id_logfile.txt';
+logFileName = 'logfile.txt';
 logMessage(logFileName, '**************************** ');
 
 if best_index == 1 && J > 0  %一阶惯量系统能够直接分解出转子惯量
