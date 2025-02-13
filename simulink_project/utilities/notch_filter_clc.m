@@ -1,5 +1,5 @@
 function [y1, y0, u2, u1, u0] = notch_filter_clc(b0, b2, depth, t)
-    % b0 是位置,b2 是宽度，b1/b2 是深度 t 是采样时间
+    % b0 是位置,b2 是宽度，depth 是深度 t 是采样时间
     b1 = depth * b2;
 
     num3 = (t^2*b0^2 + 2*b1*t + 4) / (t^2*b0^2 + 2*b2*t + 4);

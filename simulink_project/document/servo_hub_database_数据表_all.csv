@@ -40,3 +40,10 @@ state_now,激励信号状态标志位,MecIdOutput,RO,int8,1,0,,"-1：激励信�
 1：激励信号搜索阶段
 2：激励信号稳定激励阶段，1->2上升沿时刻，立即开始离线波形采集
 3：激励信号结束"
+iq_tar_A,速度环输出目标电流,NotchFilterInput,RO,single,1,0,A,
+u0,前馈系数0,NotchFilterConfig,RW,single,6,,,
+iq_tar_filter_A,滤波后的目标电流,NotchFilterOutput,RO,single,1,,,
+u1,前馈系数1,NotchFilterConfig,RW,single,6,,,
+u2,前馈系数2,NotchFilterConfig,RW,single,6,,,如果不滤波则将u2设置为1，其他系数都设置为0
+y0,反馈系数0,NotchFilterConfig,RW,single,6,,,
+y1,反馈系数1,NotchFilterConfig,RW,single,6,,,
