@@ -59,7 +59,7 @@ u = ur(3:end) * pc.kt_NM_A;  %当前电流信号 A
 
 pos_red = (yr - yr(1)) / pc.enc_line_p_n * 2*pi;  %转化为位置单位  rad  减去第一个位置偏移
 
-fit_point_num = 1 / pc.end_frq_hz / pc.ts_s;
+fit_point_num = double(uint32(1 / pc.end_frq_hz / pc.ts_s));
 
 %将fit_point_num  设置为奇数
 if mod(fit_point_num, 2) == 0
