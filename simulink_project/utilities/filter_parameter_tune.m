@@ -57,14 +57,14 @@ for i = 1:length(locs)
 end
 
 bw_index = find(mag_dB <= -3, 1)-1;
-bw = f(bw_index); % 查找-3dB带宽
-fprintf('截止频率: %.2f Hz\n', bw);
+% bw = f(bw_index); % 查找-3dB带宽
+% fprintf('截止频率: %.2f Hz\n', bw);
 
 if pc.disp_figure  == 1
     % 标记截止频率
-    plot(bw, mag_dB(bw_index), 'r*');
+    plot(mag_dB(bw_index), 'r*');
     
-    legend('伯德图', '共振峰', '截止频率');
+    legend('伯德图', '共振峰');
 end
 
 

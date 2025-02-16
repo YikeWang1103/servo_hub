@@ -4,7 +4,7 @@ clc;close all;
 mec_sys_id_config_updata;
 
 %% 配置参数读取
-search_max_nx = 8; %辨识对象阶数 搜索最大阶数 固定阶数
+search_max_nx = 10; %辨识对象阶数 搜索最大阶数 固定阶数
 T_unit = 0.001;  %离线波形采集的时间单位是ms
 J = 1e-7;
 B = 1e-7;
@@ -88,9 +88,7 @@ estimationData = iddata(y, u, pc.ts_s);
 % 自动搜索拟合阶数，选择匹配度最大的模型 
  
 % 设定传递函数模型的阶数 
-num_poles = 2:2:search_max_nx;
-num_poles(1) = 1;
-% num_zeros = num_poles;
+num_poles = 1:3:search_max_nx;
 num_zeros = num_poles-2;
 num_zeros(1) = 0;
 
@@ -179,6 +177,18 @@ display(notch_frq);
 display(notch_width);
 display(notch_depth);
 
+b0 = notch_frq(1)*2*pi;     %陷波滤波器频率 rad/s
+b2 = notch_width(1)*2*pi;      %滤波宽度 rad/s
+depth = notch_depth(1); %滤波器深度  0.1 = -20db, 0.01 = -40db  以此类推
+b1 = b2 * depth;
+
+if notch_frq(1) ~= 0
+    
+    notch_tf = tf([1 b1 b0^2], [1 b2 b0^2]); 
+else
+    notch_tf = tf(1); 
+end
+
 
 %% 已知系统惯量进行参数整定
 wn = 1/ (2.12 * pc.iq_ctl_dt_s) * 0.01 * pc.current_bandwidth_percent;  %电流环闭环带宽
@@ -195,7 +205,7 @@ kp_s = pc.delta * ki_s / km * 0.01 * pc.speed_bandwidth_percent;
 %计算速度闭环控制带宽wc
 wc_e = pc.delta * ki_s;  %根据理论穿越频率估计
 wc_r = 0.35 / (J / (pc.kt_NM_A * pc.iq_max) * 0.8);   %根据最大iq_max 限制估计闭环带宽
-wc = min([wc_r, wc_e, bw*2*pi]); %选取最小的限制
+wc = min([wc_r, wc_e]); %选取最小的限制
  
 
 %TODO 考虑速度观测滤波环路影响
@@ -208,6 +218,31 @@ end
 display(ki_s);
 display(kp_s);
 display(kp_p);
+
+%% 绘制速度、位置闭环阶跃响应
+% ki_s = 500;   %TODO 增加增益搜索算法
+% kp_s = 3;
+% kp_p = 5;
+
+speed_pi_tf = tf([kp_s, ki_s],[1 ,0]);
+speed_open_loop_tf = speed_pi_tf * notch_tf * G_normalized;
+speed_close_loop_tf = speed_open_loop_tf / (1+speed_open_loop_tf);
+
+pos_p_tf = tf(1, [1 ,0]);
+pos_open_loop_tf =  kp_p * speed_close_loop_tf * pos_p_tf;
+pos_close_loop_tf = pos_open_loop_tf / (1+pos_open_loop_tf);
+
+if pc.disp_figure  == 1
+    figure;
+    subplot(2, 1, 1);
+    step(speed_close_loop_tf);
+    % [ys,tu,ts,tm,ov] = Fun_Step_Performance(st, sy);
+    legend('speed close loop tf');
+    subplot(2, 1, 2);
+    step(pos_close_loop_tf);
+    legend('pos close loop tf');
+    grid on;
+end
 
 % 定义日志文件名
 logFileName = 'logfile.txt';
@@ -222,10 +257,8 @@ if  J > 0  %一阶惯量系统能够直接分解出转子惯量
     logMessage(logFileName, ['notch_frq is ',num2str(notch_frq),' Hz']);
     logMessage(logFileName, ['notch_width is ',num2str(notch_frq),' Hz']);
     logMessage(logFileName, ['notch_depth is ',num2str(notch_depth),' ']);
- 
 else
     logMessage(logFileName, 'J is Error ');
     logMessage(logFileName, 'B is Error ');
 end
-% figure;
-% pid_turn_auto(G_normalized, bw*2*pi);
+
