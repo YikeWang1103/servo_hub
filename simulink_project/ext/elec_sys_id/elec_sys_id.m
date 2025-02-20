@@ -11,6 +11,8 @@ nx = 2;  %电气辨识模型固定二阶
 T_unit = 0.001;  %离线波形采集的时间单位是ms
 V_uint = 0.001;  %离线波形采集的电压单位是mV
 A_uint = 0.001;  %离线波形采集的电流单位是mA
+delay = pc.iq_ctl_dt_s;  %电流采样延迟时间
+
 
 if pc.disp_figure == 0
     figure('Visible', 'off');
@@ -143,9 +145,13 @@ elseif pc.motor_type == 2
     R_p2p = den_rl(2);
 end
 
+
+%% 通过采样延迟直接计算电阻电感
+R_p2p = G_normalized.Denominator{1}(3) * 2;
+L_p2p = (G_normalized.Denominator{1}(2) - G_normalized.Denominator{1}(3) * delay) *2 ;
+
 display(L_p2p);
 display(R_p2p);
-
 
 %% 辨识模型转化为离散模型和原始模型对比伯德图
 % Visualize the results
@@ -193,5 +199,41 @@ else
     logMessage(logFileName, ['ki is ',num2str(ki),' V/(A*s)']);
 end  
 
+% figure;
+% 
+% i_sgo = sgolayfilt(y, 3, 11);  %多项式拟合
+% di_dt = diff(i_sgo)./pc.ts_s; % 中心差分方法, 这将减少两个点的长度
+% 
+% plot(t(1:end-1), di_dt);
+% 
+% du = L_p2p.*0.5.*di_dt;
+% 
+% uu = (u(1:end-1) - du);
+% figure;
+% plot(t(1:end-1), uu);
+% 
+% X = y(1:end-1);
+% Y = uu;
+% 
+% % 使用 polyfit 进行一元一次拟合，1 表示一次多项式
+% p = polyfit(X, Y, 1);
+% 
+% % 输出拟合结果
+% disp('拟合系数 (斜率和截距):');
+% disp(p);
+% 
+% % 生成拟合直线的 y 值
+% y_fit = polyval(p, X);
+% 
+% % 绘制原始数据点和拟合直线
+% figure;
+% plot(X, Y, 'o'); % 原始数据点
+% hold on;
+% plot(X, y_fit, '-r'); % 拟合直线
+% xlabel('x');
+% ylabel('y');
+% title('一元一次函数拟合');
+% legend('原始数据', '拟合直线');
+% grid on;
 
 
