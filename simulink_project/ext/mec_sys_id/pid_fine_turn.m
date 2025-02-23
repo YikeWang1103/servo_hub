@@ -1,4 +1,3 @@
-close all;
 
 % % 定义系统传递函数
 G = notch_tf * G_normalized;
@@ -64,12 +63,11 @@ display(sys_cl_opt_info);
 
 
 % 绘制阶跃响应
-figure;
-
-sys_cl_optd = c2d(sys_cl_opt, dt, 'tustin');
-step(sys_cl_optd, 0:dt:step_time);
-title('优化后的阶跃响应');
-grid on;
+% figure;
+% sys_cl_optd = c2d(sys_cl_opt, dt, 'tustin');
+% step(sys_cl_optd, 0:dt:step_time);
+% title('优化后的阶跃响应');
+% grid on;
 
 display(Kp_opt);
 display(Ki_opt);
