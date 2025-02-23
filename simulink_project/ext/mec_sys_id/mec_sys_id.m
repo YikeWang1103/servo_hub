@@ -1,4 +1,4 @@
-clc;close all;
+clear;clc;close all;
 
 %% 更新工程配置参数
 mec_sys_id_config_updata;
@@ -183,7 +183,6 @@ depth = notch_depth(1); %滤波器深度  0.1 = -20db, 0.01 = -40db  以此类�
 b1 = b2 * depth;
 
 if notch_frq(1) ~= 0
-    
     notch_tf = tf([1 b1 b0^2], [1 b2 b0^2]); 
 else
     notch_tf = tf(1); 
@@ -220,9 +219,9 @@ display(kp_s);
 display(kp_p);
 
 %% 绘制速度、位置闭环阶跃响应
-% ki_s = 500;   %TODO 增加增益搜索算法
-% kp_s = 3;
-% kp_p = 5;
+% ki_s = 71;   %TODO 增加增益搜索算法
+% kp_s = 0.001;
+% kp_p = 100;
 
 speed_pi_tf = tf([kp_s, ki_s],[1 ,0]);
 speed_open_loop_tf = speed_pi_tf * notch_tf * G_normalized;
