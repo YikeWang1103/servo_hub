@@ -18,7 +18,7 @@ if method == 1
 % 使用粒子群优化进行全局优化  'UseParallel', true  使用并行计算
 % 'HybridFcn', @fmincon, ...         % 混合局部搜索
 options = optimoptions('particleswarm', ...
-    'SwarmSize', 200, ...         % 粒子数量（默认：min(10*nvars, 100)）
+    'SwarmSize', 300, ...         % 粒子数量（默认：min(10*nvars, 100)）
     'MaxIterations', 200, ...     % 最大迭代次数
     'InertiaRange', [0.8 1.2], ...  % 惯性权重范围（控制全局/局部搜索） 初期增强全局搜索，后期转向局部优化
     'SelfAdjustmentWeight', 1.49, ... % 个体学习因子
