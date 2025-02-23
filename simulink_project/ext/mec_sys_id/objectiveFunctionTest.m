@@ -7,11 +7,12 @@ close all;
 %稳定性
 
 %% 定义被控对象传递函数
-G = tf([1],[1 1 1]);
+G = notch_tf * G_normalized;
  
+
 %% 定义PI控制器
-Kp = 1;
-Ki = 1;
+Kp = 2;
+Ki = 500;
 C = tf([Kp Ki], [1 0]);
 
 %% 评价函数参数
@@ -38,7 +39,7 @@ n = length(b) - 1;  % 分母阶数
 num = length(t);
 y = zeros(1, num);
 u = zeros(1, num);  
-e = zeros(1, num);
+e = ones(1, num);
 I = 0;       % 积分项
 r = ones(1, num);  %阶跃响应
 
@@ -67,11 +68,11 @@ plot(t, u);
 hold on; grid on;
 %% J性能指标计算
 %% 检查稳定性
-poles = pole(sys_cl);
-if any(real(poles) >= 0)
-    J = 1e10; % 不稳定时返回大误差惩罚
-    return;
-end
+% poles = pole(sys_cl);
+% if any(real(poles) >= 0)
+%     J = 1e10; % 不稳定时返回大误差惩罚
+%     return;
+% end
 
 % 处理不稳定或异常情况
 if any(isnan(y))
