@@ -269,7 +269,7 @@ if  J > 0  %一阶惯量系统能够直接分解出转子惯量
     logMessage(logFileName, ['ki_s is ',num2str(ki_s),' A/rad']);
     logMessage(logFileName, ['kp_p is ',num2str(kp_p),' Hz']);
     logMessage(logFileName, ['notch_frq is ',num2str(notch_frq),' Hz']);
-    logMessage(logFileName, ['notch_width is ',num2str(notch_frq),' Hz']);
+    logMessage(logFileName, ['notch_width is ',num2str(notch_width),' Hz']);
     logMessage(logFileName, ['notch_depth is ',num2str(notch_depth),' ']);
 else
     logMessage(logFileName, 'J is Error ');
