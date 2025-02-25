@@ -50,5 +50,10 @@ y1,反馈系数1,NotchFilterConfig,RW,single,6,,,,
 speed_now_rad_s,当前速度,MecIdInput,RO,single,1,0,rad/s,,
 search_speed_max_rad_s,辨识过程中搜索频率的最大转速,MecIdConfig,RW,single,1,10,rad/s,一般设置为电机额定转速的 5%~10%，激励信号频率会根据设定的最大速度进行频率搜索,
 wait_time_s,搜索等待时间,MecIdConfig,RW,single,1,0.4,s,每次激励信号搜索等待的时间,
-signal_type,激励信号类型,MecIdConfig,RW,uint8,1,0,,"0：chirp 信号
-1：step  信号 ",
+signal_type,激励信号类型,MecIdConfig,RW,uint8,1,0,,"0：chirp 信号  一般惯量比小于15场合适用
+1：step  信号  大惯量无机械限位场合适用",
+pos_cmd_p,指令目标位置,InputShapingInput,RO,int32,1,0,P,,
+wn_Hz,末端振动抑制的频率,InputShapingConfig,RW,single,1,10,Hz,最小频率10Hz，由内部位置缓冲区大小决定,
+pos_cmd_shaping_p,整形后指令目标位置,InputShapingOutput,RO,int32,1,0,P,,
+run_frq_Hz,模块运行频率,InputShapingConfig,RW,single,1,10000,Hz,,
+pos_cmd_p_init,指令目标位置初始值,InputShapingInput,RO,int32,1,0,P,在调用模块初始化接口函数时候，会将该值对内部缓存进行全部初始化,
