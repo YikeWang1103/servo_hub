@@ -1,59 +1,86 @@
-﻿VariableName,NameZh,Category,Access,DataType,Dimension,DefaultValue,Unit,Remarks,父记录
-b,速度阻尼系数,PmsmConfig,RW,single,1,," Nm/(rad/s)",,
-fc,静摩擦大小,PmsmConfig,RW,single,1,," NM/(rad/s)",,
-flux,磁链系数,PmsmConfig,RW,single,1,," Wb",,
-j,转子惯量,PmsmConfig,RW,single,1,," kg.m^2",,
-ld,d定子电感,PmsmConfig,RW,single,1,," H",,
-lq,q定子电感,PmsmConfig,RW,single,1,," H",,
-peak_current,电机峰值电流,PmsmConfig,RW,single,1,," A",,
-pn,极对数,PmsmConfig,RW,single,1,," 个",,
-r,定子电阻,PmsmConfig,RW,single,1,," ohm",,
-rated_current,电机额定电流,PmsmConfig,RW,single,1,," A",,
-speed_max_rpm,电机最大转速,PmsmConfig,RW,single,1,," A",,
-i_abc_now_A,当前三相电流,ElecIdSinInput,RO,single,3,0,A,,
-state_now,激励信号状态标志位,ElecIdSinOutput,RO,int8,1,0,,"-1：激励信号错误，无法搜索到满足信噪比条件的激励信号
+﻿VariableName,NameZh,Category,Access,DataType,Dimension,DefaultValue,Unit,Index,Remarks,父记录
+b,速度阻尼系数,PmsmConfig,RW,single,1,," Nm/(rad/s)",1,,
+fc,静摩擦大小,PmsmConfig,RW,single,1,," NM/(rad/s)",2,,
+flux,磁链系数,PmsmConfig,RW,single,1,," Wb",3,,
+j,转子惯量,PmsmConfig,RW,single,1,," kg.m^2",4,,
+ld,d定子电感,PmsmConfig,RW,single,1,," H",5,,
+lq,q定子电感,PmsmConfig,RW,single,1,," H",6,,
+peak_current,电机峰值电流,PmsmConfig,RW,single,1,," A",7,,
+pn,极对数,PmsmConfig,RW,single,1,," 个",8,,
+r,定子电阻,PmsmConfig,RW,single,1,," ohm",9,,
+rated_current,电机额定电流,PmsmConfig,RW,single,1,," A",10,,
+speed_max_rpm,电机最大转速,PmsmConfig,RW,single,1,," A",11,,
+i_abc_now_A,当前三相电流,ElecIdSinInput,RO,single,3,0,A,12,,
+state_now,激励信号状态标志位,ElecIdSinOutput,RO,int8,1,0,,13,"-1：激励信号错误，无法搜索到满足信噪比条件的激励信号
 0：空闲状态，激励信号等待启动，重新使能电机进入电气辨识模式，将会重新复位该模块，状态从0开始
 1：激励信号搜索阶段
 2：激励信号稳定激励阶段，1->2上升沿时刻，立即开始离线波形采集
 3：激励信号结束",
 dt_s,"运行周期
-",ElecIdSinConfig,RW,single,1,0.0001,s,模块内部参数，由用户决定，一般和位置环控制频率同频,
-u_abc_tar_V,三相目标电压,ElecIdSinOutput,RO,single,3,0,V,,
-u_alpha_now_V,alpha 轴当前电压 ,ElecIdSinOutput,RO,single,1,0,V,用于离线数据采集,
-i_alpha_now_A,alpha 轴当前电流,ElecIdSinOutput,RO,single,1,0,A,用于离线数据采集,
-end_fs_Hz,终止频率,ElecIdSinConfig,RW,single,1,1,Hz,如果达到该频率 电流还没有达到目标值 则报错,
+",ElecIdSinConfig,RW,single,1,0.0001,s,14,模块内部参数，由用户决定，一般和位置环控制频率同频,
+u_abc_tar_V,三相目标电压,ElecIdSinOutput,RO,single,3,0,V,15,,
+u_alpha_now_V,alpha 轴当前电压 ,ElecIdSinOutput,RO,single,1,0,V,16,用于离线数据采集,
+i_alpha_now_A,alpha 轴当前电流,ElecIdSinOutput,RO,single,1,0,A,17,用于离线数据采集,
+end_fs_Hz,终止频率,ElecIdSinConfig,RW,single,1,1,Hz,18,如果达到该频率 电流还没有达到目标值 则报错,
 i_max_A,"电气辨识最大电流
-",ElecIdSinConfig,RW,single,1,1,A,辨识过程中超过设定的最大电流 1.2倍，则会立即停止辨识报错。一般该电流设置为电机额定电流,
-init_fs_Hz,初始激励频率,ElecIdSinConfig,RW,single,1,500,Hz,模块内部参数，一般不需要更改,
-target_time_s,激励信号持续时间,ElecIdSinConfig,RW,single,1,0.4,s,模块内部参数，根据硬件平台支持的离线波形采集最大时间来确定,
-u_max_V,电气辨识最大电压,ElecIdSinConfig,RW,single,1,12,V,辨识过程中激励电压最大值，一般设定为母线电压一半，如母线电压24V，该参数应当设定为12V,
-wait_time_s,激励信号自动调整等待时间,ElecIdSinConfig,RW,single,1,0.2,s,模块内部参数，一般不需要更改,
-iq_tar_A,目标力矩电流,MecIdOutput,RO,single,1,0,A,,
+",ElecIdSinConfig,RW,single,1,1,A,19,辨识过程中超过设定的最大电流 1.2倍，则会立即停止辨识报错。一般该电流设置为电机额定电流,
+init_fs_Hz,初始激励频率,ElecIdSinConfig,RW,single,1,500,Hz,20,模块内部参数，一般不需要更改,
+target_time_s,激励信号持续时间,ElecIdSinConfig,RW,single,1,0.4,s,21,模块内部参数，根据硬件平台支持的离线波形采集最大时间来确定,
+u_max_V,电气辨识最大电压,ElecIdSinConfig,RW,single,1,12,V,22,辨识过程中激励电压最大值，一般设定为母线电压一半，如母线电压24V，该参数应当设定为12V,
+wait_time_s,激励信号自动调整等待时间,ElecIdSinConfig,RW,single,1,0.2,s,23,模块内部参数，一般不需要更改,
+iq_tar_A,目标力矩电流,MecIdOutput,RO,single,1,0,A,24,,
 dt_s,"运行周期
-",MecIdConfig,RW,single,1,0.0001,s,,
-end_fs_Hz,扫描终止频率,MecIdConfig,RW,single,1,1000,Hz,,
-start_fs_Hz,扫描起始频率,MecIdConfig,RW,single,1,100,Hz,,
-target_time_s,激励信号持续时间,MecIdConfig,RW,single,1,0.4,s,离线波形需要采集到完整的激励信号,
-i_max_A,辨识过程中最大目标力矩电流iq,MecIdConfig,RW,single,1,1,A,一般设置为电机额定电流，注意这里是iq的电流最大值，是峰值电流，不是电机额定电流有效值,
-state_now,激励信号状态标志位,MecIdOutput,RO,int8,1,0,,"-1：激励信号错误，无法搜索到满足信噪比条件的激励信号
+",MecIdConfig,RW,single,1,0.0001,s,25,,
+end_fs_Hz,扫描终止频率,MecIdConfig,RW,single,1,1000,Hz,26,,
+start_fs_Hz,扫描起始频率,MecIdConfig,RW,single,1,100,Hz,27,,
+target_time_s,激励信号持续时间,MecIdConfig,RW,single,1,0.4,s,28,离线波形需要采集到完整的激励信号,
+i_max_A,辨识过程中最大目标力矩电流iq,MecIdConfig,RW,single,1,1,A,29,一般设置为电机额定电流，注意这里是iq的电流最大值，是峰值电流，不是电机额定电流有效值,
+state_now,激励信号状态标志位,MecIdOutput,RO,int8,1,0,,30,"-1：激励信号错误，无法搜索到满足信噪比条件的激励信号
 0：空闲状态，激励信号等待启动，重新使能电机进入电气辨识模式，将会重新复位该模块，状态从0开始
 1：激励信号搜索阶段
 2：激励信号稳定激励阶段，1->2上升沿时刻，立即开始离线波形采集
 3：激励信号结束",
-iq_tar_A,速度环输出目标电流,NotchFilterInput,RO,single,1,0,A,,
-u0,前馈系数0,NotchFilterConfig,RW,single,6,,,,
-iq_tar_filter_A,滤波后的目标电流,NotchFilterOutput,RO,single,1,,,,
-u1,前馈系数1,NotchFilterConfig,RW,single,6,,,,
-u2,前馈系数2,NotchFilterConfig,RW,single,6,,,如果不滤波则将u2设置为1，其他系数都设置为0,
-y0,反馈系数0,NotchFilterConfig,RW,single,6,,,,
-y1,反馈系数1,NotchFilterConfig,RW,single,6,,,,
-speed_now_rad_s,当前速度,MecIdInput,RO,single,1,0,rad/s,,
-search_speed_max_rad_s,辨识过程中搜索频率的最大转速,MecIdConfig,RW,single,1,10,rad/s,一般设置为电机额定转速的 5%~10%，激励信号频率会根据设定的最大速度进行频率搜索,
-wait_time_s,搜索等待时间,MecIdConfig,RW,single,1,0.4,s,每次激励信号搜索等待的时间,
-signal_type,激励信号类型,MecIdConfig,RW,uint8,1,0,,"0：chirp 信号  一般惯量比小于15场合适用
+iq_tar_A,速度环输出目标电流,NotchFilterInput,RO,single,1,0,A,31,,
+u0,前馈系数0,NotchFilterConfig,RW,single,6,,,32,,
+iq_tar_filter_A,滤波后的目标电流,NotchFilterOutput,RO,single,1,,,33,,
+u1,前馈系数1,NotchFilterConfig,RW,single,6,,,34,,
+u2,前馈系数2,NotchFilterConfig,RW,single,6,,,35,如果不滤波则将u2设置为1，其他系数都设置为0,
+y0,反馈系数0,NotchFilterConfig,RW,single,6,,,36,,
+y1,反馈系数1,NotchFilterConfig,RW,single,6,,,37,,
+speed_now_rad_s,当前速度,MecIdInput,RO,single,1,0,rad/s,38,,
+search_speed_max_rad_s,辨识过程中搜索频率的最大转速,MecIdConfig,RW,single,1,10,rad/s,39,一般设置为电机额定转速的 5%~10%，激励信号频率会根据设定的最大速度进行频率搜索,
+wait_time_s,搜索等待时间,MecIdConfig,RW,single,1,0.4,s,40,每次激励信号搜索等待的时间,
+signal_type,激励信号类型,MecIdConfig,RW,uint8,1,0,,41,"0：chirp 信号  一般惯量比小于15场合适用
 1：step  信号  大惯量无机械限位场合适用",
-pos_cmd_p,指令目标位置,InputShapingInput,RO,int32,1,0,P,,
-wn_Hz,末端振动抑制的频率,InputShapingConfig,RW,single,1,10,Hz,最小频率10Hz，由内部位置缓冲区大小决定,
-pos_cmd_shaping_p,整形后指令目标位置,InputShapingOutput,RO,int32,1,0,P,,
-run_frq_Hz,模块运行频率,InputShapingConfig,RW,single,1,10000,Hz,,
-pos_cmd_p_init,指令目标位置初始值,InputShapingInput,RO,int32,1,0,P,在调用模块初始化接口函数时候，会将该值对内部缓存进行全部初始化,
+pos_cmd_p,指令目标位置,InputShapingInput,RO,int32,1,0,P,42,,
+wn_Hz,末端振动抑制的频率,InputShapingConfig,RW,single,1,10,Hz,43,最小频率10Hz，由内部位置缓冲区大小决定,
+pos_cmd_shaping_p,整形后指令目标位置,InputShapingOutput,RO,int32,1,0,P,44,,
+run_frq_Hz,模块运行频率,InputShapingConfig,RW,single,1,10000,Hz,45,,
+pos_cmd_p_init,指令目标位置初始值,InputShapingInput,RO,int32,1,0,P,46,在调用模块初始化接口函数时候，会将该值对内部缓存进行全部初始化,
+channel_map,示波器通道映射,ScopeConfig,RW,uint32,16,,,47,16个通道的示波器参数映射(高24位Index，低8位数组下标）,
+channel_switch,示波器通道开关,ScopeConfig,RW,uint16,1,,,48,bit15-bit0二进制，表示通道16-通道1,
+control_word,示波器控制字,ScopeControl,RW,uint16,1,,-,49,"    kScopeNull = 0x00（空模式，无效）
+    kScopeConfig = 0x01（配置示波器参数）
+    kSampleTrigger = 0x02（触发采样）
+    kSampleImmediately = 0x03（立即采样）
+    kSampleStop = 0x04（停止采样）
+    kScopeReset = 0x06（重置示波器）",
+frame_data,示波器数据,ScopeData,RO,uint8,128,,,50,"示波器数据，一帧包含128字节
+byte0:通道号
+byte1:包索引
+byte2:数据长度
+byte3-byte7:保留0
+byte8-byte127:示波器数据",
+frame_info,数据信息,ScopeControl,RW,uint16,1,,,51,高8位-示波器通道，低8位-包索引（上位机通过设置这个参数，获取frame_data）,
+frame_num,数据包总数,ScopeControl,RO,uint8,16,,,52,16个通道当前的采样数据包个数（上位机获取每个通道的数据包数量，用于获取frame_data）,
+sample_interval,示波器采样间隔,ScopeConfig,RW,uint8,1,,,53,示波器采样间隔，默认1（n：n个中断采样一次）,
+sample_points,示波器采样点数,ScopeConfig,RW,uint32,1,,,54,采样点数 = 采样时间/采样周期,
+status_word,示波器状态字,ScopeControl,RO,uint16,1,,,55,"kScopeNormal = 0（示波器正常）
+kScopeError = 1（示波器异常）
+kSampleSuccess = 2（采样完成）",
+trigger_delay,触发采样延时,ScopeConfig,RW,uint8,1,,,56,0-99（0%-99%）,
+trigger_mode,触发采样模式,ScopeConfig,RW,uint8,1,,,57,0-下降沿触发，1-上升沿触发,
+trigger_source,触发采样信号,ScopeConfig,RW,uint32,1,,,58,触发信号的索引值（飞书表格Index）,
+trigger_threshold,触发采样阈值,ScopeConfig,RW,int32,1,,,59,触发阈值（取决于采样信号数据类型，32位数据只是用来存储二进制，上位机和嵌入式进行类型转化）,
+waveform_data_array,波形参数数组,WaveformData,RO,int32,6,,,60,嵌入式端的原始值（在任务中刷新）,
+waveform_map_info,波形参数映射,WaveformMap,RW,int32,6,,,61,参数的索引值（飞书表格Index）,
