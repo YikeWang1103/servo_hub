@@ -711,6 +711,16 @@
               <FileType>1</FileType>
               <FilePath>..\..\..\..\simulink_code_gen\speed_obs_pll.c</FilePath>
             </File>
+            <File>
+              <FileName>pos_ctl_p.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\..\simulink_code_gen\pos_ctl_p.c</FilePath>
+            </File>
+            <File>
+              <FileName>pos_tra_gen.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\..\simulink_code_gen\pos_tra_gen.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

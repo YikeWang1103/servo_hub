@@ -157,7 +157,7 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
         if (speed_ctl_div++ >= 1)
         {
             speed_ctl_div = 0;
-            pmsm_pid_ctl_step2();  //速度环运行步骤
+            pmsm_pid_ctl_step2();  //位置速度环运行步骤
         } 
 
 		pmsm_pid_ctl_step1();  //电流环运行步骤
