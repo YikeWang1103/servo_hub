@@ -1,6 +1,12 @@
 
 targetFolder = '..\simulink_code_gen';
 
+%检查文件夹是否存在
+if ~exist(targetFolder, 'dir')
+    % 如果不存在，则创建该文件夹
+    mkdir(targetFolder);
+end
+
 % 调用uigetfile函数，让用户选择一个文件
 [file, path] = uigetfile('*.slx', '选择需要生成代码的模型文件');
 
