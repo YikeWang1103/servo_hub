@@ -67,10 +67,10 @@ typedef struct
 #pragma endregion // ANALOG
 
 #pragma region // TIMERS
-#define PWM_TIM_ARR                 (6000u)  // PWM定时器ARR值，此宏可直接用于CubeMX配置框（No Check）
-#define PWM_TIM_ARR_HALF            (3000u)  // PWM定时器ARR值的一半，此宏可直接用于CubeMX配置框（No Check）
-#define PWM_TIM_ARR_P_LIMIT         (5400u)  // PWM定时器ARR上限值（PWM_TIM_ARR * 90%）
-#define PWM_TIM_ARR_LIMIT_HALF      (2700u)  // PWM定时器ARR上限值的一半
+#define PWM_TIM_ARR                 (1200u)  // PWM定时器ARR值，此宏可直接用于CubeMX配置框（No Check）
+#define PWM_TIM_ARR_HALF            (600u)   // PWM定时器ARR值的一半，此宏可直接用于CubeMX配置框（No Check）
+#define PWM_TIM_ARR_P_LIMIT         (1080u)  // PWM定时器ARR上限值（PWM_TIM_ARR * 90%）
+#define PWM_TIM_ARR_LIMIT_HALF      (540u)   // PWM定时器ARR上限值的一半
 #define PWM_TIM_ARR_N_LIMIT         (0u)     // PWM定时器ARR下限值（0）
 
 #define PWM_TIM_HANDLE              (htim1)

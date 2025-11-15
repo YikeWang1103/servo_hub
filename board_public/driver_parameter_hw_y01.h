@@ -9,7 +9,7 @@ extern "C"
 #endif
 
 // 硬件固有参数
-#define CURRENT_FREQUENCY_HZ            (20000.0f)  // 电流环工作频率
+#define CURRENT_FREQUENCY_HZ            (100000.0f) // 电流环工作频率
 #define POSITION_FREQUENCY_HZ           (10000.0f)  // 位置环工作频率
 
 #define UVW_CURRENT_SAMP_RES            (0.002f)    // UVW电流采样电阻值 Ω

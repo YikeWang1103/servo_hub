@@ -152,7 +152,7 @@ void CURRENT_LOOP_IRQ_TASK(ADC_HandleTypeDef *hadc)
         if (position_frq_div == 0) // 运行位置环  10KHZ
         {
             HAL_EXTI_GenerateSWI(&kExtiHandle); // 触发位置环软件中断
-            position_frq_div = 1;               // 1:10KHZ 位置环   3:5KHZ 位置环
+            position_frq_div = 9;               // 1:10KHZ 位置环   3:5KHZ 位置环
         }
         else
         {
