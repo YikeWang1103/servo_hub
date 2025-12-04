@@ -100,6 +100,16 @@ typedef struct
     UNS32 Torque_slope; //力矩上升斜率
 }Profile_torque_mode;
 
+typedef struct
+{
+    INTEGER16 MIT_feedforward_torque; //MIT前馈力矩电流
+    INTEGER32 MIT_target_position; //MIT目标位置
+    UNS16 MIT_max_current; //MIT最大输出电流
+    UNS32 MIT_target_velocity; //MIT目标速度
+    UNS32 MIT_kp; //位置刚度
+    UNS32 MIT_kd; //速度阻尼系数
+}Manufacturer;
+
 UNS32 set_Controlword(UNS16 val);
 UNS16 get_Controlword(void);
 
@@ -261,4 +271,22 @@ UNS32 get_DC_link_circuit_voltage(void);
 
 UNS32 set_Torque_slope(UNS32 val);
 UNS32 get_Torque_slope(void);
+
+UNS32 set_MIT_feedforward_torque(INTEGER16 val);
+INTEGER16 get_MIT_feedforward_torque(void);
+
+UNS32 set_MIT_target_position(INTEGER32 val);
+INTEGER32 get_MIT_target_position(void);
+
+UNS32 set_MIT_max_current(UNS16 val);
+UNS16 get_MIT_max_current(void);
+
+UNS32 set_MIT_target_velocity(UNS32 val);
+UNS32 get_MIT_target_velocity(void);
+
+UNS32 set_MIT_kp(UNS32 val);
+UNS32 get_MIT_kp(void);
+
+UNS32 set_MIT_kd(UNS32 val);
+UNS32 get_MIT_kd(void);
 

@@ -1,6 +1,36 @@
 #include "Cia402_ObjectDictionary_Callback.h"
 #include "ecat_def.h"
 #include "data_param.h"
+UINT8 EtherCAT_Read_0x3001_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    OD_0x3001_MIT_feedforward_torque_Read_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Read_0x3002_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    OD_0x3002_MIT_target_position_Read_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Read_0x3003_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    OD_0x3003_MIT_max_current_Read_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Read_0x3004_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    OD_0x3004_MIT_target_velocity_Read_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Read_0x3005_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    OD_0x3005_MIT_kp_Read_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Read_0x3006_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    OD_0x3006_MIT_kd_Read_Callback(subindex, pData);
+    return 0;
+}
+
 UINT8 EtherCAT_Read_0x603F_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
     OD_0x603F_Error_code_Read_Callback(subindex, pData);
     return 0;
@@ -228,6 +258,54 @@ UINT8 EtherCAT_Read_0x60F4_Callback(UINT16 index, UINT8 subindex, UINT32 dataSiz
 
 UINT8 EtherCAT_Read_0x60FF_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
     OD_0x60FF_Target_velocity_Read_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Write_0x3001_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){
+        return 0;
+    }
+    OD_0x3001_MIT_feedforward_torque_Write_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Write_0x3002_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){
+        return 0;
+    }
+    OD_0x3002_MIT_target_position_Write_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Write_0x3003_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){
+        return 0;
+    }
+    OD_0x3003_MIT_max_current_Write_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Write_0x3004_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){
+        return 0;
+    }
+    OD_0x3004_MIT_target_velocity_Write_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Write_0x3005_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){
+        return 0;
+    }
+    OD_0x3005_MIT_kp_Write_Callback(subindex, pData);
+    return 0;
+}
+
+UINT8 EtherCAT_Write_0x3006_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess){
+    if(get_app_Comm_control_authority() == COMM_CONTROL_HOST){
+        return 0;
+    }
+    OD_0x3006_MIT_kd_Write_Callback(subindex, pData);
     return 0;
 }
 

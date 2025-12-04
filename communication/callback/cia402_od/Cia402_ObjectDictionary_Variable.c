@@ -29,6 +29,7 @@ Homing_mode kHoming_mode;
 Position_control_function kPosition_control_function;
 Profile_velocity_mode kProfile_velocity_mode;
 Profile_torque_mode kProfile_torque_mode;
+Manufacturer kManufacturer;
 
 UNS32 set_Controlword(UNS16 val){
     /* USER CODE BEGIN set_Controlword 0 */
@@ -948,5 +949,101 @@ UNS32 get_Torque_slope(void){
     kProfile_torque_mode.Torque_slope = get_app_Torque_slope() * 1000 / (get_app_Motor_rated_current() * MATH_ARMS2APEAK);
     /* USER CODE END get_Torque_slope */
     return kProfile_torque_mode.Torque_slope;
+}
+
+UNS32 set_MIT_feedforward_torque(INTEGER16 val){
+    /* USER CODE BEGIN set_MIT_feedforward_torque 0 */
+    /* USER CODE END set_MIT_feedforward_torque 0 */
+    kManufacturer.MIT_feedforward_torque = val;
+    /* USER CODE BEGIN set_MIT_feedforward_torque 1 */
+    set_app_MIT_feedforward_torque((float)val * 0.001f);
+    /* USER CODE END set_MIT_feedforward_torque 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+INTEGER16 get_MIT_feedforward_torque(void){
+    /* USER CODE BEGIN get_MIT_feedforward_torque */
+    kManufacturer.MIT_feedforward_torque = get_app_MIT_feedforward_torque() * 1000;
+    /* USER CODE END get_MIT_feedforward_torque */
+    return kManufacturer.MIT_feedforward_torque;
+}
+
+UNS32 set_MIT_target_position(INTEGER32 val){
+    /* USER CODE BEGIN set_MIT_target_position 0 */
+    /* USER CODE END set_MIT_target_position 0 */
+    kManufacturer.MIT_target_position = val;
+    /* USER CODE BEGIN set_MIT_target_position 1 */
+    set_app_Target_position(val);
+    /* USER CODE END set_MIT_target_position 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+INTEGER32 get_MIT_target_position(void){
+    /* USER CODE BEGIN get_MIT_target_position */
+    kManufacturer.MIT_target_position = get_app_Target_position();
+    /* USER CODE END get_MIT_target_position */
+    return kManufacturer.MIT_target_position;
+}
+
+UNS32 set_MIT_max_current(UNS16 val){
+    /* USER CODE BEGIN set_MIT_max_current 0 */
+    /* USER CODE END set_MIT_max_current 0 */
+    kManufacturer.MIT_max_current = val;
+    /* USER CODE BEGIN set_MIT_max_current 1 */
+    set_app_MIT_max_current((float)val * 0.001f);
+    /* USER CODE END set_MIT_max_current 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS16 get_MIT_max_current(void){
+    /* USER CODE BEGIN get_MIT_max_current */
+    kManufacturer.MIT_max_current = get_app_MIT_max_current() * 1000;
+    /* USER CODE END get_MIT_max_current */
+    return kManufacturer.MIT_max_current;
+}
+
+UNS32 set_MIT_target_velocity(UNS32 val){
+    /* USER CODE BEGIN set_MIT_target_velocity 0 */
+    /* USER CODE END set_MIT_target_velocity 0 */
+    kManufacturer.MIT_target_velocity = val;
+    /* USER CODE BEGIN set_MIT_target_velocity 1 */
+    set_app_MIT_target_velocity((float)val * 0.001f);
+    /* USER CODE END set_MIT_target_velocity 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 get_MIT_target_velocity(void){
+    /* USER CODE BEGIN get_MIT_target_velocity */
+    kManufacturer.MIT_target_velocity = get_app_MIT_target_velocity() * 1000;
+    /* USER CODE END get_MIT_target_velocity */
+    return kManufacturer.MIT_target_velocity;
+}
+
+UNS32 set_MIT_kp(UNS32 val){
+    /* USER CODE BEGIN set_MIT_kp 0 */
+    /* USER CODE END set_MIT_kp 0 */
+    kManufacturer.MIT_kp = val;
+    /* USER CODE BEGIN set_MIT_kp 1 */
+    set_app_MIT_kp((float)val * 0.001f);
+    /* USER CODE END set_MIT_kp 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 get_MIT_kp(void){
+    /* USER CODE BEGIN get_MIT_kp */
+    kManufacturer.MIT_kp = get_app_MIT_kp() * 1000;
+    /* USER CODE END get_MIT_kp */
+    return kManufacturer.MIT_kp;
+}
+
+UNS32 set_MIT_kd(UNS32 val){
+    /* USER CODE BEGIN set_MIT_kd 0 */
+    /* USER CODE END set_MIT_kd 0 */
+    kManufacturer.MIT_kd = val;
+    /* USER CODE BEGIN set_MIT_kd 1 */
+    set_app_MIT_kd((float)val * 0.001f);
+    /* USER CODE END set_MIT_kd 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 get_MIT_kd(void){
+    /* USER CODE BEGIN get_MIT_kd */
+    kManufacturer.MIT_kd = get_app_MIT_kd() * 1000;
+    /* USER CODE END get_MIT_kd */
+    return kManufacturer.MIT_kd;
 }
 

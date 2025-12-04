@@ -36,18 +36,21 @@
 * SubIndex 0<br>
 * SubIndex 1<br>
 * SubIndex 2<br>
+* SubIndex 3<br>
 */
 OBJCONST TSDOINFOENTRYDESC    OBJMEM asEntryDesc0x1600[] = {
 { DEFTYPE_UNSIGNED8 , 0x8 , ACCESS_READWRITE },
 { DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }, /* Subindex1 */
-{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }}; /* Subindex2 */
+{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }, /* Subindex2 */
+{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }}; /* Subindex3 */
 
 /**
 * \brief Object/Entry names
 */
 OBJCONST UCHAR OBJMEM aName0x1600[] = "Obj0x1600\000"
 "SubIndex 001\000"
-"SubIndex 002\000\377";
+"SubIndex 002\000"
+"SubIndex 003\000\377";
 #endif //#ifdef _OBJD_
 
 #ifndef _ECAT_APP_OBJECTS_H_
@@ -58,6 +61,7 @@ typedef struct OBJ_STRUCT_PACKED_START {
 UINT16 u16SubIndex0;
 UINT32 SI1; /* Subindex1 -  */
 UINT32 SI2; /* Subindex2 -  */
+UINT32 SI3; /* Subindex3 -  */
 } OBJ_STRUCT_PACKED_END
 TOBJ1600;
 #endif //#ifndef _ECAT_APP_OBJECTS_H_
@@ -67,7 +71,7 @@ TOBJ1600;
 */
 PROTO TOBJ1600 Obj0x1600
 #if defined(_ECAT_APP_) && (_ECAT_APP_ == 1)
-={2,0x60850010,0x605A0020}
+={3,0x60400010,0x60600008,0x00000008}
 #endif
 ;
 /** @}*/
@@ -89,18 +93,27 @@ PROTO TOBJ1600 Obj0x1600
 * SubIndex 0<br>
 * SubIndex 1<br>
 * SubIndex 2<br>
+* SubIndex 3<br>
+* SubIndex 4<br>
+* SubIndex 5<br>
 */
 OBJCONST TSDOINFOENTRYDESC    OBJMEM asEntryDesc0x1601[] = {
 { DEFTYPE_UNSIGNED8 , 0x8 , ACCESS_READWRITE },
 { DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }, /* Subindex1 */
-{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }}; /* Subindex2 */
+{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }, /* Subindex2 */
+{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }, /* Subindex3 */
+{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }, /* Subindex4 */
+{ DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE }}; /* Subindex5 */
 
 /**
 * \brief Object/Entry names
 */
 OBJCONST UCHAR OBJMEM aName0x1601[] = "Obj0x1601\000"
 "SubIndex 001\000"
-"SubIndex 002\000\377";
+"SubIndex 002\000"
+"SubIndex 003\000"
+"SubIndex 004\000"
+"SubIndex 005\000\377";
 #endif //#ifdef _OBJD_
 
 #ifndef _ECAT_APP_OBJECTS_H_
@@ -111,6 +124,9 @@ typedef struct OBJ_STRUCT_PACKED_START {
 UINT16 u16SubIndex0;
 UINT32 SI1; /* Subindex1 -  */
 UINT32 SI2; /* Subindex2 -  */
+UINT32 SI3; /* Subindex3 -  */
+UINT32 SI4; /* Subindex4 -  */
+UINT32 SI5; /* Subindex5 -  */
 } OBJ_STRUCT_PACKED_END
 TOBJ1601;
 #endif //#ifndef _ECAT_APP_OBJECTS_H_
@@ -120,7 +136,7 @@ TOBJ1601;
 */
 PROTO TOBJ1601 Obj0x1601
 #if defined(_ECAT_APP_) && (_ECAT_APP_ == 1)
-={2,0x60850010,0x605A0020}
+={5,0x30010010,0x30020020,0x30040020,0x30050020,0x30060020}
 #endif
 ;
 /** @}*/
@@ -587,6 +603,168 @@ PROTO TOBJ1C13 sTxPDOassign
 ={4,{0x1A00,0x1A01,0x1A02,0x1A03}}
 #endif
 ;
+/** @}*/
+
+
+
+/******************************************************************************
+*                    Object 0x3001 : MIT_feedforward_torque
+******************************************************************************/
+/**
+* \addtogroup 0x3001 0x3001 | MIT_feedforward_torque
+* @{
+* \brief Object 0x3001 (MIT_feedforward_torque) definition
+*/
+#ifdef _OBJD_
+/**
+* \brief Entry description
+*/
+OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x3001 = { DEFTYPE_INTEGER16 , 0x10 , ACCESS_READWRITE | OBJACCESS_RXPDOMAPPING };
+/**
+* \brief Object name
+*/
+OBJCONST UCHAR OBJMEM aName0x3001[] = "MIT_feedforward_torque\000\377";
+#endif //#ifdef _OBJD_
+
+/**
+* \brief Object variable
+*/
+PROTO INT16 MIT_feedforward_torque0x3001;
+/** @}*/
+
+
+
+/******************************************************************************
+*                    Object 0x3002 : MIT_target_position
+******************************************************************************/
+/**
+* \addtogroup 0x3002 0x3002 | MIT_target_position
+* @{
+* \brief Object 0x3002 (MIT_target_position) definition
+*/
+#ifdef _OBJD_
+/**
+* \brief Entry description
+*/
+OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x3002 = { DEFTYPE_INTEGER32 , 0x20 , ACCESS_READWRITE | OBJACCESS_RXPDOMAPPING };
+/**
+* \brief Object name
+*/
+OBJCONST UCHAR OBJMEM aName0x3002[] = "MIT_target_position\000\377";
+#endif //#ifdef _OBJD_
+
+/**
+* \brief Object variable
+*/
+PROTO INT32 MIT_target_position0x3002;
+/** @}*/
+
+
+
+/******************************************************************************
+*                    Object 0x3003 : MIT_max_current
+******************************************************************************/
+/**
+* \addtogroup 0x3003 0x3003 | MIT_max_current
+* @{
+* \brief Object 0x3003 (MIT_max_current) definition
+*/
+#ifdef _OBJD_
+/**
+* \brief Entry description
+*/
+OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x3003 = { DEFTYPE_UNSIGNED16 , 0x10 , ACCESS_READWRITE | OBJACCESS_RXPDOMAPPING };
+/**
+* \brief Object name
+*/
+OBJCONST UCHAR OBJMEM aName0x3003[] = "MIT_max_current\000\377";
+#endif //#ifdef _OBJD_
+
+/**
+* \brief Object variable
+*/
+PROTO UINT16 MIT_max_current0x3003;
+/** @}*/
+
+
+
+/******************************************************************************
+*                    Object 0x3004 : MIT_target_velocity
+******************************************************************************/
+/**
+* \addtogroup 0x3004 0x3004 | MIT_target_velocity
+* @{
+* \brief Object 0x3004 (MIT_target_velocity) definition
+*/
+#ifdef _OBJD_
+/**
+* \brief Entry description
+*/
+OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x3004 = { DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE | OBJACCESS_RXPDOMAPPING };
+/**
+* \brief Object name
+*/
+OBJCONST UCHAR OBJMEM aName0x3004[] = "MIT_target_velocity\000\377";
+#endif //#ifdef _OBJD_
+
+/**
+* \brief Object variable
+*/
+PROTO UINT32 MIT_target_velocity0x3004;
+/** @}*/
+
+
+
+/******************************************************************************
+*                    Object 0x3005 : MIT_kp
+******************************************************************************/
+/**
+* \addtogroup 0x3005 0x3005 | MIT_kp
+* @{
+* \brief Object 0x3005 (MIT_kp) definition
+*/
+#ifdef _OBJD_
+/**
+* \brief Entry description
+*/
+OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x3005 = { DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE | OBJACCESS_RXPDOMAPPING };
+/**
+* \brief Object name
+*/
+OBJCONST UCHAR OBJMEM aName0x3005[] = "MIT_kp\000\377";
+#endif //#ifdef _OBJD_
+
+/**
+* \brief Object variable
+*/
+PROTO UINT32 MIT_kp0x3005;
+/** @}*/
+
+
+
+/******************************************************************************
+*                    Object 0x3006 : MIT_kd
+******************************************************************************/
+/**
+* \addtogroup 0x3006 0x3006 | MIT_kd
+* @{
+* \brief Object 0x3006 (MIT_kd) definition
+*/
+#ifdef _OBJD_
+/**
+* \brief Entry description
+*/
+OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x3006 = { DEFTYPE_UNSIGNED32 , 0x20 , ACCESS_READWRITE | OBJACCESS_RXPDOMAPPING };
+/**
+* \brief Object name
+*/
+OBJCONST UCHAR OBJMEM aName0x3006[] = "MIT_kd\000\377";
+#endif //#ifdef _OBJD_
+
+/**
+* \brief Object variable
+*/
+PROTO UINT32 MIT_kd0x3006;
 /** @}*/
 
 
@@ -2023,6 +2201,12 @@ PROTO TOBJF000 ModularDeviceProfile0xF000
 
 
 
+PROTO UINT8 EtherCAT_Read_0x3001_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Read_0x3002_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Read_0x3003_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Read_0x3004_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Read_0x3005_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Read_0x3006_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Read_0x603F_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Read_0x6040_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Read_0x6041_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
@@ -2069,6 +2253,12 @@ PROTO UINT8 EtherCAT_Read_0x60C5_Callback(UINT16 index, UINT8 subindex, UINT32 d
 PROTO UINT8 EtherCAT_Read_0x60C6_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Read_0x60F4_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Read_0x60FF_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Write_0x3001_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Write_0x3002_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Write_0x3003_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Write_0x3004_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Write_0x3005_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
+PROTO UINT8 EtherCAT_Write_0x3006_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Write_0x6040_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Write_0x605A_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
 PROTO UINT8 EtherCAT_Write_0x6060_Callback(UINT16 index, UINT8 subindex, UINT32 dataSize, UINT16 MBXMEM * pData, UINT8 bCompleteAccess);
@@ -2107,9 +2297,9 @@ PROTO UINT8 EtherCAT_Write_0x60FF_Callback(UINT16 index, UINT8 subindex, UINT32 
 #ifdef _OBJD_
 TOBJECT    OBJMEM ApplicationObjDic[] = {
 /* Object 0x1600 */
-{NULL , NULL ,  0x1600 , {DEFTYPE_PDOMAPPING , 2 | (OBJCODE_REC << 8)} , asEntryDesc0x1600 , aName0x1600 , &Obj0x1600 , NULL , NULL , 0x0000 },
+{NULL , NULL ,  0x1600 , {DEFTYPE_PDOMAPPING , 3 | (OBJCODE_REC << 8)} , asEntryDesc0x1600 , aName0x1600 , &Obj0x1600 , NULL , NULL , 0x0000 },
 /* Object 0x1601 */
-{NULL , NULL ,  0x1601 , {DEFTYPE_PDOMAPPING , 2 | (OBJCODE_REC << 8)} , asEntryDesc0x1601 , aName0x1601 , &Obj0x1601 , NULL , NULL , 0x0000 },
+{NULL , NULL ,  0x1601 , {DEFTYPE_PDOMAPPING , 5 | (OBJCODE_REC << 8)} , asEntryDesc0x1601 , aName0x1601 , &Obj0x1601 , NULL , NULL , 0x0000 },
 /* Object 0x1602 */
 {NULL , NULL ,  0x1602 , {DEFTYPE_PDOMAPPING , 2 | (OBJCODE_REC << 8)} , asEntryDesc0x1602 , aName0x1602 , &Obj0x1602 , NULL , NULL , 0x0000 },
 /* Object 0x1603 */
@@ -2126,6 +2316,18 @@ TOBJECT    OBJMEM ApplicationObjDic[] = {
 {NULL , NULL ,  0x1C12 , {DEFTYPE_UNSIGNED16 , 4 | (OBJCODE_ARR << 8)} , asEntryDesc0x1C12 , aName0x1C12 , &sRxPDOassign , NULL , NULL , 0x0000 },
 /* Object 0x1C13 */
 {NULL , NULL ,  0x1C13 , {DEFTYPE_UNSIGNED16 , 4 | (OBJCODE_ARR << 8)} , asEntryDesc0x1C13 , aName0x1C13 , &sTxPDOassign , NULL , NULL , 0x0000 },
+/* Object 0x3001 */
+{NULL , NULL ,  0x3001 , {DEFTYPE_INTEGER16 , 0 | (OBJCODE_VAR << 8)} , &sEntryDesc0x3001 , aName0x3001 , &MIT_feedforward_torque0x3001 , EtherCAT_Read_0x3001_Callback , EtherCAT_Write_0x3001_Callback , 0x0000 },
+/* Object 0x3002 */
+{NULL , NULL ,  0x3002 , {DEFTYPE_INTEGER32 , 0 | (OBJCODE_VAR << 8)} , &sEntryDesc0x3002 , aName0x3002 , &MIT_target_position0x3002 , EtherCAT_Read_0x3002_Callback , EtherCAT_Write_0x3002_Callback , 0x0000 },
+/* Object 0x3003 */
+{NULL , NULL ,  0x3003 , {DEFTYPE_UNSIGNED16 , 0 | (OBJCODE_VAR << 8)} , &sEntryDesc0x3003 , aName0x3003 , &MIT_max_current0x3003 , EtherCAT_Read_0x3003_Callback , EtherCAT_Write_0x3003_Callback , 0x0000 },
+/* Object 0x3004 */
+{NULL , NULL ,  0x3004 , {DEFTYPE_UNSIGNED32 , 0 | (OBJCODE_VAR << 8)} , &sEntryDesc0x3004 , aName0x3004 , &MIT_target_velocity0x3004 , EtherCAT_Read_0x3004_Callback , EtherCAT_Write_0x3004_Callback , 0x0000 },
+/* Object 0x3005 */
+{NULL , NULL ,  0x3005 , {DEFTYPE_UNSIGNED32 , 0 | (OBJCODE_VAR << 8)} , &sEntryDesc0x3005 , aName0x3005 , &MIT_kp0x3005 , EtherCAT_Read_0x3005_Callback , EtherCAT_Write_0x3005_Callback , 0x0000 },
+/* Object 0x3006 */
+{NULL , NULL ,  0x3006 , {DEFTYPE_UNSIGNED32 , 0 | (OBJCODE_VAR << 8)} , &sEntryDesc0x3006 , aName0x3006 , &MIT_kd0x3006 , EtherCAT_Read_0x3006_Callback , EtherCAT_Write_0x3006_Callback , 0x0000 },
 /* Object 0x603F */
 {NULL , NULL ,  0x603F , {DEFTYPE_UNSIGNED16 , 0 | (OBJCODE_VAR << 8)} , &sEntryDesc0x603F , aName0x603F , &Error_code0x603F , EtherCAT_Read_0x603F_Callback , NULL , 0x0000 },
 /* Object 0x6040 */
