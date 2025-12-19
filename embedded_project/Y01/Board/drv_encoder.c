@@ -40,10 +40,15 @@ void EncoderDataInit(void)
     {
         if (enc_id == ENCODER_ID_1)
         {
-            kEncoderData[enc_id].frame_len = TAMAGAWA_FRAME_LEN_ID_0;
-            kEncoderData[enc_id].cf = TAMAGAWA_CF_ID_0;
-            kEncoderData[enc_id].motor_single_res = PMSM_ENC_LINE_P_N;
-            kEncoderData[enc_id].motor_multi_res = PMSM_ENC_MULTI_LINE_P_N;
+            ENCODER_ABZ_TIM_HANDLE.Instance->ARR = PMSM_ENC_LINE_P_N-1;   //设置为编码器分辨(一圈多少脉冲,默认是4倍频增量计数)-1
+            HAL_TIM_Encoder_Start(&ENCODER_ABZ_TIM_HANDLE, TIM_CHANNEL_ALL);
+            HAL_TIM_IC_Start_IT(&ENCODER_ABZ_TIM_HANDLE, TIM_CHANNEL_3);
+            
+//            kEncoderData[enc_id].frame_len = TAMAGAWA_FRAME_LEN_ID_0;
+//            kEncoderData[enc_id].cf = TAMAGAWA_CF_ID_0;
+//            kEncoderData[enc_id].motor_single_res = PMSM_ENC_LINE_P_N;
+//            kEncoderData[enc_id].motor_multi_res = PMSM_ENC_MULTI_LINE_P_N;
+            
         }
         else// if (enc_id == ENCODER_ID_2)
         {
@@ -64,18 +69,18 @@ void EncoderDataRead(void)
     {
         if (enc_id == ENCODER_ID_1)
         {
-            // 转存上周期读取的编码器器数据
-            for (uint8_t i = 0; i < kEncoderData[enc_id].frame_len; i++)
-            {
-                kEncoderData[enc_id].data_raw[i] = kEncoderReceiveBuffer[enc_id][i];
-                kEncoderReceiveBuffer[enc_id][i] = 0;
-            }
-            // 启动DMA接收
-            HAL_UART_Receive_DMA(&ENCODER1_UART_HANDLE,\
-                                (uint8_t *)kEncoderReceiveBuffer[enc_id],\
-                                kEncoderData[enc_id].frame_len);
-            // 发送控制命令
-            ENCODER1_UART_HANDLE.Instance->TDR = kEncoderData[enc_id].cf;
+//            // 转存上周期读取的编码器器数据
+//            for (uint8_t i = 0; i < kEncoderData[enc_id].frame_len; i++)
+//            {
+//                kEncoderData[enc_id].data_raw[i] = kEncoderReceiveBuffer[enc_id][i];
+//                kEncoderReceiveBuffer[enc_id][i] = 0;
+//            }
+//            // 启动DMA接收
+//            HAL_UART_Receive_DMA(&ENCODER1_UART_HANDLE,\
+//                                (uint8_t *)kEncoderReceiveBuffer[enc_id],\
+//                                kEncoderData[enc_id].frame_len);
+//            // 发送控制命令
+//            ENCODER1_UART_HANDLE.Instance->TDR = kEncoderData[enc_id].cf;
         }
         else// if (enc_id == ENCODER_ID_2)
         {
@@ -101,51 +106,59 @@ void EncoderDataProcess(void)
         // 按各自编码器协议对应解析
         if (enc_id == ENCODER_ID_1)
         {
-            // 计算数据帧校验和
-            for (uint8_t i = 0; i < (kEncoderData[enc_id].frame_len - 1); i++)
-            {
-                check_cnt_val ^= kEncoderData[enc_id].data_raw[i];
-            }
-
-            // 读取状态字段和校验和
-            kEncoderData[enc_id].sf = kEncoderData[enc_id].data_raw[1];
-            kEncoderData[enc_id].check_val = kEncoderData[enc_id].data_raw[kEncoderData[enc_id].frame_len - 1];
-
-            // 检查数据帧是否有效，是否存在异常
-            if (SF_HAS_ENCODER_ERR(kEncoderData[enc_id].sf))
-            {
-                sys_set_bsp_error_state((BSP_ERROR_CODE)enc_id, ERROR_SET);
-                return;
-            }
-            if (kEncoderData[enc_id].check_val != check_cnt_val ||\
-                kEncoderData[enc_id].cf != kEncoderData[enc_id].data_raw[0] ||\
-                SF_HAS_COMM_ALARM(kEncoderData[enc_id].sf))
-            {
-                kEncoderData[enc_id].err_cnt ++;
-                if (kEncoderData[enc_id].err_cnt >= ENCODER_COMM_ERROR_MAX)
-                {
-                    kEncoderData[enc_id].err_cnt = ENCODER_COMM_ERROR_MAX;
-                    sys_set_bsp_error_state((BSP_ERROR_CODE)enc_id, ERROR_SET);
-                }
-                return;
-            }
-            else if (kEncoderData[enc_id].err_cnt > 0)
-            {
-                kEncoderData[enc_id].err_cnt --;
-            }
-
-            // 数据无异常，进一步按协议解析数据
-            //sys_set_bsp_error_state((BSP_ERROR_CODE)enc_id, ERROR_CLEAR); // 自动清除编码器错误状态
-
-            kEncoderData[enc_id].motor_single_raw = kEncoderData[enc_id].data_raw[2] + \
-                                                (kEncoderData[enc_id].data_raw[3] << 8) + \
-                                                (kEncoderData[enc_id].data_raw[4] << 16);
+            kEncoderData[enc_id].motor_single_raw = ENCODER_ABZ_TIM_HANDLE.Instance->CNT;
             kEncoderData[enc_id].motor_single_raw &= (kEncoderData[enc_id].motor_single_res - 1);
             kEncoderData[enc_id].motor_multi_raw = 0;
             kEncoderData[enc_id].load_single_raw = 0;
             kEncoderData[enc_id].load_multi_raw = 0;
             kEncoderData[enc_id].almc = 0;
             kEncoderData[enc_id].enid = TAMAGAWA_ENCODER_ID;
+            
+//            // 计算数据帧校验和
+//            for (uint8_t i = 0; i < (kEncoderData[enc_id].frame_len - 1); i++)
+//            {
+//                check_cnt_val ^= kEncoderData[enc_id].data_raw[i];
+//            }
+
+//            // 读取状态字段和校验和
+//            kEncoderData[enc_id].sf = kEncoderData[enc_id].data_raw[1];
+//            kEncoderData[enc_id].check_val = kEncoderData[enc_id].data_raw[kEncoderData[enc_id].frame_len - 1];
+
+//            // 检查数据帧是否有效，是否存在异常
+//            if (SF_HAS_ENCODER_ERR(kEncoderData[enc_id].sf))
+//            {
+//                sys_set_bsp_error_state((BSP_ERROR_CODE)enc_id, ERROR_SET);
+//                return;
+//            }
+//            if (kEncoderData[enc_id].check_val != check_cnt_val ||\
+//                kEncoderData[enc_id].cf != kEncoderData[enc_id].data_raw[0] ||\
+//                SF_HAS_COMM_ALARM(kEncoderData[enc_id].sf))
+//            {
+//                kEncoderData[enc_id].err_cnt ++;
+//                if (kEncoderData[enc_id].err_cnt >= ENCODER_COMM_ERROR_MAX)
+//                {
+//                    kEncoderData[enc_id].err_cnt = ENCODER_COMM_ERROR_MAX;
+//                    sys_set_bsp_error_state((BSP_ERROR_CODE)enc_id, ERROR_SET);
+//                }
+//                return;
+//            }
+//            else if (kEncoderData[enc_id].err_cnt > 0)
+//            {
+//                kEncoderData[enc_id].err_cnt --;
+//            }
+
+//            // 数据无异常，进一步按协议解析数据
+//            //sys_set_bsp_error_state((BSP_ERROR_CODE)enc_id, ERROR_CLEAR); // 自动清除编码器错误状态
+
+//            kEncoderData[enc_id].motor_single_raw = kEncoderData[enc_id].data_raw[2] + \
+//                                                (kEncoderData[enc_id].data_raw[3] << 8) + \
+//                                                (kEncoderData[enc_id].data_raw[4] << 16);
+//            kEncoderData[enc_id].motor_single_raw &= (kEncoderData[enc_id].motor_single_res - 1);
+//            kEncoderData[enc_id].motor_multi_raw = 0;
+//            kEncoderData[enc_id].load_single_raw = 0;
+//            kEncoderData[enc_id].load_multi_raw = 0;
+//            kEncoderData[enc_id].almc = 0;
+//            kEncoderData[enc_id].enid = TAMAGAWA_ENCODER_ID;
         }
         else// if (enc_id == ENCODER_ID_2)
         {
@@ -234,11 +247,12 @@ bool get_encoder_status(ENCODER_ID const enc_id)
     // 获取到编码器id，并且通讯错误次数小于最大值
     if (enc_id == ENCODER_ID_1)
     {
-        if (kEncoderData[enc_id].enid == TAMAGAWA_ENCODER_ID && \
-            kEncoderData[enc_id].err_cnt < ENCODER_COMM_ERROR_MAX)
-        {
-            return true;
-        }
+        return true;
+//        if (kEncoderData[enc_id].enid == TAMAGAWA_ENCODER_ID && \
+//            kEncoderData[enc_id].err_cnt < ENCODER_COMM_ERROR_MAX)
+//        {
+//            return true;
+//        }
     }
     else// if (enc_id == ENCODER_ID_2)
     {

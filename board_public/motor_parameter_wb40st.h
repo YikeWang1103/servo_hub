@@ -17,8 +17,8 @@ extern "C"
 #define PMSM_PN (5.0F)                     // 极对数
 #define PMSM_SPEED_MAX_RPM (6000.0F)       // 电机最大转速
 #define PMSM_TORQUE_CONSTANT_MNM_A (50.0F) // 电机转矩常数 mN*M/A
-#define PMSM_ENC_LINE_P_N (131072u)        // 电机端编码器单圈分辨率
-#define PMSM_LOAD_ENC_LINE_P_N (131072u)   // 负载端编码器单圈分辨率
+#define PMSM_ENC_LINE_P_N (4000u)          // 电机端编码器单圈分辨率
+#define PMSM_LOAD_ENC_LINE_P_N (4000u)     // 负载端编码器单圈分辨率
 #define PMSM_ENC_MULTI_LINE_P_N (0u)       // 电机端编码器多圈分辨率
 #define PMSM_LOAD_ENC_MULTI_LINE_P_N (0u)  // 负载端编码器多圈分辨率
 #define PMSM_MOTOR_ENC_DIR (1)             // 电机端编码器方向  1 正方向  -1 反方向

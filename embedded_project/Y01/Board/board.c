@@ -195,6 +195,26 @@ void POSITION_LOOP_IRQ_TASK(void)
     bsp_set_timer_record_stop(SYS_TIMER_RECORD_POSITION_LOOP_TIME_INDEX);
 }
 
+//Z相中断回调函数
+volatile uint8_t z_cnt_first_flag = 1;
+volatile uint32_t z_cnt_first_val = 0;
+volatile uint32_t z_cnt_first_val_last = 0;
+void ENCODER_ABZ_TIM_Z_IRQ_TASK(TIM_HandleTypeDef *htim)
+{
+    if(htim == &ENCODER_ABZ_TIM_HANDLE)
+    {
+        if(z_cnt_first_flag)  //第一次进入记录CNT 的值
+        {
+            z_cnt_first_flag = 0;
+            z_cnt_first_val = ENCODER_ABZ_TIM_HANDLE.Instance->CNT;
+        }
+        z_cnt_first_val_last = ENCODER_ABZ_TIM_HANDLE.Instance->CNT;
+        //重置CNT计数器的值为第一次记录的值
+        ENCODER_ABZ_TIM_HANDLE.Instance->CNT = z_cnt_first_val;
+    }  
+}
+
+
 void ECAT_EXTI_IRQ_TASK(uint16_t GPIO_Pin)
 {
 #ifdef USE_ECAT
