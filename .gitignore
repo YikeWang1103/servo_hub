@@ -56,3 +56,4 @@ octave-workspace
 
 # Sil Build Output
 /out
+/embedded_project/STM32G474VET6/MDK-ARM/STM32G474VET6
