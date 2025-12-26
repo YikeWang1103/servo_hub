@@ -56,3 +56,4 @@ octave-workspace
 
 # Sil Build Output
 /out
+/embedded_project/Y01_TEST/MDK-ARM/Y01_TEST
