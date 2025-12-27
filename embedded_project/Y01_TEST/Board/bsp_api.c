@@ -107,50 +107,50 @@ void sys_get_current_calibration_drift(uint16_t *drift)
  */
 void bsp_set_pwm_state(bool state)
 {
-//    kBspData.pwm_en_state = state;
-//#ifdef VIRTUAL_MOTOR_MODEL
+    kBspData.pwm_en_state = state;
+#ifdef VIRTUAL_MOTOR_MODEL
 
-//#else
-//    if (state == PWM_ENABLE)
-//    {
-//        __HAL_TIM_MOE_ENABLE(&PWM_TIM_HANDLE);
-//    }
-//    else
-//    {
-//        __HAL_TIM_MOE_DISABLE_UNCONDITIONALLY(&PWM_TIM_HANDLE);
-//    }
-//#endif
+#else
+    if (state == PWM_ENABLE)
+    {
+        __HAL_TIM_MOE_ENABLE(&PWM_TIM_HANDLE);
+    }
+    else
+    {
+        __HAL_TIM_MOE_DISABLE_UNCONDITIONALLY(&PWM_TIM_HANDLE);
+    }
+#endif
 }
 /**
  * @brief 更新PWM输出准备状态
  */
 void bsp_pwm_ready_state_updata(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    kBspData.pwm_ready_state = true;
-//#else
-//    if (DRIVER_PWM_READY_TIME)
-//    {
-//        if (kBspData.pwm_en_state == PWM_ENABLE)
-//        {
-//            kBspData.pwm_state_cnt++;
-//            if (kBspData.pwm_state_cnt >= DRIVER_PWM_READY_TIME)
-//            {
-//                kBspData.pwm_state_cnt = DRIVER_PWM_READY_TIME;
-//                kBspData.pwm_ready_state = true;
-//            }
-//        }
-//        else
-//        {
-//            kBspData.pwm_state_cnt = 0;
-//            kBspData.pwm_ready_state = false;
-//        }
-//    }
-//    else // 等待时间为0，PWM使能后立即认为PWM准备好
-//    {
-//        kBspData.pwm_ready_state = true;
-//    }
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
+    kBspData.pwm_ready_state = true;
+#else
+    if (DRIVER_PWM_READY_TIME)
+    {
+        if (kBspData.pwm_en_state == PWM_ENABLE)
+        {
+            kBspData.pwm_state_cnt++;
+            if (kBspData.pwm_state_cnt >= DRIVER_PWM_READY_TIME)
+            {
+                kBspData.pwm_state_cnt = DRIVER_PWM_READY_TIME;
+                kBspData.pwm_ready_state = true;
+            }
+        }
+        else
+        {
+            kBspData.pwm_state_cnt = 0;
+            kBspData.pwm_ready_state = false;
+        }
+    }
+    else // 等待时间为0，PWM使能后立即认为PWM准备好
+    {
+        kBspData.pwm_ready_state = true;
+    }
+#endif
 }
 /**
  * @brief 获取PWM输出状态
@@ -159,12 +159,11 @@ void bsp_pwm_ready_state_updata(void)
  */
 bool bsp_get_pwm_state(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return true;
-//#else
-//    return kBspData.pwm_ready_state;
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
     return true;
+#else
+    return kBspData.pwm_ready_state;
+#endif
 }
 /**
  * @brief 设置相电压
@@ -172,41 +171,41 @@ bool bsp_get_pwm_state(void)
  */
 void bsp_set_phase_voltage(const float voltage[3])
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    kAxis.sim_plant_input.uabc_tar_V[0] = voltage[0];
-//    kAxis.sim_plant_input.uabc_tar_V[1] = voltage[1];
-//    kAxis.sim_plant_input.uabc_tar_V[2] = voltage[2];
-//#else
-//    uint32_t uabc_tar[3] = {0};
+#ifdef VIRTUAL_MOTOR_MODEL
+    kAxis.sim_plant_input.uabc_tar_V[0] = voltage[0];
+    kAxis.sim_plant_input.uabc_tar_V[1] = voltage[1];
+    kAxis.sim_plant_input.uabc_tar_V[2] = voltage[2];
+#else
+    uint32_t uabc_tar[3] = {0};
 
-//    if (kBspData.dc_bus_voltage_val < 8.0f)
-//    {
-//        return;
-//    }
+    if (kBspData.dc_bus_voltage_val < 8.0f)
+    {
+        return;
+    }
 
-//    kBspData.uvw_target_voltage[0] = voltage[0];
-//    kBspData.uvw_target_voltage[1] = voltage[1];
-//    kBspData.uvw_target_voltage[2] = voltage[2];
+    kBspData.uvw_target_voltage[0] = voltage[0];
+    kBspData.uvw_target_voltage[1] = voltage[1];
+    kBspData.uvw_target_voltage[2] = voltage[2];
 
-//    for (uint8_t i = 0; i < 3; i++)
-//    {
-//        uabc_tar[i] = voltage[i] * ((float)PWM_TIM_ARR / kBspData.dc_bus_voltage_val) + PWM_TIM_ARR_LIMIT_HALF;
-//        if (uabc_tar[i] > PWM_TIM_ARR_P_LIMIT)
-//        {
-//            uabc_tar[i] = PWM_TIM_ARR_P_LIMIT;
-//        }
-//        if (uabc_tar[i] < PWM_TIM_ARR_N_LIMIT)
-//        {
-//            uabc_tar[i] = PWM_TIM_ARR_N_LIMIT;
-//        }
+    for (uint8_t i = 0; i < 3; i++)
+    {
+        uabc_tar[i] = voltage[i] * ((float)PWM_TIM_ARR / kBspData.dc_bus_voltage_val) + PWM_TIM_ARR_LIMIT_HALF;
+        if (uabc_tar[i] > PWM_TIM_ARR_P_LIMIT)
+        {
+            uabc_tar[i] = PWM_TIM_ARR_P_LIMIT;
+        }
+        if (uabc_tar[i] < PWM_TIM_ARR_N_LIMIT)
+        {
+            uabc_tar[i] = PWM_TIM_ARR_N_LIMIT;
+        }
 
-//        uabc_tar[i] = PWM_TIM_ARR - uabc_tar[i]; // CCR值越大，占空比越小
-//    }
+        uabc_tar[i] = PWM_TIM_ARR - uabc_tar[i]; // CCR值越大，占空比越小
+    }
 
-//    PWM_TIM_U_CCR_VAL = uabc_tar[0];
-//    PWM_TIM_V_CCR_VAL = uabc_tar[1];
-//    PWM_TIM_W_CCR_VAL = uabc_tar[2];
-//#endif
+    PWM_TIM_U_CCR_VAL = uabc_tar[0];
+    PWM_TIM_V_CCR_VAL = uabc_tar[1];
+    PWM_TIM_W_CCR_VAL = uabc_tar[2];
+#endif
 }
 /**
  * @brief 获取UVW三相电流
@@ -537,7 +536,7 @@ FLASHDB_STATUS bsp_flashdb_key_delete(FLASHDB_KEY_INDEX const index)
  */
 void bsp_sys_blocking_delay_us(uint32_t us)
 {
-    //sys_blocking_delay_us(us);
+    sys_blocking_delay_us(us);
 }
 /**
  * @brief 系统阻塞ms延时
@@ -547,7 +546,7 @@ void bsp_sys_blocking_delay_us(uint32_t us)
  */
 void bsp_sys_blocking_delay_ms(uint32_t ms)
 {
-    //sys_blocking_delay_ms(ms);
+    sys_blocking_delay_ms(ms);
 }
 /**
  * @brief 系统耗时记录开始
@@ -557,7 +556,7 @@ void bsp_sys_blocking_delay_ms(uint32_t ms)
  */
 void bsp_set_timer_record_start(SYS_TIMER_RECORD_INDEX index)
 {
-    //set_timer_record_start(index);
+    set_timer_record_start(index);
 }
 /**
  * @brief 系统耗时记录结束
@@ -567,7 +566,7 @@ void bsp_set_timer_record_start(SYS_TIMER_RECORD_INDEX index)
  */
 void bsp_set_timer_record_stop(SYS_TIMER_RECORD_INDEX index)
 {
-   // set_timer_record_stop(index);
+    set_timer_record_stop(index);
 }
 /**
  * @brief 获取系统代码区块执行耗时
@@ -577,9 +576,7 @@ void bsp_set_timer_record_stop(SYS_TIMER_RECORD_INDEX index)
  */
 float bsp_get_timer_duration_records_us(SYS_TIMER_RECORD_INDEX index)
 {
-   // return get_timer_duration_records_us(index);
-    
-    return 0.0f;
+    return get_timer_duration_records_us(index);
 }
 /**
  * @brief 设置运行LED状态
