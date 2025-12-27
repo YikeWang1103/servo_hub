@@ -1188,6 +1188,16 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>system_manage</GroupName>
+          <Files>
+            <File>
+              <FileName>system_init.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\board_public\system_manage\system_init.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>board</GroupName>
           <Files>
             <File>
@@ -1199,6 +1209,11 @@
               <FileName>bsp_api.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Board\bsp_api.c</FilePath>
+            </File>
+            <File>
+              <FileName>system_timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Board\system_timer.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -21,13 +21,13 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-//#include "board.h"
-//#include "app_scheduler.h"
-//#include "app_status_check.h"
+#include "board.h"
+#include "app_scheduler.h"
+#include "app_status_check.h"
 
-//#ifdef USE_ECAT
-//#include "ecat_app.h"
-//#endif
+#ifdef USE_ECAT
+#include "ecat_app.h"
+#endif
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -183,15 +183,15 @@ int main(void)
   MX_CRC_Init();
   /* USER CODE BEGIN 2 */
   // 部分应用注册回调函数
-//  RegisterSetAppCallback(set_app);
-//  RegisterCheckErrorCallback(app_get_check_error_val);
-//  RegisterCheckWarningCallback(app_get_check_warning_val);
-//  RegisterCheckStatusCallback(app_get_check_status_val);
-//  RegisterSendCallback(mavlink_send_data);
+  RegisterSetAppCallback(set_app);
+  RegisterCheckErrorCallback(app_get_check_error_val);
+  RegisterCheckWarningCallback(app_get_check_warning_val);
+  RegisterCheckStatusCallback(app_get_check_status_val);
+  RegisterSendCallback(mavlink_send_data);
 
-//  // 硬件及应用初始化
-//  HalInit();
-//  BspInit();
+  // 硬件及应用初始化
+  HalInit();
+  BspInit();
 
 #ifdef USE_ECAT
   ecat_main();
