@@ -153,12 +153,22 @@
         <Ww>
           <count>0</count>
           <WinNumber>1</WinNumber>
-          <ItemText>kAppOpMode,0x0A</ItemText>
+          <ItemText>sys_msg,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>1</count>
           <WinNumber>1</WinNumber>
-          <ItemText>kAxis</ItemText>
+          <ItemText>hadc1.Instance-&gt;JDR1,0x0A</ItemText>
+        </Ww>
+        <Ww>
+          <count>2</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>hadc2.Instance-&gt;JDR1,0x0A</ItemText>
+        </Ww>
+        <Ww>
+          <count>3</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>hadc3.Instance-&gt;JDR1,0x0A</ItemText>
         </Ww>
       </WatchWindow1>
       <Tracepoint>

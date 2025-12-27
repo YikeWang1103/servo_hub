@@ -56,12 +56,11 @@ bool sys_get_hardware_self_test_status(void)
  */
 VOLTAGE_CHECK_STATUS sys_bus_voltage_check(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return VOLTAGE_STATUS_NORMAL;
-//#else
-//    return BusVoltageCheck();
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
     return VOLTAGE_STATUS_NORMAL;
+#else
+    return BusVoltageCheck();
+#endif
 }
 /**
  * @brief 三相电流检测
@@ -70,11 +69,11 @@ VOLTAGE_CHECK_STATUS sys_bus_voltage_check(void)
  */
 void sys_current_calibration_step(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return;
-//#else
-//    CurrentCalibrationStep();
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
+    return;
+#else
+    CurrentCalibrationStep();
+#endif
 }
 /**
  * @brief 获取系统三相电流检测状态
@@ -83,12 +82,11 @@ void sys_current_calibration_step(void)
  */
 CURRENT_CALIBRATION_STATUS sys_get_current_calibration_status(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return CURRENT_CALIBRATION_STATUS_OK;
-//#else
-//    return get_current_calibration_status();
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
     return CURRENT_CALIBRATION_STATUS_OK;
+#else
+    return get_current_calibration_status();
+#endif
 }
 /**
  * @brief 获取UVW三相电流校准值
@@ -96,13 +94,13 @@ CURRENT_CALIBRATION_STATUS sys_get_current_calibration_status(void)
  */
 void sys_get_current_calibration_drift(uint16_t *drift)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    drift[0] = UVW_CURRENT_MID_VAL;
-//    drift[1] = UVW_CURRENT_MID_VAL;
-//    drift[2] = UVW_CURRENT_MID_VAL;
-//#else
-//    get_current_calibration_drift(drift);
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
+    drift[0] = UVW_CURRENT_MID_VAL;
+    drift[1] = UVW_CURRENT_MID_VAL;
+    drift[2] = UVW_CURRENT_MID_VAL;
+#else
+    get_current_calibration_drift(drift);
+#endif
 }
 /**
  * @brief 设置PWM输出状态
@@ -217,35 +215,35 @@ void bsp_set_phase_voltage(const float voltage[3])
  */
 void bsp_get_phase_current(float piabc[3])
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    piabc[0] = kAxis.sim_plant_output.iabc_now_A[0];
-//    piabc[1] = kAxis.sim_plant_output.iabc_now_A[1];
-//    piabc[2] = kAxis.sim_plant_output.iabc_now_A[2];
-//#else
-//    uint16_t drift[3] = {0};
+#ifdef VIRTUAL_MOTOR_MODEL
+    piabc[0] = kAxis.sim_plant_output.iabc_now_A[0];
+    piabc[1] = kAxis.sim_plant_output.iabc_now_A[1];
+    piabc[2] = kAxis.sim_plant_output.iabc_now_A[2];
+#else
+    uint16_t drift[3] = {0};
 
-//    if (false == bsp_get_pwm_state()) // PWM未准备好，电流采样回读值强制为0
-//    {
-//        kBspData.uvw_current[0] = 0.0f;
-//        kBspData.uvw_current[1] = 0.0f;
-//        kBspData.uvw_current[2] = 0.0f;
-//    }
-//    else
-//    {
-//        sys_get_current_calibration_drift(drift);
+    if (false == bsp_get_pwm_state()) // PWM未准备好，电流采样回读值强制为0
+    {
+        kBspData.uvw_current[0] = 0.0f;
+        kBspData.uvw_current[1] = 0.0f;
+        kBspData.uvw_current[2] = 0.0f;
+    }
+    else
+    {
+        sys_get_current_calibration_drift(drift);
 
-//        kBspData.uvw_current[0] = UVW_CURRENT_DIRECTION *
-//                                  (float)(int32_t)(UVW_CURRENT_U_CHANNEL - drift[0]) * UVW_CURRENT_SAMP_ADC_K;
-//        kBspData.uvw_current[1] = UVW_CURRENT_DIRECTION *
-//                                  (float)(int32_t)(UVW_CURRENT_V_CHANNEL - drift[1]) * UVW_CURRENT_SAMP_ADC_K;
-//        kBspData.uvw_current[2] = UVW_CURRENT_DIRECTION *
-//                                  (float)(int32_t)(UVW_CURRENT_W_CHANNEL - drift[2]) * UVW_CURRENT_SAMP_ADC_K;
-//    }
+        kBspData.uvw_current[0] = UVW_CURRENT_DIRECTION *
+                                  (float)(int32_t)(UVW_CURRENT_U_CHANNEL - drift[0]) * UVW_CURRENT_SAMP_ADC_K;
+        kBspData.uvw_current[1] = UVW_CURRENT_DIRECTION *
+                                  (float)(int32_t)(UVW_CURRENT_V_CHANNEL - drift[1]) * UVW_CURRENT_SAMP_ADC_K;
+        kBspData.uvw_current[2] = UVW_CURRENT_DIRECTION *
+                                  (float)(int32_t)(UVW_CURRENT_W_CHANNEL - drift[2]) * UVW_CURRENT_SAMP_ADC_K;
+    }
 
-//    piabc[0] = kBspData.uvw_current[0];
-//    piabc[1] = kBspData.uvw_current[1];
-//    piabc[2] = kBspData.uvw_current[2];
-//#endif
+    piabc[0] = kBspData.uvw_current[0];
+    piabc[1] = kBspData.uvw_current[1];
+    piabc[2] = kBspData.uvw_current[2];
+#endif
 }
 /**
  * @brief 读取母线电压
@@ -253,16 +251,15 @@ void bsp_get_phase_current(float piabc[3])
  */
 float bsp_get_dc_bus_voltage(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return kAxis.sim_plant_output.dc_bus_V;
-//#else
-//    kBspData.dc_bus_voltage_val = (float)kBspData.adc1_raw_buffer[DC_BUS_VOLTAGE_RANK1_INDEX] *
-//                                      DC_BUS_ADC_VOLTAGE_K +
-//                                  DC_BUS_ADC_VOLTAGE_BIAS;
+#ifdef VIRTUAL_MOTOR_MODEL
+    return kAxis.sim_plant_output.dc_bus_V;
+#else
+    kBspData.dc_bus_voltage_val = (float)kBspData.adc1_raw_buffer[DC_BUS_VOLTAGE_RANK1_INDEX] *
+                                      DC_BUS_ADC_VOLTAGE_K +
+                                  DC_BUS_ADC_VOLTAGE_BIAS;
 
-//    return kBspData.dc_bus_voltage_val;
-//#endif
-    return 24.0f;
+    return kBspData.dc_bus_voltage_val;
+#endif
 }
 /**
  * @brief 读取母线电流
@@ -270,18 +267,16 @@ float bsp_get_dc_bus_voltage(void)
  */
 float bsp_get_dc_bus_current(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return 0;
-//#else
-//    kBspData.dc_bus_current_val = (float)(kBspData.adc1_raw_buffer[DC_BUS_CURRENT_RANK2_INDEX] -
-//                                          UVW_CURRENT_MID_VAL) *
-//                                      DC_BUS_CURRENT_SAMP_ADC_K +
-//                                  DC_BUS_ADC_CURRENT_BIAS;
+#ifdef VIRTUAL_MOTOR_MODEL
+    return 0;
+#else
+    kBspData.dc_bus_current_val = (float)(kBspData.adc1_raw_buffer[DC_BUS_CURRENT_RANK2_INDEX] -
+                                          UVW_CURRENT_MID_VAL) *
+                                      DC_BUS_CURRENT_SAMP_ADC_K +
+                                  DC_BUS_ADC_CURRENT_BIAS;
 
-//    return kBspData.dc_bus_current_val;
-//#endif
-    return 0.0f;
-    
+    return kBspData.dc_bus_current_val;
+#endif
 }
 /**
  * @brief 读取电机当前温度
@@ -289,17 +284,16 @@ float bsp_get_dc_bus_current(void)
  */
 float bsp_get_motor_temp(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    float temp = (float)(rand() % 201 - 100) / 10.0f;
-//    return 48.0f + temp;
-//#else
-//    kBspData.motor_temp_val = (float)kBspData.adc3_raw_buffer[TEMP_MOTOR_RANK2_INDEX] *
-//                                  MOTOR_TO_IN_VOLTAGE_RATIO * MOTOR_TEMP_SENSOR_K +
-//                              MOTOR_TEMP_SENSOR_BIAS;
+#ifdef VIRTUAL_MOTOR_MODEL
+    float temp = (float)(rand() % 201 - 100) / 10.0f;
+    return 48.0f + temp;
+#else
+    kBspData.motor_temp_val = (float)kBspData.adc3_raw_buffer[TEMP_MOTOR_RANK2_INDEX] *
+                                  MOTOR_TO_IN_VOLTAGE_RATIO * MOTOR_TEMP_SENSOR_K +
+                              MOTOR_TEMP_SENSOR_BIAS;
 
-//    return kBspData.motor_temp_val;
-//#endif
-    return 25.0f;
+    return kBspData.motor_temp_val;
+#endif
 }
 /**
  * @brief 读取mos当前温度
@@ -307,15 +301,14 @@ float bsp_get_motor_temp(void)
  */
 float bsp_get_mos_temperature(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return 25.0f;
-//#else
-//    float temp_mv = (float)kBspData.adc2_raw_buffer[TEMP_MOS_RANK1_INDEX] * MOS_TEMP_VOLTAGE_K;
-//    kBspData.mos_temp_val = (temp_mv - MOS_TEMP_SENSOR_BIAS) * MOS_TEMP_SENSOR_K;
-
-//    return kBspData.mos_temp_val;
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
     return 25.0f;
+#else
+    float temp_mv = (float)kBspData.adc2_raw_buffer[TEMP_MOS_RANK1_INDEX] * MOS_TEMP_VOLTAGE_K;
+    kBspData.mos_temp_val = (temp_mv - MOS_TEMP_SENSOR_BIAS) * MOS_TEMP_SENSOR_K;
+
+    return kBspData.mos_temp_val;
+#endif
 }
 /**
  * @brief 读取mcu温度
@@ -324,18 +317,17 @@ float bsp_get_mos_temperature(void)
  */
 float bsp_get_mcu_temperature(void)
 {
-//    static uint8_t mcu_temp_index = 0;
+    static uint8_t mcu_temp_index = 0;
 
-//    mcu_temp_index++;
-//    if (mcu_temp_index >= 3)
-//    {
-//        mcu_temp_index = 0;
-//    }
-//    kBspData.mcu_temp[mcu_temp_index] = __LL_ADC_CALC_TEMPERATURE(ADC_REFERENCE_MV,
-//                                                                  kBspData.adc3_raw_buffer[TEMP_MCU_RANK1_INDEX], LL_ADC_RESOLUTION_16B);
+    mcu_temp_index++;
+    if (mcu_temp_index >= 3)
+    {
+        mcu_temp_index = 0;
+    }
+    kBspData.mcu_temp[mcu_temp_index] = __LL_ADC_CALC_TEMPERATURE(ADC_REFERENCE_MV,
+                                                                  kBspData.adc3_raw_buffer[TEMP_MCU_RANK1_INDEX], LL_ADC_RESOLUTION_16B);
 
-//    return kBspData.mcu_temp[mcu_temp_index];
-    return 25.0f;
+    return kBspData.mcu_temp[mcu_temp_index];
 }
 
 #pragma endregion
@@ -603,14 +595,14 @@ float bsp_get_timer_duration_records_us(SYS_TIMER_RECORD_INDEX index)
  */
 void bsp_set_run_led_state(uint8_t state)
 {
-//    if (state)
-//    {
-//        LED_BLUE_ON();
-//    }
-//    else
-//    {
-//        LED_BLUE_OFF();
-//    }
+    if (state)
+    {
+        LED_BLUE_ON();
+    }
+    else
+    {
+        LED_BLUE_OFF();
+    }
 }
 /**
  * @brief 设置运行 LED状态翻转
@@ -619,7 +611,7 @@ void bsp_set_run_led_state(uint8_t state)
  */
 void bsp_set_run_led_toggle(void)
 {
-    //LED_BLUE_TOGGLE();
+    LED_BLUE_TOGGLE();
 }
 /**
  * @brief 设置错误LED状态
@@ -629,14 +621,14 @@ void bsp_set_run_led_toggle(void)
  */
 void bsp_set_error_led_state(uint8_t state)
 {
-//    if (state)
-//    {
-//        LED_RED_ON();
-//    }
-//    else
-//    {
-//        LED_RED_OFF();
-//    }
+    if (state)
+    {
+        LED_RED_ON();
+    }
+    else
+    {
+        LED_RED_OFF();
+    }
 }
 /**
  * @brief 设置错误LED状态翻转
@@ -645,7 +637,7 @@ void bsp_set_error_led_state(uint8_t state)
  */
 void bsp_set_error_led_toggle(void)
 {
-    //LED_RED_TOGGLE();
+    LED_RED_TOGGLE();
 }
 
 #pragma endregion

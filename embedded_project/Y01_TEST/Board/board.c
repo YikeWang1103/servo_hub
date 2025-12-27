@@ -45,61 +45,61 @@ static void PositionLoopInit(void);
 
 void BspInit(void)
 {
-//    // 触发规则通道队列DMA采样
-//    HAL_ADC_Start_DMA(&DC_BUS_VOLTAGE_HANDLE, (uint32_t *)kBspData.adc1_raw_buffer, ADC1_REGULAR_RANK_NUMBER);
-//    // 等待母线电压稳定
-//    do
-//    {
-//        HAL_Delay(1);
-//    } while (sys_bus_voltage_check() == VOLTAGE_STATUS_UNKNOWN);
+    // 触发规则通道队列DMA采样
+    HAL_ADC_Start_DMA(&DC_BUS_VOLTAGE_HANDLE, (uint32_t *)kBspData.adc1_raw_buffer, ADC1_REGULAR_RANK_NUMBER);
+    // 等待母线电压稳定
+    do
+    {
+        HAL_Delay(1);
+    } while (sys_bus_voltage_check() == VOLTAGE_STATUS_UNKNOWN);
 
-//    HAL_ADC_Stop_DMA(&DC_BUS_VOLTAGE_HANDLE);
+    HAL_ADC_Stop_DMA(&DC_BUS_VOLTAGE_HANDLE);
 
-//    // 启动 ADC 校准
-//    if (HAL_ADCEx_Calibration_Start(&UVW_CURRENT_U_HANDLE,
-//                                    ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) != HAL_OK)
-//    {
-//        sys_set_bsp_error_state(ERROR_CURRENT_SAMPLE, ERROR_SET);
-//    }
-//    else if (HAL_ADCEx_Calibration_Start(&UVW_CURRENT_V_HANDLE,
-//                                         ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) != HAL_OK)
-//    {
-//        sys_set_bsp_error_state(ERROR_CURRENT_SAMPLE, ERROR_SET);
-//    }
-//    else if (HAL_ADCEx_Calibration_Start(&UVW_CURRENT_W_HANDLE,
-//                                         ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) != HAL_OK)
-//    {
-//        sys_set_bsp_error_state(ERROR_CURRENT_SAMPLE, ERROR_SET);
-//    }
+    // 启动 ADC 校准
+    if (HAL_ADCEx_Calibration_Start(&UVW_CURRENT_U_HANDLE,
+                                    ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) != HAL_OK)
+    {
+        sys_set_bsp_error_state(ERROR_CURRENT_SAMPLE, ERROR_SET);
+    }
+    else if (HAL_ADCEx_Calibration_Start(&UVW_CURRENT_V_HANDLE,
+                                         ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) != HAL_OK)
+    {
+        sys_set_bsp_error_state(ERROR_CURRENT_SAMPLE, ERROR_SET);
+    }
+    else if (HAL_ADCEx_Calibration_Start(&UVW_CURRENT_W_HANDLE,
+                                         ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) != HAL_OK)
+    {
+        sys_set_bsp_error_state(ERROR_CURRENT_SAMPLE, ERROR_SET);
+    }
 
-//    HAL_ADC_Start_DMA(&DC_BUS_VOLTAGE_HANDLE, (uint32_t *)kBspData.adc1_raw_buffer, ADC1_REGULAR_RANK_NUMBER);
-//    HAL_ADC_Start_DMA(&TEMP_MOS_HANDLE, (uint32_t *)kBspData.adc2_raw_buffer, ADC2_REGULAR_RANK_NUMBER);
-//    HAL_ADC_Start_DMA(&TEMP_MCU_HANDLE, (uint32_t *)kBspData.adc3_raw_buffer, ADC3_REGULAR_RANK_NUMBER);
-//    HAL_Delay(5);
+    HAL_ADC_Start_DMA(&DC_BUS_VOLTAGE_HANDLE, (uint32_t *)kBspData.adc1_raw_buffer, ADC1_REGULAR_RANK_NUMBER);
+    HAL_ADC_Start_DMA(&TEMP_MOS_HANDLE, (uint32_t *)kBspData.adc2_raw_buffer, ADC2_REGULAR_RANK_NUMBER);
+    HAL_ADC_Start_DMA(&TEMP_MCU_HANDLE, (uint32_t *)kBspData.adc3_raw_buffer, ADC3_REGULAR_RANK_NUMBER);
+    HAL_Delay(5);
 
 //    // 启动 1ms 任务
-//    HAL_TIM_Base_Start_IT(&NRT_TASK_TIM_HANDLE);
+    HAL_TIM_Base_Start_IT(&NRT_TASK_TIM_HANDLE);
 
 //    // 位置环软中断初始化
 //    PositionLoopInit();
 
-//    // 启动ADC注入中断
-//    HAL_ADCEx_InjectedStart_IT(&UVW_CURRENT_U_HANDLE);
-//    HAL_ADCEx_InjectedStart(&UVW_CURRENT_V_HANDLE);
-//    HAL_ADCEx_InjectedStart(&UVW_CURRENT_W_HANDLE);
+    // 启动ADC注入中断
+    HAL_ADCEx_InjectedStart_IT(&UVW_CURRENT_U_HANDLE);
+    HAL_ADCEx_InjectedStart(&UVW_CURRENT_V_HANDLE);
+    HAL_ADCEx_InjectedStart(&UVW_CURRENT_W_HANDLE);
 
-//    // 初始化时关闭pwm波
-//    PWM_TIM_U_CCR_VAL = 0;
-//    PWM_TIM_V_CCR_VAL = 0;
-//    PWM_TIM_W_CCR_VAL = 0;
-//    HAL_TIM_PWM_Start(&PWM_TIM_HANDLE, PWM_TIM_U_CHANNEL);
-//    HAL_TIMEx_PWMN_Start(&PWM_TIM_HANDLE, PWM_TIM_U_CHANNEL);
-//    HAL_TIM_PWM_Start(&PWM_TIM_HANDLE, PWM_TIM_V_CHANNEL);
-//    HAL_TIMEx_PWMN_Start(&PWM_TIM_HANDLE, PWM_TIM_V_CHANNEL);
-//    HAL_TIM_PWM_Start(&PWM_TIM_HANDLE, PWM_TIM_W_CHANNEL);
-//    HAL_TIMEx_PWMN_Start(&PWM_TIM_HANDLE, PWM_TIM_W_CHANNEL);
-//    bsp_set_pwm_state(PWM_DISABLE);
-//    __HAL_TIM_ENABLE_IT(&PWM_TIM_HANDLE, TIM_IT_BREAK);
+    // 初始化时关闭pwm波
+    PWM_TIM_U_CCR_VAL = 0;
+    PWM_TIM_V_CCR_VAL = 0;
+    PWM_TIM_W_CCR_VAL = 0;
+    HAL_TIM_PWM_Start(&PWM_TIM_HANDLE, PWM_TIM_U_CHANNEL);
+    HAL_TIMEx_PWMN_Start(&PWM_TIM_HANDLE, PWM_TIM_U_CHANNEL);
+    HAL_TIM_PWM_Start(&PWM_TIM_HANDLE, PWM_TIM_V_CHANNEL);
+    HAL_TIMEx_PWMN_Start(&PWM_TIM_HANDLE, PWM_TIM_V_CHANNEL);
+    HAL_TIM_PWM_Start(&PWM_TIM_HANDLE, PWM_TIM_W_CHANNEL);
+    HAL_TIMEx_PWMN_Start(&PWM_TIM_HANDLE, PWM_TIM_W_CHANNEL);
+    bsp_set_pwm_state(PWM_DISABLE);
+   // __HAL_TIM_ENABLE_IT(&PWM_TIM_HANDLE, TIM_IT_BREAK);
 
 //#ifdef USE_CAN
 //    // CAN相关应用初始化
@@ -111,7 +111,7 @@ void BspInit(void)
     HAL_UART_Receive_DMA(&HOST_UART_HANDLE, mavlink_rx_buff, MAVLINK_RECV_BUFF_SIZE);
     __HAL_UART_ENABLE_IT(&HOST_UART_HANDLE, UART_IT_IDLE);
 
-//    HAL_Delay(10);
+    HAL_Delay(10);
 }
 
 // 位置环软件中断初始化函数
@@ -218,22 +218,22 @@ void POSITION_LOOP_IRQ_TASK(void)
 // 1ms低频任务 典型频率  1KHZ
 void NRT_CAN_ECAT_IRQ_TASK(TIM_HandleTypeDef *htim)
 {
-//    if (htim->Instance == NRT_TASK_TIM_HANDLE.Instance)
-//    {
-//        UnrealTimeBase1ms();
-//    }
-//#ifdef USE_CANOPEN
+    if (htim->Instance == NRT_TASK_TIM_HANDLE.Instance)
+    {
+        UnrealTimeBase1ms();
+    }
+#ifdef USE_CANOPEN
 //    else if (htim->Instance == CANOPEN_TIM_HANDLE.Instance)
 //    {
 //        //CANopen_DispatchFromISR();
 //    }
-//#endif // USE_CANOPEN
-//#ifdef USE_ECAT
-//    else if (htim->Instance == ECAT_LAN9252_TIM_HANDLE.Instance)
-//    {
-//        ECAT_CheckTimer();
-//    }
-//#endif // USE_ECAT
+#endif // USE_CANOPEN
+#ifdef USE_ECAT
+    else if (htim->Instance == ECAT_LAN9252_TIM_HANDLE.Instance)
+    {
+        ECAT_CheckTimer();
+    }
+#endif // USE_ECAT
 }
 
 /**
