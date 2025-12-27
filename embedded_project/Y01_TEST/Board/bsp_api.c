@@ -23,7 +23,7 @@ void bsp_system_reset(void)
  */
 void sys_set_bsp_error_state(BSP_ERROR_CODE type, BSP_ERROR_OPERATION op)
 {
-    //set_bsp_error_state(type, op);
+    set_bsp_error_state(type, op);
 }
 /**
  * @brief 获取系统硬件错误状态地址
@@ -33,7 +33,7 @@ void sys_set_bsp_error_state(BSP_ERROR_CODE type, BSP_ERROR_OPERATION op)
  */
 void sys_get_bsp_error_state(BspErrorCode_t **p_bsp_error)
 {
-    //*p_bsp_error = get_bsp_error_state();
+    *p_bsp_error = get_bsp_error_state();
 }
 /**
  * @brief 获取系统硬件自检状态
@@ -42,12 +42,11 @@ void sys_get_bsp_error_state(BspErrorCode_t **p_bsp_error)
  */
 bool sys_get_hardware_self_test_status(void)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return true;
-//#else
-//    return get_hardware_self_test_status();
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
     return true;
+#else
+    return get_hardware_self_test_status();
+#endif
 }
 /**
  * @brief 系统母线电压检测
@@ -345,11 +344,11 @@ void bsp_set_encoder_config(ENCODER_ID const enc_id,
                             uint32_t const single_bits, uint32_t const multi_bits,
                             uint16_t const type, uint8_t const options)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return;
-//#else
-//    set_encoder_options(enc_id, options);
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
+    return;
+#else
+    set_encoder_options(enc_id, options);
+#endif
 }
 /**
  * @brief 获取编码器状态
@@ -359,12 +358,11 @@ void bsp_set_encoder_config(ENCODER_ID const enc_id,
  */
 bool bsp_get_encoder_state(ENCODER_ID const enc_id)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return true;
-//#else
-//    return get_encoder_status(enc_id);
-//#endif
+#ifdef VIRTUAL_MOTOR_MODEL
     return true;
+#else
+    return get_encoder_status(enc_id);
+#endif
 }
 /**
  * @brief 获取编码器单圈值
@@ -373,13 +371,11 @@ bool bsp_get_encoder_state(ENCODER_ID const enc_id)
  */
 uint32_t bsp_get_encoder_cnt(ENCODER_ID const enc_id)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return kAxis.sim_plant_output.enc_counts_P;
-//#else
-//    return get_encoder_cnt(enc_id);
-//#endif
-    
-    return 0;
+#ifdef VIRTUAL_MOTOR_MODEL
+    return kAxis.sim_plant_output.enc_counts_P;
+#else
+    return get_encoder_cnt(enc_id);
+#endif
 }
 /**
  * @brief 获取编码器多圈值
@@ -388,13 +384,11 @@ uint32_t bsp_get_encoder_cnt(ENCODER_ID const enc_id)
  */
 int64_t bsp_get_encoder_turns(ENCODER_ID const enc_id)
 {
-//#ifdef VIRTUAL_MOTOR_MODEL
-//    return 0;
-//#else
-//    return get_encoder_turns(enc_id);
-//#endif
-    
+#ifdef VIRTUAL_MOTOR_MODEL
     return 0;
+#else
+    return get_encoder_turns(enc_id);
+#endif
 }
 
 #pragma endregion

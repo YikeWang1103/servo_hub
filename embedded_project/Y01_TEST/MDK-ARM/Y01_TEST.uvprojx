@@ -1215,6 +1215,11 @@
               <FileType>1</FileType>
               <FilePath>..\Board\system_timer.c</FilePath>
             </File>
+            <File>
+              <FileName>drv_encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Board\drv_encoder.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
