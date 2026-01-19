@@ -53,3 +53,9 @@ Torque_actual_value,0x6077,0x00,Val,INTEGER16,0x0,RO,力矩当前值,Profile_tor
 Current_actual_value,0x6078,0x00,Val,INTEGER16,0x0,RO,电流当前值,Profile_torque_mode,NO,-,只读,-32768,32767,0.1 %,TxPDO,1,Current_actual_value
 DC_link_circuit_voltage,0x6079,0x00,Val,UNS32,0x0,RO,母线电压当前值,Profile_torque_mode,NO,-,只读,0,4294967295,0.001 V,TxPDO,1,DC_link_circuit_voltage
 Torque_slope,0x6087,0x00,Val,UNS32,0x3E8,RW,力矩上升斜率,Profile_torque_mode,YES,Enable,立即,0,4294967295,0.1 %/s,RxPDO,1,Torque_slope
+MIT_feedforward_torque,0x3001,0x00,Val,INTEGER16,0,RW,MIT前馈力矩电流,Manufacturer,YES,Enable,立即,-32768,32767,0.001NM,RxPDO,1,
+MIT_target_position,0x3002,0x00,Val,INTEGER32,0,RW,MIT目标位置,Manufacturer,NO,Enable,立即,-2147483648,2147483647,P,RxPDO,1,
+MIT_max_current,0x3003,0x00,Val,UNS16,6500,RW,MIT最大输出电流,Manufacturer,YES,Enable,立即,0,65535,0.001A,RxPDO,1,
+MIT_target_velocity,0x3004,0x00,Val,UNS32,0,RW,MIT目标速度,Manufacturer,NO,Enable,立即,0,4294967295,0.001RPM,RxPDO,1,
+MIT_kp,0x3005,0x00,Val,UNS32,10,RW,位置刚度,Manufacturer,YES,Enable,立即,0,4294967295,0.001NM/rad,RxPDO,1,
+MIT_kd,0x3006,0x00,Val,UNS32,10,RW,速度阻尼系数,Manufacturer,YES,Enable,立即,0,4294967295,0.001NM/(rad/s),RxPDO,1,

@@ -1140,3 +1140,141 @@ UNS32 OD_0x6087_Torque_slope_Read_Callback(UNS8 subindex, void *value)
     /* USER CODE END 0x6087 0x00 READ 1 */
     return ABORT_CODE_SUCCESSFUL;
 }
+UNS32 OD_0x3001_MIT_feedforward_torque_Write_Callback(UNS8 subindex, void *value)
+{
+    UNS32 abort_code = ABORT_CODE_SUCCESSFUL;
+    /* USER CODE BEGIN 0x3001 0x00 WRITE 0 */
+
+    /* USER CODE END 0x3001 0x00 WRITE 0 */
+    abort_code = set_MIT_feedforward_torque(*(INTEGER16*)value);
+    /* USER CODE BEGIN 0x3001 0x00 WRITE 1 */
+
+    /* USER CODE END 0x3001 0x00 WRITE 1 */
+    return abort_code;
+}
+UNS32 OD_0x3001_MIT_feedforward_torque_Read_Callback(UNS8 subindex, void *value)
+{
+    /* USER CODE BEGIN 0x3001 0x00 READ 0 */
+    
+    /* USER CODE END 0x3001 0x00 READ 0 */
+    *(INTEGER16*)value = get_MIT_feedforward_torque();
+    /* USER CODE BEGIN 0x3001 0x00 READ 1 */
+    
+    /* USER CODE END 0x3001 0x00 READ 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 OD_0x3002_MIT_target_position_Write_Callback(UNS8 subindex, void *value)
+{
+    UNS32 abort_code = ABORT_CODE_SUCCESSFUL;
+    /* USER CODE BEGIN 0x3002 0x00 WRITE 0 */
+
+    /* USER CODE END 0x3002 0x00 WRITE 0 */
+    abort_code = set_MIT_target_position(*(INTEGER32*)value);
+    /* USER CODE BEGIN 0x3002 0x00 WRITE 1 */
+
+    /* USER CODE END 0x3002 0x00 WRITE 1 */
+    return abort_code;
+}
+UNS32 OD_0x3002_MIT_target_position_Read_Callback(UNS8 subindex, void *value)
+{
+    /* USER CODE BEGIN 0x3002 0x00 READ 0 */
+    
+    /* USER CODE END 0x3002 0x00 READ 0 */
+    *(INTEGER32*)value = get_MIT_target_position();
+    /* USER CODE BEGIN 0x3002 0x00 READ 1 */
+    
+    /* USER CODE END 0x3002 0x00 READ 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 OD_0x3003_MIT_max_current_Write_Callback(UNS8 subindex, void *value)
+{
+    UNS32 abort_code = ABORT_CODE_SUCCESSFUL;
+    /* USER CODE BEGIN 0x3003 0x00 WRITE 0 */
+
+    /* USER CODE END 0x3003 0x00 WRITE 0 */
+    abort_code = set_MIT_max_current(*(UNS16*)value);
+    /* USER CODE BEGIN 0x3003 0x00 WRITE 1 */
+
+    /* USER CODE END 0x3003 0x00 WRITE 1 */
+    return abort_code;
+}
+UNS32 OD_0x3003_MIT_max_current_Read_Callback(UNS8 subindex, void *value)
+{
+    /* USER CODE BEGIN 0x3003 0x00 READ 0 */
+    
+    /* USER CODE END 0x3003 0x00 READ 0 */
+    *(UNS16*)value = get_MIT_max_current();
+    /* USER CODE BEGIN 0x3003 0x00 READ 1 */
+    
+    /* USER CODE END 0x3003 0x00 READ 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 OD_0x3004_MIT_target_velocity_Write_Callback(UNS8 subindex, void *value)
+{
+    UNS32 abort_code = ABORT_CODE_SUCCESSFUL;
+    /* USER CODE BEGIN 0x3004 0x00 WRITE 0 */
+
+    /* USER CODE END 0x3004 0x00 WRITE 0 */
+    abort_code = set_MIT_target_velocity(*(UNS32*)value);
+    /* USER CODE BEGIN 0x3004 0x00 WRITE 1 */
+
+    /* USER CODE END 0x3004 0x00 WRITE 1 */
+    return abort_code;
+}
+UNS32 OD_0x3004_MIT_target_velocity_Read_Callback(UNS8 subindex, void *value)
+{
+    /* USER CODE BEGIN 0x3004 0x00 READ 0 */
+    
+    /* USER CODE END 0x3004 0x00 READ 0 */
+    *(UNS32*)value = get_MIT_target_velocity();
+    /* USER CODE BEGIN 0x3004 0x00 READ 1 */
+    
+    /* USER CODE END 0x3004 0x00 READ 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 OD_0x3005_MIT_kp_Write_Callback(UNS8 subindex, void *value)
+{
+    UNS32 abort_code = ABORT_CODE_SUCCESSFUL;
+    /* USER CODE BEGIN 0x3005 0x00 WRITE 0 */
+
+    /* USER CODE END 0x3005 0x00 WRITE 0 */
+    abort_code = set_MIT_kp(*(UNS32*)value);
+    /* USER CODE BEGIN 0x3005 0x00 WRITE 1 */
+
+    /* USER CODE END 0x3005 0x00 WRITE 1 */
+    return abort_code;
+}
+UNS32 OD_0x3005_MIT_kp_Read_Callback(UNS8 subindex, void *value)
+{
+    /* USER CODE BEGIN 0x3005 0x00 READ 0 */
+    
+    /* USER CODE END 0x3005 0x00 READ 0 */
+    *(UNS32*)value = get_MIT_kp();
+    /* USER CODE BEGIN 0x3005 0x00 READ 1 */
+    
+    /* USER CODE END 0x3005 0x00 READ 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}
+UNS32 OD_0x3006_MIT_kd_Write_Callback(UNS8 subindex, void *value)
+{
+    UNS32 abort_code = ABORT_CODE_SUCCESSFUL;
+    /* USER CODE BEGIN 0x3006 0x00 WRITE 0 */
+
+    /* USER CODE END 0x3006 0x00 WRITE 0 */
+    abort_code = set_MIT_kd(*(UNS32*)value);
+    /* USER CODE BEGIN 0x3006 0x00 WRITE 1 */
+
+    /* USER CODE END 0x3006 0x00 WRITE 1 */
+    return abort_code;
+}
+UNS32 OD_0x3006_MIT_kd_Read_Callback(UNS8 subindex, void *value)
+{
+    /* USER CODE BEGIN 0x3006 0x00 READ 0 */
+    
+    /* USER CODE END 0x3006 0x00 READ 0 */
+    *(UNS32*)value = get_MIT_kd();
+    /* USER CODE BEGIN 0x3006 0x00 READ 1 */
+    
+    /* USER CODE END 0x3006 0x00 READ 1 */
+    return ABORT_CODE_SUCCESSFUL;
+}

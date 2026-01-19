@@ -15,6 +15,12 @@
 /**************************************************************************/
 /* Declaration of mapped variables                                        */
 /**************************************************************************/
+INTEGER16 MIT_feedforward_torque = 0x0;		/* Mapped at index 0x3001, subindex 0x00 */
+INTEGER32 MIT_target_position = 0x0;		/* Mapped at index 0x3002, subindex 0x00 */
+UNS16 MIT_max_current = 0x1964;		/* Mapped at index 0x3003, subindex 0x00 */
+UNS32 MIT_target_velocity = 0x0;		/* Mapped at index 0x3004, subindex 0x00 */
+UNS32 MIT_kp = 0xA;		/* Mapped at index 0x3005, subindex 0x00 */
+UNS32 MIT_kd = 0xA;		/* Mapped at index 0x3006, subindex 0x00 */
 UNS16 ErrorCode = 0x0;		/* Mapped at index 0x603F, subindex 0x00 */
 UNS16 Controlword = 0x0;		/* Mapped at index 0x6040, subindex 0x00 */
 UNS16 Statusword = 0x0;		/* Mapped at index 0x6041, subindex 0x00 */
@@ -556,6 +562,42 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                        { RW, uint32, sizeof (UNS32), (void*)&SlaveOD_obj1A03[7], NULL }
                      };
 
+/* index 0x3001 :   Mapped variable MIT_feedforward_torque */
+                    subindex SlaveOD_Index3001[] = 
+                     {
+                       { RW, int16, sizeof (INTEGER16), (void*)&MIT_feedforward_torque, NULL }
+                     };
+
+/* index 0x3002 :   Mapped variable MIT_target_position */
+                    subindex SlaveOD_Index3002[] = 
+                     {
+                       { RW, int32, sizeof (INTEGER32), (void*)&MIT_target_position, NULL }
+                     };
+
+/* index 0x3003 :   Mapped variable MIT_max_current */
+                    subindex SlaveOD_Index3003[] = 
+                     {
+                       { RW, uint16, sizeof (UNS16), (void*)&MIT_max_current, NULL }
+                     };
+
+/* index 0x3004 :   Mapped variable MIT_target_velocity */
+                    subindex SlaveOD_Index3004[] = 
+                     {
+                       { RW, uint32, sizeof (UNS32), (void*)&MIT_target_velocity, NULL }
+                     };
+
+/* index 0x3005 :   Mapped variable MIT_kp */
+                    subindex SlaveOD_Index3005[] = 
+                     {
+                       { RW, uint32, sizeof (UNS32), (void*)&MIT_kp, NULL }
+                     };
+
+/* index 0x3006 :   Mapped variable MIT_kd */
+                    subindex SlaveOD_Index3006[] = 
+                     {
+                       { RW, uint32, sizeof (UNS32), (void*)&MIT_kd, NULL }
+                     };
+
 /* index 0x603F :   Mapped variable ErrorCode */
                     subindex SlaveOD_Index603F[] = 
                      {
@@ -879,6 +921,12 @@ const indextable SlaveOD_objdict[] =
   { (subindex*)SlaveOD_Index1A01,sizeof(SlaveOD_Index1A01)/sizeof(SlaveOD_Index1A01[0]), 0x1A01},
   { (subindex*)SlaveOD_Index1A02,sizeof(SlaveOD_Index1A02)/sizeof(SlaveOD_Index1A02[0]), 0x1A02},
   { (subindex*)SlaveOD_Index1A03,sizeof(SlaveOD_Index1A03)/sizeof(SlaveOD_Index1A03[0]), 0x1A03},
+  { (subindex*)SlaveOD_Index3001,sizeof(SlaveOD_Index3001)/sizeof(SlaveOD_Index3001[0]), 0x3001},
+  { (subindex*)SlaveOD_Index3002,sizeof(SlaveOD_Index3002)/sizeof(SlaveOD_Index3002[0]), 0x3002},
+  { (subindex*)SlaveOD_Index3003,sizeof(SlaveOD_Index3003)/sizeof(SlaveOD_Index3003[0]), 0x3003},
+  { (subindex*)SlaveOD_Index3004,sizeof(SlaveOD_Index3004)/sizeof(SlaveOD_Index3004[0]), 0x3004},
+  { (subindex*)SlaveOD_Index3005,sizeof(SlaveOD_Index3005)/sizeof(SlaveOD_Index3005[0]), 0x3005},
+  { (subindex*)SlaveOD_Index3006,sizeof(SlaveOD_Index3006)/sizeof(SlaveOD_Index3006[0]), 0x3006},
   { (subindex*)SlaveOD_Index603F,sizeof(SlaveOD_Index603F)/sizeof(SlaveOD_Index603F[0]), 0x603F},
   { (subindex*)SlaveOD_Index6040,sizeof(SlaveOD_Index6040)/sizeof(SlaveOD_Index6040[0]), 0x6040},
   { (subindex*)SlaveOD_Index6041,sizeof(SlaveOD_Index6041)/sizeof(SlaveOD_Index6041[0]), 0x6041},
@@ -959,53 +1007,59 @@ const indextable * SlaveOD_scanIndexOD (CO_Data *d, UNS16 wIndex, UNS32 * errorC
 		case 0x1A01: i = 20;break;
 		case 0x1A02: i = 21;break;
 		case 0x1A03: i = 22;break;
-		case 0x603F: i = 23;break;
-		case 0x6040: i = 24;break;
-		case 0x6041: i = 25;break;
-		case 0x605A: i = 26;break;
-		case 0x6060: i = 27;break;
-		case 0x6061: i = 28;break;
-		case 0x6062: i = 29;break;
-		case 0x6063: i = 30;break;
-		case 0x6064: i = 31;break;
-		case 0x6065: i = 32;break;
-		case 0x6066: i = 33;break;
-		case 0x6067: i = 34;break;
-		case 0x6068: i = 35;break;
-		case 0x606B: i = 36;break;
-		case 0x606C: i = 37;break;
-		case 0x606D: i = 38;break;
-		case 0x606E: i = 39;break;
-		case 0x606F: i = 40;break;
-		case 0x6070: i = 41;break;
-		case 0x6071: i = 42;break;
-		case 0x6072: i = 43;break;
-		case 0x6073: i = 44;break;
-		case 0x6074: i = 45;break;
-		case 0x6075: i = 46;break;
-		case 0x6076: i = 47;break;
-		case 0x6077: i = 48;break;
-		case 0x6078: i = 49;break;
-		case 0x6079: i = 50;break;
-		case 0x607A: i = 51;break;
-		case 0x607B: i = 52;break;
-		case 0x607C: i = 53;break;
-		case 0x607D: i = 54;break;
-		case 0x607E: i = 55;break;
-		case 0x607F: i = 56;break;
-		case 0x6080: i = 57;break;
-		case 0x6081: i = 58;break;
-		case 0x6083: i = 59;break;
-		case 0x6084: i = 60;break;
-		case 0x6085: i = 61;break;
-		case 0x6087: i = 62;break;
-		case 0x608F: i = 63;break;
-		case 0x6091: i = 64;break;
-		case 0x6098: i = 65;break;
-		case 0x60C5: i = 66;break;
-		case 0x60C6: i = 67;break;
-		case 0x60F4: i = 68;break;
-		case 0x60FF: i = 69;break;
+		case 0x3001: i = 23;break;
+		case 0x3002: i = 24;break;
+		case 0x3003: i = 25;break;
+		case 0x3004: i = 26;break;
+		case 0x3005: i = 27;break;
+		case 0x3006: i = 28;break;
+		case 0x603F: i = 29;break;
+		case 0x6040: i = 30;break;
+		case 0x6041: i = 31;break;
+		case 0x605A: i = 32;break;
+		case 0x6060: i = 33;break;
+		case 0x6061: i = 34;break;
+		case 0x6062: i = 35;break;
+		case 0x6063: i = 36;break;
+		case 0x6064: i = 37;break;
+		case 0x6065: i = 38;break;
+		case 0x6066: i = 39;break;
+		case 0x6067: i = 40;break;
+		case 0x6068: i = 41;break;
+		case 0x606B: i = 42;break;
+		case 0x606C: i = 43;break;
+		case 0x606D: i = 44;break;
+		case 0x606E: i = 45;break;
+		case 0x606F: i = 46;break;
+		case 0x6070: i = 47;break;
+		case 0x6071: i = 48;break;
+		case 0x6072: i = 49;break;
+		case 0x6073: i = 50;break;
+		case 0x6074: i = 51;break;
+		case 0x6075: i = 52;break;
+		case 0x6076: i = 53;break;
+		case 0x6077: i = 54;break;
+		case 0x6078: i = 55;break;
+		case 0x6079: i = 56;break;
+		case 0x607A: i = 57;break;
+		case 0x607B: i = 58;break;
+		case 0x607C: i = 59;break;
+		case 0x607D: i = 60;break;
+		case 0x607E: i = 61;break;
+		case 0x607F: i = 62;break;
+		case 0x6080: i = 63;break;
+		case 0x6081: i = 64;break;
+		case 0x6083: i = 65;break;
+		case 0x6084: i = 66;break;
+		case 0x6085: i = 67;break;
+		case 0x6087: i = 68;break;
+		case 0x608F: i = 69;break;
+		case 0x6091: i = 70;break;
+		case 0x6098: i = 71;break;
+		case 0x60C5: i = 72;break;
+		case 0x60C6: i = 73;break;
+		case 0x60F4: i = 74;break;
+		case 0x60FF: i = 75;break;
 		default:
 			*errorCode = OD_NO_SUCH_OBJECT;
 			return NULL;

@@ -13,6 +13,12 @@ const indextable * SlaveOD_scanIndexOD (CO_Data *d, UNS16 wIndex, UNS32 * errorC
 
 /* Master node data struct */
 extern CO_Data SlaveOD_Data;
+extern INTEGER16 MIT_feedforward_torque;		/* Mapped at index 0x3001, subindex 0x00*/
+extern INTEGER32 MIT_target_position;		/* Mapped at index 0x3002, subindex 0x00*/
+extern UNS16 MIT_max_current;		/* Mapped at index 0x3003, subindex 0x00*/
+extern UNS32 MIT_target_velocity;		/* Mapped at index 0x3004, subindex 0x00*/
+extern UNS32 MIT_kp;		/* Mapped at index 0x3005, subindex 0x00*/
+extern UNS32 MIT_kd;		/* Mapped at index 0x3006, subindex 0x00*/
 extern UNS16 ErrorCode;		/* Mapped at index 0x603F, subindex 0x00*/
 extern UNS16 Controlword;		/* Mapped at index 0x6040, subindex 0x00*/
 extern UNS16 Statusword;		/* Mapped at index 0x6041, subindex 0x00*/

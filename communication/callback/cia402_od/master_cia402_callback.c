@@ -38,6 +38,12 @@ UNS32 master_cia402_write_callback(uint16_t index, uint8_t subindex, void *data)
         case 0x6075: return OD_0x6075_Motor_rated_current_Write_Callback(subindex, data); break;
         case 0x6076: return OD_0x6076_Motor_rated_torque_Write_Callback(subindex, data); break;
         case 0x6087: return OD_0x6087_Torque_slope_Write_Callback(subindex, data); break;
+        case 0x3001: return OD_0x3001_MIT_feedforward_torque_Write_Callback(subindex, data); break;
+        case 0x3002: return OD_0x3002_MIT_target_position_Write_Callback(subindex, data); break;
+        case 0x3003: return OD_0x3003_MIT_max_current_Write_Callback(subindex, data); break;
+        case 0x3004: return OD_0x3004_MIT_target_velocity_Write_Callback(subindex, data); break;
+        case 0x3005: return OD_0x3005_MIT_kp_Write_Callback(subindex, data); break;
+        case 0x3006: return OD_0x3006_MIT_kd_Write_Callback(subindex, data); break;
         default: return ABORT_CODE_CANNOT_WRITE_RO_OBJECT; break;
     }
 }
@@ -90,6 +96,12 @@ UNS32 master_cia402_read_callback(uint16_t index, uint8_t subindex, void *data){
         case 0x6078: return OD_0x6078_Current_actual_value_Read_Callback(subindex, data); break;
         case 0x6079: return OD_0x6079_DC_link_circuit_voltage_Read_Callback(subindex, data); break;
         case 0x6087: return OD_0x6087_Torque_slope_Read_Callback(subindex, data); break;
+        case 0x3001: return OD_0x3001_MIT_feedforward_torque_Read_Callback(subindex, data); break;
+        case 0x3002: return OD_0x3002_MIT_target_position_Read_Callback(subindex, data); break;
+        case 0x3003: return OD_0x3003_MIT_max_current_Read_Callback(subindex, data); break;
+        case 0x3004: return OD_0x3004_MIT_target_velocity_Read_Callback(subindex, data); break;
+        case 0x3005: return OD_0x3005_MIT_kp_Read_Callback(subindex, data); break;
+        case 0x3006: return OD_0x3006_MIT_kd_Read_Callback(subindex, data); break;
         default: return ABORT_CODE_CANNOT_READ_WO_OBJECT; break;
     }
 }
