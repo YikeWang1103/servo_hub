@@ -81,10 +81,10 @@ void Error_Handler(void);
 #define ENC1_A_GPIO_Port GPIOA
 #define ENC1_B_Pin GPIO_PIN_7
 #define ENC1_B_GPIO_Port GPIOA
-#define USER_ADC1_Pin GPIO_PIN_7
-#define USER_ADC1_GPIO_Port GPIOE
 #define BRAKE_PWM_Pin GPIO_PIN_8
 #define BRAKE_PWM_GPIO_Port GPIOE
+#define USER_ADC1_Pin GPIO_PIN_10
+#define USER_ADC1_GPIO_Port GPIOE
 #define ENC2_SPI_NSS_Pin GPIO_PIN_11
 #define ENC2_SPI_NSS_GPIO_Port GPIOE
 #define ENC2_SPI_SCK_Pin GPIO_PIN_12
@@ -155,8 +155,10 @@ void Error_Handler(void);
 /* USER CODE BEGIN Private defines */
 extern ADC_HandleTypeDef hadc1;
 extern ADC_HandleTypeDef hadc2;
-extern ADC_HandleTypeDef hadc3;
 extern ADC_HandleTypeDef hadc5;
+extern DMA_HandleTypeDef hdma_adc1;
+extern DMA_HandleTypeDef hdma_adc2;
+extern DMA_HandleTypeDef hdma_adc5;
 
 extern CRC_HandleTypeDef hcrc;
 

@@ -2,7 +2,7 @@
 #define SERVO_SYSTEM_CFG_H
 
 // 选择目标驱动参数头文件
-#include "driver_parameter_hw_y01.h"
+#include "driver_parameter_hw_atk_dmg474.h"
 
 // 选择目标电机参数头文件
 #include "motor_parameter_acm80_abz.h"

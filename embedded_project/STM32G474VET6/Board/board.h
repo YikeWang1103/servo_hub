@@ -19,7 +19,7 @@ typedef struct
 {
     uint16_t adc1_raw_buffer[3];
     uint16_t adc2_raw_buffer[3];
-    uint16_t adc3_raw_buffer[3];
+    uint16_t adc5_raw_buffer[3];
     float dc_bus_voltage_val;
     float dc_bus_current_val;
     float motor_temp_val;
@@ -41,39 +41,40 @@ typedef struct
 #pragma region // ANALOG
 #define ADC_REFERENCE_V             (3.3f)      // ADC参考电压(V)
 #define ADC_REFERENCE_MV            (3300)      // ADC参考电压(mV)
-#define ADC_RESOLTION               (65536.0f)  // ADC采样分辨率(16位)
+#define ADC_RESOLTION               (4096.0f)   // ADC采样分辨率(12位)
 
 #define UVW_CURRENT_U_HANDLE        (hadc1)
 #define UVW_CURRENT_V_HANDLE        (hadc2)
-#define UVW_CURRENT_W_HANDLE        (hadc3)
+//#define UVW_CURRENT_W_HANDLE        (hadc3)
 #define UVW_CURRENT_U_CHANNEL       (UVW_CURRENT_U_HANDLE.Instance->JDR1)
 #define UVW_CURRENT_V_CHANNEL       (UVW_CURRENT_V_HANDLE.Instance->JDR1)
-#define UVW_CURRENT_W_CHANNEL       (UVW_CURRENT_W_HANDLE.Instance->JDR1)
+#define UVW_CURRENT_W_CHANNEL       (UVW_CURRENT_MID_VAL)
 #define CURRENT_LOOP_IRQ_TASK       HAL_ADCEx_InjectedConvCpltCallback
 
-#define ADC1_REGULAR_RANK_NUMBER    (2)
-#define ADC2_REGULAR_RANK_NUMBER    (2)
-#define ADC3_REGULAR_RANK_NUMBER    (2)
+#define ADC1_REGULAR_RANK_NUMBER    (1)
+#define ADC2_REGULAR_RANK_NUMBER    (1)
+//#define ADC3_REGULAR_RANK_NUMBER    (2)UVW_CURRENT_W_HANDLE
+#define ADC5_REGULAR_RANK_NUMBER    (2)
 
 #define DC_BUS_VOLTAGE_HANDLE       (hadc1)
-#define DC_BUS_CURRENT_HANDLE       (hadc1)
+//#define DC_BUS_CURRENT_HANDLE       (hadc1)
 #define DC_BUS_VOLTAGE_RANK1_INDEX  (0)
-#define DC_BUS_CURRENT_RANK2_INDEX  (1)
-#define TEMP_MOS_HANDLE             (hadc2)
-#define USER_ADC1_HANDLE            (hadc2)
-#define TEMP_MOS_RANK1_INDEX        (0)
-#define USER_ADC1_RANK2_INDEX       (1)
-#define TEMP_MCU_HANDLE             (hadc3)
-#define TEMP_MOTOR_HANDLE           (hadc3)
+//#define DC_BUS_CURRENT_RANK2_INDEX  (1)
+//#define TEMP_MOS_HANDLE             (hadc2)
+#define TEMP_MOTOR_HANDLE           (hadc2)
+//#define TEMP_MOS_RANK1_INDEX        (0)
+#define TEMP_MOTOR_RANK2_INDEX      (0)
+#define TEMP_MCU_HANDLE             (hadc5)
+#define USER_ADC1_HANDLE            (hadc5)
 #define TEMP_MCU_RANK1_INDEX        (0)
-#define TEMP_MOTOR_RANK2_INDEX      (1)
+#define USER_ADC1_RANK2_INDEX       (1)
 #pragma endregion // ANALOG
 
 #pragma region // TIMERS
-#define PWM_TIM_ARR                 (6000u)  // PWM定时器ARR值，此宏可同步用于CubeMX配置框（No Check）
-#define PWM_TIM_ARR_HALF            (3000u)  // PWM定时器ARR值的一半，此宏可同步用于CubeMX配置框（No Check）
-#define PWM_TIM_ARR_P_LIMIT         (5400u)  // PWM定时器ARR上限值（PWM_TIM_ARR * 90%）
-#define PWM_TIM_ARR_LIMIT_HALF      (2700u)  // PWM定时器ARR上限值的一半
+#define PWM_TIM_ARR                 (4250u)  // PWM定时器ARR值，此宏可同步用于CubeMX配置框（No Check）
+#define PWM_TIM_ARR_HALF            (2125u)  // PWM定时器ARR值的一半，此宏可同步用于CubeMX配置框（No Check）
+#define PWM_TIM_ARR_P_LIMIT         (3825u)  // PWM定时器ARR上限值（PWM_TIM_ARR * 90%）
+#define PWM_TIM_ARR_LIMIT_HALF      (1913u)  // PWM定时器ARR上限值的一半
 #define PWM_TIM_ARR_N_LIMIT         (0u)     // PWM定时器ARR下限值（0）
 
 #define PWM_TIM_HANDLE              (htim1)

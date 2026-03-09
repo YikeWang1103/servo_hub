@@ -23,7 +23,7 @@ void bsp_system_reset(void)
  */
 void sys_set_bsp_error_state(BSP_ERROR_CODE type, BSP_ERROR_OPERATION op)
 {
-    //set_bsp_error_state(type, op);
+    set_bsp_error_state(type, op);
 }
 /**
  * @brief 获取系统硬件错误状态地址
@@ -33,7 +33,7 @@ void sys_set_bsp_error_state(BSP_ERROR_CODE type, BSP_ERROR_OPERATION op)
  */
 void sys_get_bsp_error_state(BspErrorCode_t **p_bsp_error)
 {
-    //*p_bsp_error = get_bsp_error_state();
+    *p_bsp_error = get_bsp_error_state();
 }
 /**
  * @brief 获取系统硬件自检状态
@@ -45,8 +45,7 @@ bool sys_get_hardware_self_test_status(void)
 #ifdef VIRTUAL_MOTOR_MODEL
     return true;
 #else
-    //return get_hardware_self_test_status();
-    return true;
+    return get_hardware_self_test_status();
 #endif
 }
 /**
@@ -59,8 +58,7 @@ VOLTAGE_CHECK_STATUS sys_bus_voltage_check(void)
 #ifdef VIRTUAL_MOTOR_MODEL
     return VOLTAGE_STATUS_NORMAL;
 #else
-    //return BusVoltageCheck();
-    return VOLTAGE_STATUS_NORMAL;
+    return BusVoltageCheck();
 #endif
 }
 /**
@@ -73,8 +71,7 @@ void sys_current_calibration_step(void)
 #ifdef VIRTUAL_MOTOR_MODEL
     return;
 #else
-    //CurrentCalibrationStep();
-    return;
+    CurrentCalibrationStep();
 #endif
 }
 /**
@@ -87,8 +84,7 @@ CURRENT_CALIBRATION_STATUS sys_get_current_calibration_status(void)
 #ifdef VIRTUAL_MOTOR_MODEL
     return CURRENT_CALIBRATION_STATUS_OK;
 #else
-    //return get_current_calibration_status();
-    return CURRENT_CALIBRATION_STATUS_OK;
+    return get_current_calibration_status();
 #endif
 }
 /**
@@ -102,10 +98,7 @@ void sys_get_current_calibration_drift(uint16_t *drift)
     drift[1] = UVW_CURRENT_MID_VAL;
     drift[2] = UVW_CURRENT_MID_VAL;
 #else
-    //get_current_calibration_drift(drift);
-    drift[0] = UVW_CURRENT_MID_VAL;
-    drift[1] = UVW_CURRENT_MID_VAL;
-    drift[2] = UVW_CURRENT_MID_VAL;
+    get_current_calibration_drift(drift);
 #endif
 }
 /**
@@ -114,18 +107,18 @@ void sys_get_current_calibration_drift(uint16_t *drift)
  */
 void bsp_set_pwm_state(bool state)
 {
-    // kBspData.pwm_en_state = state;
+    kBspData.pwm_en_state = state;
 #ifdef VIRTUAL_MOTOR_MODEL
 
 #else
-    // if (state == PWM_ENABLE)
-    // {
-    //     __HAL_TIM_MOE_ENABLE(&PWM_TIM_HANDLE);
-    // }
-    // else
-    // {
-    //     __HAL_TIM_MOE_DISABLE_UNCONDITIONALLY(&PWM_TIM_HANDLE);
-    // }
+    if (state == PWM_ENABLE)
+    {
+        __HAL_TIM_MOE_ENABLE(&PWM_TIM_HANDLE);
+    }
+    else
+    {
+        __HAL_TIM_MOE_DISABLE_UNCONDITIONALLY(&PWM_TIM_HANDLE);
+    }
 #endif
 }
 /**
@@ -136,27 +129,27 @@ void bsp_pwm_ready_state_updata(void)
 #ifdef VIRTUAL_MOTOR_MODEL
     kBspData.pwm_ready_state = true;
 #else
-    // if (DRIVER_PWM_READY_TIME)
-    // {
-    //     if (kBspData.pwm_en_state == PWM_ENABLE)
-    //     {
-    //         kBspData.pwm_state_cnt++;
-    //         if (kBspData.pwm_state_cnt >= DRIVER_PWM_READY_TIME)
-    //         {
-    //             kBspData.pwm_state_cnt = DRIVER_PWM_READY_TIME;
-    //             kBspData.pwm_ready_state = true;
-    //         }
-    //     }
-    //     else
-    //     {
-    //         kBspData.pwm_state_cnt = 0;
-    //         kBspData.pwm_ready_state = false;
-    //     }
-    // }
-    // else // 等待时间为0，PWM使能后立即认为PWM准备好
-    // {
-    //     kBspData.pwm_ready_state = true;
-    // }
+    if (DRIVER_PWM_READY_TIME)
+    {
+        if (kBspData.pwm_en_state == PWM_ENABLE)
+        {
+            kBspData.pwm_state_cnt++;
+            if (kBspData.pwm_state_cnt >= DRIVER_PWM_READY_TIME)
+            {
+                kBspData.pwm_state_cnt = DRIVER_PWM_READY_TIME;
+                kBspData.pwm_ready_state = true;
+            }
+        }
+        else
+        {
+            kBspData.pwm_state_cnt = 0;
+            kBspData.pwm_ready_state = false;
+        }
+    }
+    else // 等待时间为0，PWM使能后立即认为PWM准备好
+    {
+        kBspData.pwm_ready_state = true;
+    }
 #endif
 }
 /**
@@ -184,35 +177,35 @@ void bsp_set_phase_voltage(const float voltage[3])
     kAxis.sim_plant_input.uabc_tar_V[1] = voltage[1];
     kAxis.sim_plant_input.uabc_tar_V[2] = voltage[2];
 #else
-    // uint32_t uabc_tar[3] = {0};
+    uint32_t uabc_tar[3] = {0};
 
-    // if (kBspData.dc_bus_voltage_val < 8.0f)
-    // {
-    //     return;
-    // }
+    if (kBspData.dc_bus_voltage_val < 8.0f)
+    {
+        return;
+    }
 
-    // kBspData.uvw_target_voltage[0] = voltage[0];
-    // kBspData.uvw_target_voltage[1] = voltage[1];
-    // kBspData.uvw_target_voltage[2] = voltage[2];
+    kBspData.uvw_target_voltage[0] = voltage[0];
+    kBspData.uvw_target_voltage[1] = voltage[1];
+    kBspData.uvw_target_voltage[2] = voltage[2];
 
-    // for (uint8_t i = 0; i < 3; i++)
-    // {
-    //     uabc_tar[i] = voltage[i] * ((float)PWM_TIM_ARR / kBspData.dc_bus_voltage_val) + PWM_TIM_ARR_LIMIT_HALF;
-    //     if (uabc_tar[i] > PWM_TIM_ARR_P_LIMIT)
-    //     {
-    //         uabc_tar[i] = PWM_TIM_ARR_P_LIMIT;
-    //     }
-    //     if (uabc_tar[i] < PWM_TIM_ARR_N_LIMIT)
-    //     {
-    //         uabc_tar[i] = PWM_TIM_ARR_N_LIMIT;
-    //     }
+    for (uint8_t i = 0; i < 3; i++)
+    {
+        uabc_tar[i] = voltage[i] * ((float)PWM_TIM_ARR / kBspData.dc_bus_voltage_val) + PWM_TIM_ARR_LIMIT_HALF;
+        if (uabc_tar[i] > PWM_TIM_ARR_P_LIMIT)
+        {
+            uabc_tar[i] = PWM_TIM_ARR_P_LIMIT;
+        }
+        if (uabc_tar[i] < PWM_TIM_ARR_N_LIMIT)
+        {
+            uabc_tar[i] = PWM_TIM_ARR_N_LIMIT;
+        }
 
-    //     uabc_tar[i] = PWM_TIM_ARR - uabc_tar[i]; // CCR值越大，占空比越小
-    // }
+        uabc_tar[i] = PWM_TIM_ARR - uabc_tar[i]; // CCR值越大，占空比越小
+    }
 
-    // PWM_TIM_U_CCR_VAL = uabc_tar[0];
-    // PWM_TIM_V_CCR_VAL = uabc_tar[1];
-    // PWM_TIM_W_CCR_VAL = uabc_tar[2];
+    PWM_TIM_U_CCR_VAL = uabc_tar[0];
+    PWM_TIM_V_CCR_VAL = uabc_tar[1];
+    PWM_TIM_W_CCR_VAL = uabc_tar[2];
 #endif
 }
 /**
@@ -226,29 +219,30 @@ void bsp_get_phase_current(float piabc[3])
     piabc[1] = kAxis.sim_plant_output.iabc_now_A[1];
     piabc[2] = kAxis.sim_plant_output.iabc_now_A[2];
 #else
-    // uint16_t drift[3] = {0};
+    uint16_t drift[3] = {0};
 
-    // if (false == bsp_get_pwm_state()) // PWM未准备好，电流采样回读值强制为0
-    // {
-    //     kBspData.uvw_current[0] = 0.0f;
-    //     kBspData.uvw_current[1] = 0.0f;
-    //     kBspData.uvw_current[2] = 0.0f;
-    // }
-    // else
-    // {
-    //     sys_get_current_calibration_drift(drift);
+    if (false == bsp_get_pwm_state()) // PWM未准备好，电流采样回读值强制为0
+    {
+        kBspData.uvw_current[0] = 0.0f;
+        kBspData.uvw_current[1] = 0.0f;
+        kBspData.uvw_current[2] = 0.0f;
+    }
+    else
+    {
+        sys_get_current_calibration_drift(drift);
 
-    //     kBspData.uvw_current[0] = UVW_CURRENT_DIRECTION *
-    //                               (float)(int32_t)(UVW_CURRENT_U_CHANNEL - drift[0]) * UVW_CURRENT_SAMP_ADC_K;
-    //     kBspData.uvw_current[1] = UVW_CURRENT_DIRECTION *
-    //                               (float)(int32_t)(UVW_CURRENT_V_CHANNEL - drift[1]) * UVW_CURRENT_SAMP_ADC_K;
-    //     kBspData.uvw_current[2] = UVW_CURRENT_DIRECTION *
-    //                               (float)(int32_t)(UVW_CURRENT_W_CHANNEL - drift[2]) * UVW_CURRENT_SAMP_ADC_K;
-    // }
+        kBspData.uvw_current[0] = UVW_CURRENT_DIRECTION *
+                                  (float)(int32_t)(UVW_CURRENT_U_CHANNEL - drift[0]) * UVW_CURRENT_SAMP_ADC_K;
+        kBspData.uvw_current[1] = UVW_CURRENT_DIRECTION *
+                                  (float)(int32_t)(UVW_CURRENT_V_CHANNEL - drift[1]) * UVW_CURRENT_SAMP_ADC_K;
+        // kBspData.uvw_current[2] = UVW_CURRENT_DIRECTION *
+        //                           (float)(int32_t)(UVW_CURRENT_W_CHANNEL - drift[2]) * UVW_CURRENT_SAMP_ADC_K;
+        kBspData.uvw_current[2] = -kBspData.uvw_current[0] - kBspData.uvw_current[1];
+    }
 
-    // piabc[0] = kBspData.uvw_current[0];
-    // piabc[1] = kBspData.uvw_current[1];
-    // piabc[2] = kBspData.uvw_current[2];
+    piabc[0] = kBspData.uvw_current[0];
+    piabc[1] = kBspData.uvw_current[1];
+    piabc[2] = kBspData.uvw_current[2];
 #endif
 }
 /**
@@ -260,12 +254,10 @@ float bsp_get_dc_bus_voltage(void)
 #ifdef VIRTUAL_MOTOR_MODEL
     return kAxis.sim_plant_output.dc_bus_V;
 #else
-    // kBspData.dc_bus_voltage_val = (float)kBspData.adc1_raw_buffer[DC_BUS_VOLTAGE_RANK1_INDEX] *
-    //                                   DC_BUS_ADC_VOLTAGE_K +
-    //                               DC_BUS_ADC_VOLTAGE_BIAS;
+    kBspData.dc_bus_voltage_val = (float)kBspData.adc1_raw_buffer[DC_BUS_VOLTAGE_RANK1_INDEX] *
+                                  DC_BUS_ADC_VOLTAGE_K + DC_BUS_ADC_VOLTAGE_BIAS;
 
-    // return kBspData.dc_bus_voltage_val;
-    return kAxis.sim_plant_output.dc_bus_V;
+    return kBspData.dc_bus_voltage_val;
 #endif
 }
 /**
@@ -296,12 +288,24 @@ float bsp_get_motor_temp(void)
     float temp = (float)(rand() % 201 - 100) / 10.0f;
     return 48.0f + temp;
 #else
-    // kBspData.motor_temp_val = (float)kBspData.adc3_raw_buffer[TEMP_MOTOR_RANK2_INDEX] *
-    //                               MOTOR_TO_IN_VOLTAGE_RATIO * MOTOR_TEMP_SENSOR_K +
-    //                           MOTOR_TEMP_SENSOR_BIAS;
+    const float Rp = 10000.0f;                  /* 10K */
+    const float T2 = (273.15f + 25.0f);         /* T2 */
+    const float Bx = 3380.0f;                   /* B */
+    const float Ka = 273.15f;
 
-    // return kBspData.motor_temp_val;
-    return 48.0f;
+    float Rt;
+    float temp;
+    Rt = 3.3f * 4700.0f / (kBspData.adc5_raw_buffer[TEMP_MOTOR_RANK2_INDEX] * 3.3f / 4096.0f) - 4700.0f;
+    /* like this R=5000, T2=273.15+25,B=3470, RT=5000*EXP(3470*(1/T1-1/(273.15+25)) */
+    temp = Rt / Rp;
+    temp = log(temp);       /* ln(Rt/Rp) */
+    temp /= Bx;             /* ln(Rt/Rp)/B */
+    temp += (1.0f / T2);
+    temp = 1.0f / (temp);
+    temp -= Ka;
+    kBspData.motor_temp_val = temp;
+
+    return kBspData.motor_temp_val;
 #endif
 }
 /**
@@ -327,19 +331,18 @@ float bsp_get_mos_temperature(void)
  */
 float bsp_get_mcu_temperature(void)
 {
-    // static uint8_t mcu_temp_index = 0;
+    static uint8_t mcu_temp_index = 0;
 
-    // mcu_temp_index++;
-    // if (mcu_temp_index >= 3)
-    // {
-    //     mcu_temp_index = 0;
-    // }
-    // kBspData.mcu_temp[mcu_temp_index] = __LL_ADC_CALC_TEMPERATURE(ADC_REFERENCE_MV,
-    //                                                               kBspData.adc3_raw_buffer[TEMP_MCU_RANK1_INDEX],
-    //                                                               LL_ADC_RESOLUTION_12B);
+    mcu_temp_index++;
+    if (mcu_temp_index >= 3)
+    {
+        mcu_temp_index = 0;
+    }
+    kBspData.mcu_temp[mcu_temp_index] = __LL_ADC_CALC_TEMPERATURE(ADC_REFERENCE_MV,
+                                                                  kBspData.adc5_raw_buffer[TEMP_MCU_RANK1_INDEX],
+                                                                  LL_ADC_RESOLUTION_12B);
 
-    // return kBspData.mcu_temp[mcu_temp_index];
-    return 25.0f;
+    return kBspData.mcu_temp[mcu_temp_index];
 }
 
 #pragma endregion
