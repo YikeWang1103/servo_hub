@@ -26,11 +26,11 @@ extern "C"
 
 #define UVW_CURRENT_MID_VAL             (ADC_RESOLTION * 1.25f / ADC_REFERENCE_V) // 电流校准理论值（0A对应分辨率值）
 #define UVW_CURRENT_ERROR_RANGE         (0.1f)      // 电流校准误差范围(10%)
-#define UVW_CURRENT_DIRECTION           (1.0f)      // 电流采样方向 1：正向  -1：反向
+#define UVW_CURRENT_DIRECTION           (-1.0f)     // 电流采样方向 1：正向  -1：反向
 
 
 #define CURRENT_SAMP_NOISE_A            (0.05f)     // 电流采样噪声绝对值
-#define VOLTAGE_COMPENSATION_V          (0.00f)     // 死区电压补偿值
+#define VOLTAGE_COMPENSATION_V          (0.17f)     // 死区电压补偿值
 #define DRIVER_RATED_CURRENT_A          (14.14f)    // 驱动器额定电流 iq峰值电流
 #define DRIVER_PEAK_CURRENT_A           (40.0F)     // 驱动器峰值电流 iq峰值电流
 #define DRIVER_OVERCURRENT_LIMIT_A      (41.0F)     // 驱动器过电流保护阈值
