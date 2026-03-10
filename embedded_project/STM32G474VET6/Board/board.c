@@ -80,8 +80,8 @@ void BspInit(void)
     // 启动 1ms 任务
     HAL_TIM_Base_Start_IT(&NRT_TASK_TIM_HANDLE);
 
-//     // 位置环软中断初始化
-//     PositionLoopInit();
+    // 位置环软中断初始化
+    PositionLoopInit();
 
     // 启动ADC注入中断
     HAL_ADCEx_InjectedStart_IT(&UVW_CURRENT_U_HANDLE);
@@ -117,15 +117,15 @@ void BspInit(void)
 // 位置环软件中断初始化函数
 static void PositionLoopInit(void)
 {
-    // EXTI_HandleTypeDef position_loop_exit;
-    // EXTI_ConfigTypeDef position_loop_exit_config;
-    // position_loop_exit_config.GPIOSel = EXTI_GPIOB;
-    // position_loop_exit_config.Line = POSITION_EXTI_LINE_X;
-    // position_loop_exit_config.Mode = EXTI_MODE_INTERRUPT;
-    // position_loop_exit_config.Trigger = EXTI_TRIGGER_RISING;
-    // HAL_EXTI_SetConfigLine(&position_loop_exit, &position_loop_exit_config);
-    // HAL_NVIC_SetPriority(POSITION_EXTIX_IRQN, 2, 0);
-    // HAL_NVIC_EnableIRQ(POSITION_EXTIX_IRQN);
+    EXTI_HandleTypeDef position_loop_exit;
+    EXTI_ConfigTypeDef position_loop_exit_config;
+    position_loop_exit_config.GPIOSel = EXTI_GPIOB;
+    position_loop_exit_config.Line = POSITION_EXTI_LINE_X;
+    position_loop_exit_config.Mode = EXTI_MODE_INTERRUPT;
+    position_loop_exit_config.Trigger = EXTI_TRIGGER_RISING;
+    HAL_EXTI_SetConfigLine(&position_loop_exit, &position_loop_exit_config);
+    HAL_NVIC_SetPriority(POSITION_EXTIX_IRQN, 2, 0);
+    HAL_NVIC_EnableIRQ(POSITION_EXTIX_IRQN);
 }
 // 定义位置环软件中断句柄
 EXTI_HandleTypeDef kExtiHandle =
@@ -137,62 +137,62 @@ EXTI_HandleTypeDef kExtiHandle =
 // 电流环中断任务 典型频率  20KHZ
 void CURRENT_LOOP_IRQ_TASK(ADC_HandleTypeDef *hadc)
 {
-//     static volatile uint8_t position_frq_div = 0;
+    static volatile uint8_t position_frq_div = 0;
 
-//     if (hadc->Instance == UVW_CURRENT_U_HANDLE.Instance)
-//     {
-//         bsp_set_timer_record_stop(SYS_TIMER_RECORD_CURRENT_LOOP_CYCLE_INDEX); // 测量电流环周期
-//         bsp_set_timer_record_start(SYS_TIMER_RECORD_CURRENT_LOOP_CYCLE_INDEX);
+    if (hadc->Instance == UVW_CURRENT_U_HANDLE.Instance)
+    {
+        bsp_set_timer_record_stop(SYS_TIMER_RECORD_CURRENT_LOOP_CYCLE_INDEX); // 测量电流环周期
+        bsp_set_timer_record_start(SYS_TIMER_RECORD_CURRENT_LOOP_CYCLE_INDEX);
 
-//         bsp_set_timer_record_start(SYS_TIMER_RECORD_CURRENT_LOOP_TIME_INDEX); // 测量电流环运行时间
-//         // 硬件自检完毕且电流校准通过，运行电流环
-//         if (sys_get_hardware_self_test_status() == true &&
-//             sys_get_current_calibration_status() == CURRENT_CALIBRATION_STATUS_OK)
-//         {
-//             CurrentLoopCtrl();
-//         }
-// #ifdef VIRTUAL_MOTOR_MODEL
-//         SimPlantStep();
-// #endif
-//         bsp_set_timer_record_stop(SYS_TIMER_RECORD_CURRENT_LOOP_TIME_INDEX);
+        bsp_set_timer_record_start(SYS_TIMER_RECORD_CURRENT_LOOP_TIME_INDEX); // 测量电流环运行时间
+        // 硬件自检完毕且电流校准通过，运行电流环
+        if (sys_get_hardware_self_test_status() == true &&
+            sys_get_current_calibration_status() == CURRENT_CALIBRATION_STATUS_OK)
+        {
+            CurrentLoopCtrl();
+        }
+#ifdef VIRTUAL_MOTOR_MODEL
+        SimPlantStep();
+#endif
+        bsp_set_timer_record_stop(SYS_TIMER_RECORD_CURRENT_LOOP_TIME_INDEX);
 
-//         if (position_frq_div == 0) // 运行位置环  10KHZ
-//         {
-//             HAL_EXTI_GenerateSWI(&kExtiHandle); // 触发位置环软件中断
-//             position_frq_div = 1;               // 1:10KHZ 位置环   3:5KHZ 位置环
-//         }
-//         else
-//         {
-//             position_frq_div--;
-//         }
-//     }
+        if (position_frq_div == 0) // 运行位置环  10KHZ
+        {
+            HAL_EXTI_GenerateSWI(&kExtiHandle); // 触发位置环软件中断
+            position_frq_div = 1;               // 1:10KHZ 位置环   3:5KHZ 位置环
+        }
+        else
+        {
+            position_frq_div--;
+        }
+    }
 }
 
 // 位置环中断任务 典型频率  10KHZ
 void POSITION_LOOP_IRQ_TASK(void)
 {
-//     HAL_EXTI_ClearPending(&kExtiHandle, 0);
+    HAL_EXTI_ClearPending(&kExtiHandle, 0);
 
-//     bsp_set_timer_record_stop(SYS_TIMER_RECORD_POSITION_LOOP_CYCLE_INDEX); // 测量位置环周期
-//     bsp_set_timer_record_start(SYS_TIMER_RECORD_POSITION_LOOP_CYCLE_INDEX);
+    bsp_set_timer_record_stop(SYS_TIMER_RECORD_POSITION_LOOP_CYCLE_INDEX); // 测量位置环周期
+    bsp_set_timer_record_start(SYS_TIMER_RECORD_POSITION_LOOP_CYCLE_INDEX);
 
-//     bsp_set_timer_record_start(SYS_TIMER_RECORD_POSITION_LOOP_TIME_INDEX); // 测量位置环运行时间
-// #ifndef VIRTUAL_MOTOR_MODEL
-//     if (sys_get_hardware_self_test_status() == false)
-//     {
-//         EncoderDataInit();
-//         HardwareSelfTestRun();
-//     }
+    bsp_set_timer_record_start(SYS_TIMER_RECORD_POSITION_LOOP_TIME_INDEX); // 测量位置环运行时间
+#ifndef VIRTUAL_MOTOR_MODEL
+    if (sys_get_hardware_self_test_status() == false)
+    {
+        EncoderDataInit();
+        HardwareSelfTestRun();
+    }
 
-//     // 编码器数据读取及处理
-//     EncoderDataRead();
-//     EncoderDataProcess();
+    // 编码器数据读取及处理
+    EncoderDataRead();
+    EncoderDataProcess();
 
-//     bsp_pwm_ready_state_updata(); // 更新PWM输出准备状态
-// #endif
+    bsp_pwm_ready_state_updata(); // 更新PWM输出准备状态
+#endif
 
-//     PosSpeedLoopCtrl();
-//     bsp_set_timer_record_stop(SYS_TIMER_RECORD_POSITION_LOOP_TIME_INDEX);
+    PosSpeedLoopCtrl();
+    bsp_set_timer_record_stop(SYS_TIMER_RECORD_POSITION_LOOP_TIME_INDEX);
 }
 
 void ECAT_EXTI_IRQ_TASK(uint16_t GPIO_Pin)

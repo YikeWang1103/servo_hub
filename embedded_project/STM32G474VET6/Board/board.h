@@ -108,9 +108,9 @@ typedef struct
 
 #define ECAT_LAN9252_QSPI_HANDLE    (hqspi)
 
-#define ENCODER1_SPI_HANDLE         (hspi1)
-#define ENCODER2_SPI_HANDLE         (hspi2)
-#define AF_SPI_HANDLE               (hspi3)
+#define ENCODER1_SPI_HANDLE         (hspi3)
+#define ENCODER2_SPI_HANDLE         (hspi4)
+#define AF_SPI_HANDLE               (hspi1)
 #define DRV_SPI_HANDLE              (AF_SPI_HANDLE)
 #define DRV_SPI_CS_ENABLE()         (HAL_GPIO_WritePin(DRV_AF_SPI_NSS_GPIO_Port, DRV_AF_SPI_NSS_Pin, GPIO_PIN_RESET))
 #define DRV_SPI_CS_DISABLE()        (HAL_GPIO_WritePin(DRV_AF_SPI_NSS_GPIO_Port, DRV_AF_SPI_NSS_Pin, GPIO_PIN_SET))
@@ -118,9 +118,9 @@ typedef struct
 #define FLASH_SPI_CS_ENABLE()       (HAL_GPIO_WritePin(FLASH_AF_SPI_NSS_GPIO_Port, FLASH_AF_SPI_NSS_Pin, GPIO_PIN_RESET))
 #define FLASH_SPI_CS_DISABLE()      (HAL_GPIO_WritePin(FLASH_AF_SPI_NSS_GPIO_Port, FLASH_AF_SPI_NSS_Pin, GPIO_PIN_SET))
 
-#define ENCODER_DUAL_UART_HANDLE    (huart4)
-#define ENCODER1_UART_HANDLE        (huart4)
-#define ENCODER2_UART_HANDLE        (huart8)
+#define ENCODER_DUAL_UART_HANDLE    (huart3)
+#define ENCODER1_UART_HANDLE        (huart3)
+#define ENCODER2_UART_HANDLE        (huart3)
 
 #define HOST_UART_HANDLE            (huart1)
 #define HOST_UART_IRQ_TASK          USART1_IRQHandler

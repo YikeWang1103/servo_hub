@@ -367,10 +367,9 @@ void bsp_set_encoder_config(ENCODER_ID const enc_id, uint16_t const type, uint8_
 #ifdef VIRTUAL_MOTOR_MODEL
     return;
 #else
-    // set_encoder_options(enc_id, options);
-    // set_encoder_a_resolution(enc_id, a_single_res, a_single_less_factor, a_multi_res);
-    // //set_encoder_b_resolution(enc_id, b_single_res, b_single_less_factor, b_multi_res);
-    return;
+    set_encoder_options(enc_id, options);
+    set_encoder_a_resolution(enc_id, a_single_res, a_single_less_factor, a_multi_res);
+    //set_encoder_b_resolution(enc_id, b_single_res, b_single_less_factor, b_multi_res);
 #endif
 }
 /**
@@ -384,8 +383,7 @@ bool bsp_get_encoder_state(ENCODER_ID const enc_id)
 #ifdef VIRTUAL_MOTOR_MODEL
     return true;
 #else
-    // return get_encoder_status(enc_id);
-    return true;
+    return get_encoder_status(enc_id);
 #endif
 }
 /**
@@ -398,8 +396,7 @@ uint32_t bsp_get_encoder_cnt(ENCODER_ID const enc_id)
 #ifdef VIRTUAL_MOTOR_MODEL
     return kAxis.sim_plant_output.enc_counts_P;
 #else
-    //return get_encoder_cnt(enc_id);
-    return kAxis.sim_plant_output.enc_counts_P;
+    return get_encoder_cnt(enc_id);
 #endif
 }
 /**
@@ -412,8 +409,7 @@ int64_t bsp_get_encoder_turns(ENCODER_ID const enc_id)
 #ifdef VIRTUAL_MOTOR_MODEL
     return 0;
 #else
-    //return get_encoder_turns(enc_id);
-    return 0;
+    return get_encoder_turns(enc_id);
 #endif
 }
 
@@ -427,8 +423,7 @@ uint8_t bsp_get_encoder_type(ENCODER_ID enc_id)
 #ifdef VIRTUAL_MOTOR_MODEL
     return ENCODER_TYPE_INC_AB_ABZ;
 #else
-    //return get_encoder_type(enc_id);
-    return ENCODER_TYPE_INC_AB_ABZ;
+    return get_encoder_type(enc_id);
 #endif
 }
 
@@ -615,7 +610,7 @@ void bsp_set_digital_output_state(DIGITAL_OUTPUTS_IO const io, bool state)
  */
 void bsp_sys_blocking_delay_us(uint32_t us)
 {
-    //sys_blocking_delay_us(us);
+    sys_blocking_delay_us(us);
 }
 /**
  * @brief 系统阻塞ms延时
@@ -625,7 +620,7 @@ void bsp_sys_blocking_delay_us(uint32_t us)
  */
 void bsp_sys_blocking_delay_ms(uint32_t ms)
 {
-    //sys_blocking_delay_ms(ms);
+    sys_blocking_delay_ms(ms);
 }
 /**
  * @brief 系统耗时记录开始
@@ -635,7 +630,7 @@ void bsp_sys_blocking_delay_ms(uint32_t ms)
  */
 void bsp_set_timer_record_start(SYS_TIMER_RECORD_INDEX index)
 {
-    //set_timer_record_start(index);
+    set_timer_record_start(index);
 }
 /**
  * @brief 系统耗时记录结束
@@ -645,7 +640,7 @@ void bsp_set_timer_record_start(SYS_TIMER_RECORD_INDEX index)
  */
 void bsp_set_timer_record_stop(SYS_TIMER_RECORD_INDEX index)
 {
-    //set_timer_record_stop(index);
+    set_timer_record_stop(index);
 }
 /**
  * @brief 获取系统代码区块执行耗时
@@ -655,8 +650,7 @@ void bsp_set_timer_record_stop(SYS_TIMER_RECORD_INDEX index)
  */
 float bsp_get_timer_duration_records_us(SYS_TIMER_RECORD_INDEX index)
 {
-    //return get_timer_duration_records_us(index);
-    return 0;
+    return get_timer_duration_records_us(index);
 }
 /**
  * @brief 设置运行LED状态
