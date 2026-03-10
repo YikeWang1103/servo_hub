@@ -77,6 +77,9 @@ void BspInit(void)
     HAL_ADC_Start_DMA(&TEMP_MCU_HANDLE, (uint32_t *)kBspData.adc5_raw_buffer, ADC5_REGULAR_RANK_NUMBER);
     HAL_Delay(5);
 
+    // 设置H桥电路驱动输出使能（ATK专用）
+    DRV_GATE_ENABLE();
+
     // 启动 1ms 任务
     HAL_TIM_Base_Start_IT(&NRT_TASK_TIM_HANDLE);
 
@@ -244,13 +247,13 @@ void NRT_CAN_ECAT_IRQ_TASK(TIM_HandleTypeDef *htim)
  */
 void PWM_TIM_BREAK_IRQ_HANDLE(TIM_HandleTypeDef *htim)
 {
-    // if (htim->Instance == PWM_TIM_HANDLE.Instance)
-    // {
-    //     __HAL_TIM_DISABLE_IT(htim, TIM_IT_BREAK);
+    if (htim->Instance == PWM_TIM_HANDLE.Instance)
+    {
+        __HAL_TIM_DISABLE_IT(htim, TIM_IT_BREAK);
 
-    //     bsp_set_pwm_state(PWM_DISABLE);
-    //     sys_set_bsp_error_state(ERROR_NFAULT, ERROR_SET);
-    // }
+        bsp_set_pwm_state(PWM_DISABLE);
+        sys_set_bsp_error_state(ERROR_NFAULT, ERROR_SET);
+    }
 }
 
 /**

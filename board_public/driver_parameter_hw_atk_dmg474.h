@@ -21,7 +21,7 @@ extern "C"
                                         (CURRENT_SAMP_OPAMP_VOLTAGE_GAIN * DC_BUS_CURRENT_SAMP_RES)) //母线电流采样ADC转化系数
 #define DC_BUS_ADC_VOLTAGE_K            (ADC_REFERENCE_V / ADC_RESOLTION * \
                                         ((12.0f + 12.0f + 1.0f) * 1.0f)) //母线电压采样ADC转换系数
-#define DC_BUS_ADC_VOLTAGE_BIAS         (-4.09f)    // 母线电压校准理论值(基于48V)
+#define DC_BUS_ADC_VOLTAGE_BIAS         (0.0f)      // 母线电压校准理论值(基于48V)
 #define DC_BUS_ADC_CURRENT_BIAS         (0.100f)    // 母线电流校准理论值
 
 #define UVW_CURRENT_MID_VAL             (ADC_RESOLTION * 1.25f / ADC_REFERENCE_V) // 电流校准理论值（0A对应分辨率值）

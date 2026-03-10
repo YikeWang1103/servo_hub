@@ -162,8 +162,7 @@ bool bsp_get_pwm_state(void)
 #ifdef VIRTUAL_MOTOR_MODEL
     return true;
 #else
-    // return kBspData.pwm_ready_state;
-    return true;
+    return kBspData.pwm_ready_state;
 #endif
 }
 /**

@@ -139,8 +139,8 @@ typedef struct
 #define POSITION_EXTIX_IRQN         EXTI0_IRQn         //位置环GPIO软件中断号
 #define POSITION_EXTI_LINE_X        EXTI_LINE_0        //位置环GPIO软件中断线
 
-#define DRV_GATE_ENABLE()           (HAL_GPIO_WritePin(DRV_EN_GATE_GPIO_Port, DRV_EN_GATE_Pin, GPIO_PIN_SET))
-#define DRV_GATE_DISABLE()          (HAL_GPIO_WritePin(DRV_EN_GATE_GPIO_Port, DRV_EN_GATE_Pin, GPIO_PIN_RESET))
+#define DRV_GATE_ENABLE()           (HAL_GPIO_WritePin(CTRL_SD_GPIO_Port, CTRL_SD_Pin, GPIO_PIN_SET))
+#define DRV_GATE_DISABLE()          (HAL_GPIO_WritePin(CTRL_SD_GPIO_Port, CTRL_SD_Pin, GPIO_PIN_RESET))
 
 #define ECAT_IRQ_EXTI_LINE          (ECAT_IRQ_Pin)
 #define ECAT_IRQ_ECTI_IRQN          (ECAT_IRQ_EXTI_IRQn)
