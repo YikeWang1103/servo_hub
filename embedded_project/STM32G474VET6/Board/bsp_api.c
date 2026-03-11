@@ -507,8 +507,7 @@ uint32_t bsp_get_can_mg_counts(void)
  */
 FLASHDB_STATUS bsp_flashdb_init(void)
 {
-    //return (FLASHDB_STATUS)flashdb_init();
-    return FLASHDB_NO_ERR;
+    return (FLASHDB_STATUS)flashdb_init();
 }
 /**
  * @brief FlashDB数据库读取
@@ -518,8 +517,7 @@ FLASHDB_STATUS bsp_flashdb_init(void)
  */
 FLASHDB_STATUS bsp_flashdb_read(FLASHDB_KEY_INDEX const index)
 {
-    //return (FLASHDB_STATUS)flashdb_read(index);
-    return FLASHDB_NO_ERR;
+    return (FLASHDB_STATUS)flashdb_read(index);
 }
 /**
  * @brief FlashDB数据库写入
@@ -529,8 +527,7 @@ FLASHDB_STATUS bsp_flashdb_read(FLASHDB_KEY_INDEX const index)
  */
 FLASHDB_STATUS bsp_flashdb_write(FLASHDB_KEY_INDEX const index)
 {
-    //return (FLASHDB_STATUS)flashdb_write(index);
-    return FLASHDB_NO_ERR;
+    return (FLASHDB_STATUS)flashdb_write(index);
 }
 /**
  * @brief FlashDB数据库键值注册
@@ -543,8 +540,7 @@ FLASHDB_STATUS bsp_flashdb_write(FLASHDB_KEY_INDEX const index)
  */
 FLASHDB_STATUS bsp_flashdb_key_register(FLASHDB_KEY_INDEX index, char *key, void *value, size_t value_len)
 {
-    //return (FLASHDB_STATUS)flashdb_key_register(index, key, value, value_len);
-    return FLASHDB_NO_ERR;
+    return (FLASHDB_STATUS)flashdb_key_register(index, key, value, value_len);
 }
 /**
  * @brief FlashDB数据库键值删除
@@ -554,8 +550,7 @@ FLASHDB_STATUS bsp_flashdb_key_register(FLASHDB_KEY_INDEX index, char *key, void
  */
 FLASHDB_STATUS bsp_flashdb_key_delete(FLASHDB_KEY_INDEX const index)
 {
-    //return (FLASHDB_STATUS)flashdb_key_delete(index);
-    return FLASHDB_NO_ERR;
+    return (FLASHDB_STATUS)flashdb_key_delete(index);
 }
 #pragma endregion
 

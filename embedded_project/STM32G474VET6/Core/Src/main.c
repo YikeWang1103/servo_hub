@@ -1224,7 +1224,7 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOC, CTRL_SD_Pin|USER_IO5_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(DRV_AF_SPI_NSS_GPIO_Port, DRV_AF_SPI_NSS_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(FLASH_AF_SPI_NSS_GPIO_Port, FLASH_AF_SPI_NSS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pins : USER_IO6_Pin USER_IO7_Pin LED_RED_Pin LED_GREEN_Pin */
   GPIO_InitStruct.Pin = USER_IO6_Pin|USER_IO7_Pin|LED_RED_Pin|LED_GREEN_Pin;
@@ -1252,12 +1252,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : DRV_AF_SPI_NSS_Pin */
-  GPIO_InitStruct.Pin = DRV_AF_SPI_NSS_Pin;
+  /*Configure GPIO pin : FLASH_AF_SPI_NSS_Pin */
+  GPIO_InitStruct.Pin = FLASH_AF_SPI_NSS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-  HAL_GPIO_Init(DRV_AF_SPI_NSS_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(FLASH_AF_SPI_NSS_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
   /* USER CODE END MX_GPIO_Init_2 */

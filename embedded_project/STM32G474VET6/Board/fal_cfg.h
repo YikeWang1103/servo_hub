@@ -32,7 +32,7 @@ extern struct fal_flash_dev nor_flash0;
     {FAL_PART_MAGIC_WORD,        "app",    "norflash0",  128*1024, 2048*1024, 0}, /* Application: 2048K */          \
     {FAL_PART_MAGIC_WORD, "app_backup",    "norflash0", 2176*1024, 1024*1024, 0}, /* Application Backup: 1024K */   \
     {FAL_PART_MAGIC_WORD,   "kv_param",    "norflash0", 3200*1024, 2048*1024, 0}, /* kv_param: 2048K */             \
-    /* ...  more partition norflash0 max size: 8192K */ \
+    /* ...  more partition norflash0 max size: 16384K */ \
 }
 #endif /* FAL_PART_HAS_TABLE_CFG */
 

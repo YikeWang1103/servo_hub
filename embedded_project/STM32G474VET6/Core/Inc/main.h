@@ -143,8 +143,8 @@ void Error_Handler(void);
 #define HOST_UART_TX_GPIO_Port GPIOB
 #define HOST_UART_RX_Pin GPIO_PIN_7
 #define HOST_UART_RX_GPIO_Port GPIOB
-#define DRV_AF_SPI_NSS_Pin GPIO_PIN_8
-#define DRV_AF_SPI_NSS_GPIO_Port GPIOB
+#define FLASH_AF_SPI_NSS_Pin GPIO_PIN_8
+#define FLASH_AF_SPI_NSS_GPIO_Port GPIOB
 #define USER_IIC_SDA_Pin GPIO_PIN_9
 #define USER_IIC_SDA_GPIO_Port GPIOB
 #define LED_RED_Pin GPIO_PIN_0

@@ -12,30 +12,30 @@ extern "C" {
 #define FAL_USING_NOR_FLASH_DEV_NAME    "norflash0"
 #endif
 
-/* Nor Flash GD25Q64ESIG 命令定义 */
-#define GD25Q64_CMD_WRITE_ENABLE        0x06
-#define GD25Q64_CMD_WRITE_DISABLE       0x04
-#define GD25Q64_CMD_READ_STATUS_REG1    0x05
-#define GD25Q64_CMD_READ_STATUS_REG2    0x35
-#define GD25Q64_CMD_WRITE_STATUS_REG    0x01
-#define GD25Q64_CMD_PAGE_PROGRAM        0x02
-#define GD25Q64_CMD_QUAD_PAGE_PROGRAM   0x32
-#define GD25Q64_CMD_READ_DATA           0x03
-#define GD25Q64_CMD_FAST_READ           0x0B
-#define GD25Q64_CMD_SECTOR_ERASE        0x20
-#define GD25Q64_CMD_BLOCK_ERASE_32K     0x52
-#define GD25Q64_CMD_BLOCK_ERASE_64K     0xD8
-#define GD25Q64_CMD_CHIP_ERASE          0xC7
-#define GD25Q64_CMD_POWER_DOWN          0xB9
-#define GD25Q64_CMD_RELEASE_POWER_DOWN  0xAB
-#define GD25Q64_CMD_READ_ID             0x9F
+/* Nor Flash 命令定义 */
+#define W25Q128_CMD_WRITE_ENABLE        0x06
+#define W25Q128_CMD_WRITE_DISABLE       0x04
+#define W25Q128_CMD_READ_STATUS_REG1    0x05
+#define W25Q128_CMD_READ_STATUS_REG2    0x35
+#define W25Q128_CMD_WRITE_STATUS_REG    0x01
+#define W25Q128_CMD_PAGE_PROGRAM        0x02
+#define W25Q128_CMD_QUAD_PAGE_PROGRAM   0x32
+#define W25Q128_CMD_READ_DATA           0x03
+#define W25Q128_CMD_FAST_READ           0x0B
+#define W25Q128_CMD_SECTOR_ERASE        0x20
+#define W25Q128_CMD_BLOCK_ERASE_32K     0x52
+#define W25Q128_CMD_BLOCK_ERASE_64K     0xD8
+#define W25Q128_CMD_CHIP_ERASE          0xC7
+#define W25Q128_CMD_POWER_DOWN          0xB9
+#define W25Q128_CMD_RELEASE_POWER_DOWN  0xAB
+#define W25Q128_CMD_READ_ID             0x9F
 
-/* Nor Flash GD25Q64ESIG 参数 */
-#define GD25Q64_PAGE_SIZE               256
-#define GD25Q64_SECTOR_SIZE             4096
-#define GD25Q64_BLOCK_32K_SIZE          (32 * 1024)
-#define GD25Q64_BLOCK_64K_SIZE          (64 * 1024)
-#define GD25Q64_TOTAL_SIZE              (8 * 1024 * 1024)
+/* Nor Flash 参数 */
+#define W25Q128_PAGE_SIZE               256
+#define W25Q128_SECTOR_SIZE             4096
+#define W25Q128_BLOCK_32K_SIZE          (32 * 1024)
+#define W25Q128_BLOCK_64K_SIZE          (64 * 1024)
+#define W25Q128_TOTAL_SIZE              (16 * 1024 * 1024)
 
 
 /* Nor Flash SPI操作函数 */

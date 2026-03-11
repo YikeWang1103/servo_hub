@@ -4,14 +4,14 @@ struct fal_flash_dev nor_flash0 =
 {
     .name       = FAL_USING_NOR_FLASH_DEV_NAME,
     .addr       = 0,
-    .len        = 8 * 1024 * 1024,
+    .len        = W25Q128_TOTAL_SIZE,
     .blk_size   = 4 * 1024,
     .ops        = {init, read, write, erase},
     .write_gran = FDB_WRITE_GRAN
 };
 
 /**
- * @brief 初始化GD25Q64ESIG Flash
+ * @brief 初始化Nor Flash
  * @return 0-成功, -1-失败
  */
 static int init(void)
@@ -20,25 +20,25 @@ static int init(void)
     uint8_t rx_buf[3] = {0}; // 存储MID(1B)+Memory Type(1B)+Capacity(1B)
 
     /* 0. 释放其他从机片选信号（确保CS引脚为高电平） */
-    DRV_SPI_CS_DISABLE();
+    // DRV_SPI_CS_DISABLE();
 
-    /* 1. 释放深度掉电模式（规格书7.29） */
+    /* 1. 释放深度掉电模式 */
     FLASH_SPI_CS_ENABLE();
-    tx_buf[0] = GD25Q64_CMD_RELEASE_POWER_DOWN; // ABH命令
+    tx_buf[0] = W25Q128_CMD_RELEASE_POWER_DOWN; // ABH命令
     HAL_SPI_Transmit(&FLASH_SPI_HANDLE, tx_buf, 1, 10);
     FLASH_SPI_CS_DISABLE();
     HAL_Delay(1); // 远大于tRES1（20μs），确保设备唤醒
 
-    /* 2. 读取设备ID（9FH命令，规格书7.20） */
+    /* 2. 读取设备ID */
     FLASH_SPI_CS_ENABLE();
-    tx_buf[0] = GD25Q64_CMD_READ_ID; // 9FH命令
-    // 发送命令后，读取3字节ID（MID+Memory Type+Capacity）
+    tx_buf[0] = W25Q128_CMD_READ_ID; // 9FH命令
+    // 发送命令后，读取3字节ID
     HAL_SPI_Transmit(&FLASH_SPI_HANDLE, tx_buf, 1, 10);
     HAL_SPI_Receive(&FLASH_SPI_HANDLE, rx_buf, 3, 10);
     FLASH_SPI_CS_DISABLE();
 
-    /* 3. 验证GD25Q128设备ID（规格书Table of ID Definitions） */
-    if (rx_buf[0] != 0xC8 || rx_buf[1] != 0x40 || rx_buf[2] != 0x17) {
+    /* 3. 验证设备ID */
+    if (rx_buf[0] != 0xEF || rx_buf[1] != 0x40 || rx_buf[2] != 0x18) {
         return -1; // 设备ID不匹配
     }
 
@@ -46,7 +46,7 @@ static int init(void)
 }
 
 /**
- * @brief 高速读取Flash数据（用Fast Read命令0BH，支持最高133MHz）
+ * @brief 高速读取Flash数据
  * @param offset 偏移地址
  * @param buf 数据缓冲区
  * @param size 读取大小
@@ -57,7 +57,7 @@ static int read(long offset, uint8_t *buf, size_t size)
     uint8_t tx_buf[5] = {0};
 
     // 参数合法性检查
-    if (offset < 0 || offset + size > GD25Q64_TOTAL_SIZE || buf == NULL)
+    if (offset < 0 || offset + size > W25Q128_TOTAL_SIZE || buf == NULL)
     {
         return -1;
     }
@@ -71,7 +71,7 @@ static int read(long offset, uint8_t *buf, size_t size)
     FLASH_SPI_CS_ENABLE();
 
     // 发送Fast Read命令（0BH）+ 24位地址 + 1个dummy字节（规格书7.7）
-    tx_buf[0] = GD25Q64_CMD_FAST_READ; // 复用原宏，实际为GD25Q128的FAST READ命令（0BH）
+    tx_buf[0] = W25Q128_CMD_FAST_READ; // 复用原宏，实际为FAST READ命令（0BH）
     tx_buf[1] = (offset >> 16) & 0xFF; // 地址高位
     tx_buf[2] = (offset >> 8) & 0xFF;  // 地址中位
     tx_buf[3] = offset & 0xFF;         // 地址低位
@@ -108,13 +108,13 @@ static int write(long offset, const uint8_t *buf, size_t size)
     size_t page_remaining;
     size_t write_size;
 
-    if (offset < 0 || offset + size > GD25Q64_TOTAL_SIZE || buf == NULL) {
+    if (offset < 0 || offset + size > W25Q128_TOTAL_SIZE || buf == NULL) {
         return -1;
     }
 
     while (size > 0) {
         /* 计算当前页剩余空间 */
-        page_remaining = GD25Q64_PAGE_SIZE - (offset % GD25Q64_PAGE_SIZE);
+        page_remaining = W25Q128_PAGE_SIZE - (offset % W25Q128_PAGE_SIZE);
         write_size = (size < page_remaining) ? size : page_remaining;
 
         /* 写使能 */
@@ -131,7 +131,7 @@ static int write(long offset, const uint8_t *buf, size_t size)
 
         /* 发送页编程命令和地址 */
         uint8_t tx_cmd[4] = {
-            GD25Q64_CMD_PAGE_PROGRAM,
+            W25Q128_CMD_PAGE_PROGRAM,
             (offset >> 16) & 0xFF,
             (offset >> 8) & 0xFF,
             offset & 0xFF
@@ -166,17 +166,17 @@ static int write(long offset, const uint8_t *buf, size_t size)
  */
 static int erase(long offset, size_t size)
 {
-    if (offset < 0 || offset + size > GD25Q64_TOTAL_SIZE) {
+    if (offset < 0 || offset + size > W25Q128_TOTAL_SIZE) {
         return -1;
     }
 
     /* 对齐到扇区边界 */
-    long sector_start = offset & ~(GD25Q64_SECTOR_SIZE - 1);
-    long sector_end = (offset + size + GD25Q64_SECTOR_SIZE - 1) & ~(GD25Q64_SECTOR_SIZE - 1);
+    long sector_start = offset & ~(W25Q128_SECTOR_SIZE - 1);
+    long sector_end = (offset + size + W25Q128_SECTOR_SIZE - 1) & ~(W25Q128_SECTOR_SIZE - 1);
     size_t erase_size = sector_end - sector_start;
 
     /* 检查是否需要整片擦除 */
-    if (erase_size == GD25Q64_TOTAL_SIZE) {
+    if (erase_size == W25Q128_TOTAL_SIZE) {
         return chip_erase();
     }
 
@@ -196,7 +196,7 @@ static int erase(long offset, size_t size)
 
         /* 发送扇区擦除命令和地址 */
         uint8_t tx_cmd[4] = {
-            GD25Q64_CMD_SECTOR_ERASE,
+            W25Q128_CMD_SECTOR_ERASE,
             (sector_start >> 16) & 0xFF,
             (sector_start >> 8) & 0xFF,
             sector_start & 0xFF
@@ -211,8 +211,8 @@ static int erase(long offset, size_t size)
             return -1;
         }
 
-        sector_start += GD25Q64_SECTOR_SIZE;
-        erase_size -= GD25Q64_SECTOR_SIZE;
+        sector_start += W25Q128_SECTOR_SIZE;
+        erase_size -= W25Q128_SECTOR_SIZE;
     }
 
     return 0;
@@ -287,7 +287,7 @@ static int write_enable(void)
     while (retry--)
     {
         FLASH_SPI_CS_ENABLE();
-        spi_transfer(GD25Q64_CMD_WRITE_ENABLE); // 06H命令
+        spi_transfer(W25Q128_CMD_WRITE_ENABLE); // 06H命令
         FLASH_SPI_CS_DISABLE();
 
         // 读取状态寄存器，检查WEL位（S1位）是否置1（规格书6.1）
@@ -313,7 +313,7 @@ static uint8_t read_status_register(void)
     uint8_t status;
 
     FLASH_SPI_CS_ENABLE();
-    spi_transfer(GD25Q64_CMD_READ_STATUS_REG1);
+    spi_transfer(W25Q128_CMD_READ_STATUS_REG1);
     status = spi_transfer(0xFF);
     FLASH_SPI_CS_DISABLE();
 
@@ -337,7 +337,7 @@ static int chip_erase(void)
     }
 
     FLASH_SPI_CS_ENABLE();
-    spi_transfer(GD25Q64_CMD_CHIP_ERASE);
+    spi_transfer(W25Q128_CMD_CHIP_ERASE);
     FLASH_SPI_CS_DISABLE();
 
     /* 等待擦除完成 */
