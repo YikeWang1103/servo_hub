@@ -16,7 +16,7 @@ extern "C"
 // 版本定义
 #define MAJOR_VERSION           (0x03)              // 主版本号
 #ifndef MINOR_VERSION           // 若工程编译选项或其他位置未定义次版本号，在此定义
-#define MINOR_VERSION           (V_CAN_CIA402)      // 次版本号
+#define MINOR_VERSION           (V_CANOPEN_CIA402)  // 次版本号
 #endif // MINOR_VERSION
 #define REVISION_VERSION        (0x00)              // 修订号
 #define BUILD_VERSION           (0x00)              // 构建号

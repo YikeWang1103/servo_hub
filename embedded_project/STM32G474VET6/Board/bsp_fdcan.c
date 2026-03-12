@@ -34,7 +34,6 @@ HAL_StatusTypeDef bsp_fdcan_init(void)
     bsp_fdcan.handle->Init.AutoRetransmission = ENABLE;                 // 启用自动重传
     bsp_fdcan.handle->Init.TransmitPause = ENABLE;                      // 启用发送暂停
     bsp_fdcan.handle->Init.ProtocolException = DISABLE;                 // 禁用协议异常处理
-    bsp_fdcan.handle->Init.MessageRAMOffset = 0;                        // 消息RAM偏移量为0
     bsp_fdcan.handle->Init.StdFiltersNbr = 1;                           // 标准滤波器数量
     bsp_fdcan.handle->Init.ExtFiltersNbr = 3;                           // 扩展滤波器数量
     bsp_fdcan.handle->Init.TxFifoQueueMode = FDCAN_TX_FIFO_OPERATION;   // TX FIFO模式
@@ -156,51 +155,55 @@ void bsp_fdcan_set_baudrate(uint32_t baudrate)
     switch ((FDCAN_BaudrateTypeDef)baudrate)
     {
         case FDCAN_BAUDRATE_125K_BPS:
-            // 80MHz / (16 * (1 + 31 + 8)) = 80MHz / (16*40) = 125000
-            bsp_fdcan.handle->Init.NominalPrescaler = 16;
-            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 8;
-            bsp_fdcan.handle->Init.NominalTimeSeg1 = 31;
-            bsp_fdcan.handle->Init.NominalTimeSeg2 = 8;
-            bsp_fdcan.handle->Init.DataPrescaler = 16;
-            bsp_fdcan.handle->Init.DataSyncJumpWidth = 8;
-            bsp_fdcan.handle->Init.DataTimeSeg1 = 31;
-            bsp_fdcan.handle->Init.DataTimeSeg2 = 8;
+            // 仲裁域：170MHz / (170 * (1 + 6 + 1)) = 170MHz / (170 * 8) = 125000 bps，采样点87.5%
+            bsp_fdcan.handle->Init.NominalPrescaler   = 170;  // BRP
+            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 1;   // SJW
+            bsp_fdcan.handle->Init.NominalTimeSeg1   = 6;     // TSEG1
+            bsp_fdcan.handle->Init.NominalTimeSeg2   = 1;     // TSEG2
+            // 数据域：170MHz / (170 * (1 + 6 + 1)) = 170MHz / (170 * 8) = 125000 bps，采样点87.5%
+            bsp_fdcan.handle->Init.DataPrescaler      = 170;  // BRP
+            bsp_fdcan.handle->Init.DataSyncJumpWidth = 1;     // SJW
+            bsp_fdcan.handle->Init.DataTimeSeg1      = 6;     // TSEG1
+            bsp_fdcan.handle->Init.DataTimeSeg2      = 1;     // TSEG2
             break;
 
         case FDCAN_BAUDRATE_250K_BPS:
-            // 80MHz / (8 * (1 + 31 + 8)) = 80MHz / (8*40) = 250000
-            bsp_fdcan.handle->Init.NominalPrescaler = 8;
-            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 8;
-            bsp_fdcan.handle->Init.NominalTimeSeg1 = 31;
-            bsp_fdcan.handle->Init.NominalTimeSeg2 = 8;
-            bsp_fdcan.handle->Init.DataPrescaler = 8;
-            bsp_fdcan.handle->Init.DataSyncJumpWidth = 8;
-            bsp_fdcan.handle->Init.DataTimeSeg1 = 31;
-            bsp_fdcan.handle->Init.DataTimeSeg2 = 8;
+            // 仲裁域：170MHz / (85 * (1 + 6 + 1)) = 170MHz / 680 = 250000 bps，采样点87.5%
+            bsp_fdcan.handle->Init.NominalPrescaler   = 85;   // BRP
+            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 1;   // SJW
+            bsp_fdcan.handle->Init.NominalTimeSeg1   = 6;     // TSEG1
+            bsp_fdcan.handle->Init.NominalTimeSeg2   = 1;     // TSEG2
+            // 数据域：170MHz / (85 * (1 + 6 + 1)) = 170MHz / 680 = 250000 bps，采样点87.5%
+            bsp_fdcan.handle->Init.DataPrescaler      = 85;   // BRP
+            bsp_fdcan.handle->Init.DataSyncJumpWidth = 1;     // SJW
+            bsp_fdcan.handle->Init.DataTimeSeg1      = 6;     // TSEG1
+            bsp_fdcan.handle->Init.DataTimeSeg2      = 1;     // TSEG2
             break;
 
         case FDCAN_BAUDRATE_500K_BPS:
-            // 80MHz / (10 * (1 + 28 + 5)) = 80MHz / (10*34) ≈ 500000
-            bsp_fdcan.handle->Init.NominalPrescaler = 10;
-            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 5;
-            bsp_fdcan.handle->Init.NominalTimeSeg1 = 28;
-            bsp_fdcan.handle->Init.NominalTimeSeg2 = 5;
-            bsp_fdcan.handle->Init.DataPrescaler = 10;
-            bsp_fdcan.handle->Init.DataSyncJumpWidth = 5;
-            bsp_fdcan.handle->Init.DataTimeSeg1 = 28;
-            bsp_fdcan.handle->Init.DataTimeSeg2 = 5;
+            // 仲裁域：170MHz / (17 * (1 + 16 + 3)) = 170MHz / 340 = 500000 bps，采样点85%
+            bsp_fdcan.handle->Init.NominalPrescaler   = 17;   // BRP
+            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 1;   // SJW
+            bsp_fdcan.handle->Init.NominalTimeSeg1   = 16;    // TSEG1
+            bsp_fdcan.handle->Init.NominalTimeSeg2   = 3;     // TSEG2
+            // 数据域：170MHz / (17 * (1 + 16 + 3)) = 170MHz / 340 = 500000 bps，采样点85%
+            bsp_fdcan.handle->Init.DataPrescaler      = 17;   // BRP
+            bsp_fdcan.handle->Init.DataSyncJumpWidth = 1;     // SJW
+            bsp_fdcan.handle->Init.DataTimeSeg1      = 16;    // TSEG1
+            bsp_fdcan.handle->Init.DataTimeSeg2      = 3;     // TSEG2
             break;
 
         case FDCAN_BAUDRATE_1M_BPS: // 1Mbps（默认）
-            // 80MHz / (4 * (1 + 14 + 5)) = 80MHz / (4*20) = 1000000
-            bsp_fdcan.handle->Init.NominalPrescaler = 4;
-            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 2;
-            bsp_fdcan.handle->Init.NominalTimeSeg1 = 14;
-            bsp_fdcan.handle->Init.NominalTimeSeg2 = 5;
-            bsp_fdcan.handle->Init.DataPrescaler = 4;
-            bsp_fdcan.handle->Init.DataSyncJumpWidth = 2;
-            bsp_fdcan.handle->Init.DataTimeSeg1 = 14;
-            bsp_fdcan.handle->Init.DataTimeSeg2 = 5;
+            // 仲裁域：170MHz / (10 * (1 + 13 + 3)) = 170MHz / 170 = 1000000 bps，采样点82.35%，SJW=2
+            bsp_fdcan.handle->Init.NominalPrescaler   = 10;   // BRP
+            bsp_fdcan.handle->Init.NominalSyncJumpWidth = 2;   // SJW
+            bsp_fdcan.handle->Init.NominalTimeSeg1   = 13;    // TSEG1
+            bsp_fdcan.handle->Init.NominalTimeSeg2   = 3;     // TSEG2
+            // 数据域：170MHz / (10 * (1 + 13 + 3)) = 170MHz / 170 = 1000000 bps，采样点82.35%，SJW=2
+            bsp_fdcan.handle->Init.DataPrescaler      = 10;   // BRP
+            bsp_fdcan.handle->Init.DataSyncJumpWidth = 2;     // SJW
+            bsp_fdcan.handle->Init.DataTimeSeg1      = 13;    // TSEG1
+            bsp_fdcan.handle->Init.DataTimeSeg2      = 3;     // TSEG2
             break;
 
         default:
