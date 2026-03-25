@@ -53,6 +53,8 @@ void AppParamInit(void)
     kAppStatusInfo.Drive_temperature = 0.0f;         // 驱动器当前温度
     kAppStatusInfo.Motor_temperature = 0.0f;         // 电机当前温度
     kAppStatusInfo.Mcu_temperature = 0.0f;           // MCU当前温度
+    kAppStatusInfo.Digital_io_inputs_status = 0;     // 数字输入状态
+    kAppStatusInfo.Brake_state = BRAKE_STATE_ENGAGED;// 抱闸状态
 
     // 初始化运动信息
     kAppMotionInfo.Position_demand_value = 0;        // 位置指令值
@@ -75,10 +77,17 @@ void AppParamInit(void)
     kAppBaseConfig.Can_id = 0x15;                                                               // CAN ID
     kAppBaseConfig.Can_baudrate = 1000000;                                                      // CAN 波特率
     kAppBaseConfig.Quick_stop_option_code = 2;                                                  // 快速停机方式选择
-    kAppBaseConfig.Brake_engage_time = BRAKE_ENGAGE_TIME;                                       // 抱闸延迟时间
-    kAppBaseConfig.Brake_release_time = BRAKE_RELEASE_TIME;                                     // 松闸延迟时间
+    kAppBaseConfig.Brake_engage_time = BRAKE_ENGAGE_ACTION_TIME;                                // 抱闸动作时间
+    kAppBaseConfig.Brake_release_time = BRAKE_RELEASE_ACTION_TIME;                              // 松闸动作时间
     kAppBaseConfig.Dynamic_brake_speed_threshold = DYNAMIC_BRAKE_SPEED_THRESHOLD;               // 抱闸制动速度阈值
     kAppBaseConfig.Brake_release_hold_voltage = BRAKE_RELEASE_HOLD_VOLTAGE;                     // 松闸保持电压
+    kAppBaseConfig.Digital_io_outputs_phys = 0;                                                 // 数字输出物理状态
+    kAppBaseConfig.Digital_io_outputs_mask = 0;                                                 // 数字输出掩码
+    kAppBaseConfig.Brake_control_mode = BRAKE_CONTROL_MODE_IO_AUTO;                             // 抱闸控制模式
+    kAppBaseConfig.Brake_rated_voltage = BRAKE_RATED_VOLTAGE;                                   // 抱闸器额定电压
+    kAppBaseConfig.Brake_release_pwm_freq = BRAKE_RELEASE_PWM_FREQ;                             // 松闸PWM频率
+    kAppBaseConfig.Brake_engage_delay_time = BRAKE_ENGAGE_DELAY_TIME;                           // 抱闸延迟时间
+    kAppBaseConfig.Brake_release_delay_time = BRAKE_RELEASE_DELAY_TIME;                         // 松闸延迟时间
 
     // 初始化编码器配置
     kAppEncoderConfig.Load_encoder_resolution = PMSM_LOAD_ENC_LINE_ORG;                         // 负载端位置反馈分辨率
@@ -86,40 +95,18 @@ void AppParamInit(void)
     kAppEncoderConfig.Motor_encoder_options = 0;                                                // 电机端编码器选项
     kAppEncoderConfig.Motor_encoder_options |= (PMSM_MOTOR_ENC_DIR << 0);                       // 电机端编码器选项Bit0-编码器A方向
 
-    if (PMSM_LOAD_ENC_LINE_P_N == 0u && PMSM_MOTOR_ENC_LINE_P_N != 0u)                          // 负载端速度P/s转换RPM系数
-    {
-        kAppEncoderConfig.Load_pps_2_rpm = 60.0f / (float)PMSM_MOTOR_ENC_LINE_P_N;
-    }
-    else if (PMSM_LOAD_ENC_LINE_P_N != 0u)
-    {
-        kAppEncoderConfig.Load_pps_2_rpm = 60.0f / (float)PMSM_LOAD_ENC_LINE_P_N;
-    }
+    kAppEncoderConfig.Load_pps_2_rpm = (PMSM_LOAD_ENC_LINE_P_N != 0u) ?                         // 负载端速度P/s转换RPM系数
+                                       (60.0f / (float)PMSM_LOAD_ENC_LINE_P_N) :
+                                       (60.0f / (float)PMSM_MOTOR_ENC_LINE_P_N);
     kAppEncoderConfig.Load_rpm_2_pps = (float)PMSM_LOAD_ENC_LINE_P_N / 60.0f;                   // 负载端速度RPM转换P/s系数
-    if (PMSM_MOTOR_ENC_LINE_P_N == 0u && PMSM_LOAD_ENC_LINE_P_N != 0u)                          // 电机端速度P/s转换RPM系数
-    {
-        kAppEncoderConfig.Motor_pps_2_rpm = 60.0f / (float)PMSM_LOAD_ENC_LINE_P_N;
-    }
-    else if (PMSM_MOTOR_ENC_LINE_P_N != 0u)
-    {
-        kAppEncoderConfig.Motor_pps_2_rpm = 60.0f / (float)PMSM_MOTOR_ENC_LINE_P_N;
-    }
+    kAppEncoderConfig.Motor_pps_2_rpm = 60.0f / (float)PMSM_MOTOR_ENC_LINE_P_N;                 // 电机端速度P/s转换RPM系数
     kAppEncoderConfig.Motor_rpm_2_pps = (float)PMSM_MOTOR_ENC_LINE_P_N / 60.0f;                 // 电机端速度RPM转换P/s系数
-    if (PMSM_LOAD_ENC_LINE_P_N != 0u)                                                           // 负载端到电机端P转换系数
-    {
-        kAppEncoderConfig.P_load_2_motor = (float)PMSM_MOTOR_ENC_LINE_P_N / (float)PMSM_LOAD_ENC_LINE_P_N;
-    }
-    else
-    {
-        kAppEncoderConfig.P_load_2_motor = 1.0f;
-    }
-    if (PMSM_MOTOR_ENC_LINE_P_N != 0u)                                                          // 电机端到负载端P转换系数
-    {
-        kAppEncoderConfig.P_motor_2_load = (float)PMSM_LOAD_ENC_LINE_P_N / (float)PMSM_MOTOR_ENC_LINE_P_N;
-    }
-    else
-    {
-        kAppEncoderConfig.P_motor_2_load = 1.0f;
-    }
+    kAppEncoderConfig.P_load_2_motor = (PMSM_LOAD_ENC_LINE_P_N != 0u) ?                         // 负载端到电机端P转换系数
+                                       ((float)PMSM_MOTOR_ENC_LINE_P_N /
+                                       (float)PMSM_LOAD_ENC_LINE_P_N) : 1.0f;
+    kAppEncoderConfig.P_motor_2_load = (float)PMSM_LOAD_ENC_LINE_P_N /                          // 电机端到负载端P转换系数
+                                       (float)PMSM_MOTOR_ENC_LINE_P_N;
+
     kAppEncoderConfig.Load_control_resolution = PMSM_LOAD_ENC_LINE_P_N;                         // 负载端位置指令分辨率
     kAppEncoderConfig.Motor_control_resolution = PMSM_MOTOR_ENC_LINE_P_N;                       // 电机端位置指令分辨率
     kAppEncoderConfig.Load_encoder_options = 0;                                                 // 负载端编码器选项
@@ -181,6 +168,9 @@ void AppParamInit(void)
     kAppMotionParam.MIT_kd = 0.01f;                                   // MIT速度阻尼系数
     kAppMotionParam.Interp_time_value = 1;                            // 插值时间基数
     kAppMotionParam.Interp_time_index = -3;                           // 插值时间指数
+    kAppMotionParam.Homing_speed_search_for_switch = 10.0f;           // 回零搜索开关速度
+    kAppMotionParam.Homing_speed_search_for_zero = 1.0f;              // 回零搜索零点速度
+    kAppMotionParam.Homing_acceleration = 100.0f;                     // 回零加速度
 
     // 初始化限制参数
     kAppRestrictParam.Position_range_limit_Minimal_position_limit = 0x8000000000000000;     // 位置溢出最小值
@@ -192,6 +182,7 @@ void AppParamInit(void)
     kAppRestrictParam.Max_acceleration = (float)(0xFFFFFFFF) * kAppEncoderConfig.Load_pps_2_rpm;   // 应用加速度限制
     kAppRestrictParam.Max_deceleration = (float)(0xFFFFFFFF) * kAppEncoderConfig.Load_pps_2_rpm;   // 应用减速度限制
     kAppRestrictParam.Max_current = kAppMotorConfig.Motor_rated_current; // 应用电流限制相对值
+    kAppRestrictParam.Position_limit_enable = 0;        // 位置限制使能
 
     // 初始化窗口参数
     kAppWindowParam.Following_error_window = 10000;     // 位置跟随误差阈值
@@ -529,6 +520,12 @@ void app_param_update(void)
     set_app_Interp_period(kAppMotionInfo.Interp_period);
     set_app_Emergency_brake_requested(kAppMotionInfo.Emergency_brake_requested);
     set_app_Target_update_state(kAppMotionInfo.Target_update_state);
+    set_app_Homing_speed_search_for_switch(kAppMotionParam.Homing_speed_search_for_switch);
+    set_app_Homing_speed_search_for_zero(kAppMotionParam.Homing_speed_search_for_zero);
+    set_app_Homing_acceleration(kAppMotionParam.Homing_acceleration);
+    set_app_Homing_step(kAppMotionInfo.Homing_step);
+    set_app_Encoder_zero_crossing_state(kAppMotionInfo.Encoder_zero_crossing_state);
+    set_app_Homing_state(kAppMotionInfo.Homing_state);
 }
 
 void app_param_sync(void)
@@ -697,6 +694,12 @@ void app_param_sync(void)
     get_app_Interp_period();
     get_app_Emergency_brake_requested();
     get_app_Target_update_state();
+    get_app_Homing_speed_search_for_switch();
+    get_app_Homing_speed_search_for_zero();
+    get_app_Homing_acceleration();
+    get_app_Homing_step();
+    get_app_Encoder_zero_crossing_state();
+    get_app_Homing_state();
 }
 
 uint32_t set_app_Controlword(uint16_t val)
@@ -1056,9 +1059,10 @@ uint32_t set_app_Load_encoder_resolution(uint32_t val)
     /* USER CODE END set_app_Load_encoder_resolution 0 */
     kAppEncoderConfig.Load_encoder_resolution = val;
     /* USER CODE BEGIN set_app_Load_encoder_resolution 1 */
+    uint32_t factor_temp = get_app_Load_control_resolution();
+    factor_temp = (factor_temp == 0 ? 1 : (val / factor_temp));
     bsp_set_encoder_config(ENCODER_ID_LOAD, 0, get_app_Load_encoder_options(), \
-                           val, val / get_app_Load_control_resolution(), \
-                           PMSM_LOAD_ENC_MULTI_LINE_P_N, 0, 1, 0);
+                           val, factor_temp, PMSM_LOAD_ENC_MULTI_LINE_P_N, 0, 1, 0);
     /* USER CODE END set_app_Load_encoder_resolution 1 */
     return APP_PARAM_SUCCESS;
 }
@@ -1076,12 +1080,17 @@ uint32_t set_app_Motor_encoder_resolution(uint32_t val)
     {
         return APP_PARAM_WRITE_STATE_ERROR;
     }
+    if (val == 0)
+    {
+        return APP_PARAM_OUT_OF_RANGE;
+    }
     /* USER CODE END set_app_Motor_encoder_resolution 0 */
     kAppEncoderConfig.Motor_encoder_resolution = val;
     /* USER CODE BEGIN set_app_Motor_encoder_resolution 1 */
+    uint32_t factor_temp = get_app_Motor_control_resolution();
+    factor_temp = (factor_temp == 0 ? 1 : (val / factor_temp));
     bsp_set_encoder_config(ENCODER_ID_MOTOR, 0, get_app_Motor_encoder_options(), \
-                           val, val / get_app_Motor_control_resolution(), \
-                           PMSM_MOTOR_ENC_MULTI_LINE_P_N, 0, 1, 0);
+                           val, factor_temp, PMSM_MOTOR_ENC_MULTI_LINE_P_N, 0, 1, 0);
     /* USER CODE END set_app_Motor_encoder_resolution 1 */
     return APP_PARAM_SUCCESS;
 }
@@ -1136,10 +1145,10 @@ uint32_t set_app_Motor_encoder_options(uint8_t val)
     /* USER CODE END set_app_Motor_encoder_options 0 */
     kAppEncoderConfig.Motor_encoder_options = val;
     /* USER CODE BEGIN set_app_Motor_encoder_options 1 */
-    bsp_set_encoder_config(ENCODER_ID_MOTOR, 0, val, \
-                           get_app_Motor_encoder_resolution(), \
-                           get_app_Motor_encoder_resolution() / get_app_Motor_control_resolution(), \
-                           PMSM_MOTOR_ENC_MULTI_LINE_P_N, 0, 1, 0);
+    uint32_t factor_temp = get_app_Motor_control_resolution();
+    factor_temp = (factor_temp == 0 ? 1 : (get_app_Motor_encoder_resolution() / factor_temp));
+    bsp_set_encoder_config(ENCODER_ID_MOTOR, 0, val, get_app_Motor_encoder_resolution(), \
+                           factor_temp, PMSM_MOTOR_ENC_MULTI_LINE_P_N, 0, 1, 0);
     MotorCtlParamSetUpdata(axis);
     /* USER CODE END set_app_Motor_encoder_options 1 */
     return APP_PARAM_SUCCESS;
@@ -1258,6 +1267,7 @@ uint32_t set_app_Load_control_resolution(uint32_t val)
     kAppEncoderConfig.Load_control_resolution = val;
     /* USER CODE BEGIN set_app_Load_control_resolution 1 */
     // 单位转化因子计算
+    uint32_t factor_temp = 1;
     if (val > 0)
     {
         kAppEncoderConfig.Load_pps_2_rpm = 60.0f / (float)val;
@@ -1265,9 +1275,11 @@ uint32_t set_app_Load_control_resolution(uint32_t val)
 
         kAppEncoderConfig.P_load_2_motor = (float)get_app_Motor_control_resolution() / (float)val;
         kAppEncoderConfig.P_motor_2_load = (float)val / (float)get_app_Motor_control_resolution();
+
+        factor_temp = load_encoder_resolution / val;
     }
     bsp_set_encoder_config(ENCODER_ID_LOAD, 0, get_app_Load_encoder_options(), \
-                           load_encoder_resolution, load_encoder_resolution / val, \
+                           load_encoder_resolution, factor_temp, \
                            PMSM_LOAD_ENC_MULTI_LINE_P_N, 0, 1, 0);
     // 关联控制层设置
     axis->load_pos_sensor_config.enc_line_p_n = val;
@@ -1291,8 +1303,8 @@ uint32_t set_app_Motor_control_resolution(uint32_t val)
         return APP_PARAM_WRITE_STATE_ERROR;
     }
     uint32_t motor_encoder_resolution = get_app_Motor_encoder_resolution();
-    if (val > motor_encoder_resolution || \
-       (val != 0 && motor_encoder_resolution % val != 0))
+    if (val == 0 || val > motor_encoder_resolution || \
+        (motor_encoder_resolution % val != 0))
     {
         return APP_PARAM_OUT_OF_RANGE;
     }
@@ -1300,6 +1312,7 @@ uint32_t set_app_Motor_control_resolution(uint32_t val)
     kAppEncoderConfig.Motor_control_resolution = val;
     /* USER CODE BEGIN set_app_Motor_control_resolution 1 */
     // 单位转化因子计算
+    uint32_t factor_temp = 1;
     if (val > 0)
     {
         kAppEncoderConfig.Motor_pps_2_rpm = 60.0f / (float)val;
@@ -1307,9 +1320,11 @@ uint32_t set_app_Motor_control_resolution(uint32_t val)
 
         kAppEncoderConfig.P_load_2_motor = (float)val / (float)get_app_Load_control_resolution();
         kAppEncoderConfig.P_motor_2_load = (float)get_app_Load_control_resolution() / (float)val;
+
+        factor_temp = motor_encoder_resolution / val;
     }
     bsp_set_encoder_config(ENCODER_ID_MOTOR, 0, get_app_Motor_encoder_options(), \
-                           motor_encoder_resolution, motor_encoder_resolution / val, \
+                           motor_encoder_resolution, factor_temp, \
                            PMSM_MOTOR_ENC_MULTI_LINE_P_N, 0, 1, 0);
     // 关联控制层设置
     axis->pmsm_config.enc_line_p_n = val;
@@ -1337,10 +1352,10 @@ uint32_t set_app_Load_encoder_options(uint8_t val)
     /* USER CODE END set_app_Load_encoder_options 0 */
     kAppEncoderConfig.Load_encoder_options = val;
     /* USER CODE BEGIN set_app_Load_encoder_options 1 */
-    bsp_set_encoder_config(ENCODER_ID_LOAD, 0, val, \
-                           get_app_Load_encoder_resolution(), \
-                           get_app_Load_encoder_resolution() / get_app_Load_control_resolution(), \
-                           PMSM_LOAD_ENC_MULTI_LINE_P_N, 0, 1, 0);
+    uint32_t factor_temp = get_app_Load_control_resolution();
+    factor_temp = (factor_temp == 0 ? 1 : (get_app_Load_encoder_resolution() / factor_temp));
+    bsp_set_encoder_config(ENCODER_ID_LOAD, 0, val, get_app_Load_encoder_resolution(), \
+                           factor_temp, PMSM_LOAD_ENC_MULTI_LINE_P_N, 0, 1, 0);
     MotorCtlParamSetUpdata(axis);
     /* USER CODE END set_app_Load_encoder_options 1 */
     return APP_PARAM_SUCCESS;
@@ -1519,6 +1534,12 @@ uint32_t set_app_Brake_release_hold_voltage(float val)
     if (val < 0.0)
         return APP_PARAM_OUT_OF_RANGE;
     /* USER CODE BEGIN set_app_Brake_release_hold_voltage 0 */
+    if (val > kAppBaseConfig.Brake_rated_voltage)
+        return APP_PARAM_OUT_OF_RANGE;
+    if (axis->motor_ctl_sm_output.state == MOTOR_CTL_SM_MOTOR_ENABLE)
+    {
+        return APP_PARAM_WRITE_STATE_ERROR;
+    }
     /* USER CODE END set_app_Brake_release_hold_voltage 0 */
     kAppBaseConfig.Brake_release_hold_voltage = val;
     /* USER CODE BEGIN set_app_Brake_release_hold_voltage 1 */
@@ -1538,12 +1559,31 @@ uint32_t set_app_Digital_io_outputs_phys(uint32_t val)
     /* USER CODE END set_app_Digital_io_outputs_phys 0 */
     kAppBaseConfig.Digital_io_outputs_phys = val;
     /* USER CODE BEGIN set_app_Digital_io_outputs_phys 1 */
+    uint32_t do_ctrl = get_app_Digital_io_outputs_phys() & get_app_Digital_io_outputs_mask();
+
+    // 按位设置bsp层实际DO输出有效状态
+    for (DIGITAL_OUTPUTS_IO_BIT do_num = DO_IO_MIN; do_num <= DO_IO_MAX; do_num++)
+    {
+        bsp_set_digital_output_state(do_num, (do_ctrl >> do_num) & 0x1);
+    }
     /* USER CODE END set_app_Digital_io_outputs_phys 1 */
     return APP_PARAM_SUCCESS;
 }
 uint32_t get_app_Digital_io_outputs_phys(void)
 {
     /* USER CODE BEGIN get_app_Digital_io_outputs_phys */
+    // 抱闸由内部自动控制，更新DO_IO_SET_BRAKE位状态
+    APP_BRAKE_CONTROL_MODE mode = get_app_Brake_control_mode();
+    if (mode == BRAKE_CONTROL_MODE_IO_AUTO || mode == BRAKE_CONTROL_MODE_PWM_AUTO)
+    {
+        bool brake_io_phys = (APP_BRAKE_STATE)get_app_Brake_state() == BRAKE_STATE_RELEASED ? \
+                             true : false;
+        uint32_t val = kAppBaseConfig.Digital_io_outputs_phys;
+        uint32_t brake_bit_mask = (uint32_t)1 << DO_IO_SET_BRAKE;
+        // 使用brake_io_phys的值设置DO_IO_SET_BRAKE位，其他位保持不变
+        val = (val & ~brake_bit_mask) | (brake_io_phys ? brake_bit_mask : 0);
+        kAppBaseConfig.Digital_io_outputs_phys = val;
+    }
     /* USER CODE END get_app_Digital_io_outputs_phys */
     return kAppBaseConfig.Digital_io_outputs_phys;
 }
@@ -1554,12 +1594,29 @@ uint32_t set_app_Digital_io_outputs_mask(uint32_t val)
     /* USER CODE END set_app_Digital_io_outputs_mask 0 */
     kAppBaseConfig.Digital_io_outputs_mask = val;
     /* USER CODE BEGIN set_app_Digital_io_outputs_mask 1 */
+    uint32_t do_ctrl = get_app_Digital_io_outputs_phys() & get_app_Digital_io_outputs_mask();
+
+    // 按位设置bsp层实际DO输出有效状态
+    for (DIGITAL_OUTPUTS_IO_BIT do_num = DO_IO_MIN; do_num <= DO_IO_MAX; do_num++)
+    {
+        bsp_set_digital_output_state(do_num, (do_ctrl >> do_num) & 0x1);
+    }
     /* USER CODE END set_app_Digital_io_outputs_mask 1 */
     return APP_PARAM_SUCCESS;
 }
 uint32_t get_app_Digital_io_outputs_mask(void)
 {
     /* USER CODE BEGIN get_app_Digital_io_outputs_mask */
+    // 抱闸由内部自动控制，更新DO_IO_SET_BRAKE位状态
+    APP_BRAKE_CONTROL_MODE mode = get_app_Brake_control_mode();
+    if (mode == BRAKE_CONTROL_MODE_IO_AUTO || mode == BRAKE_CONTROL_MODE_PWM_AUTO)
+    {
+        uint32_t val = kAppBaseConfig.Digital_io_outputs_mask;
+        uint32_t brake_bit_mask = (uint32_t)1 << DO_IO_SET_BRAKE;
+        // 使用brake_io_mask的值设置DO_IO_SET_BRAKE位为1，其他位保持不变
+        val = val | brake_bit_mask;
+        kAppBaseConfig.Digital_io_outputs_mask = val;
+    }
     /* USER CODE END get_app_Digital_io_outputs_mask */
     return kAppBaseConfig.Digital_io_outputs_mask;
 }
@@ -1572,6 +1629,10 @@ uint32_t set_app_Brake_control_mode(uint8_t val)
         return APP_PARAM_OUT_OF_RANGE;
 
     /* USER CODE BEGIN set_app_Brake_control_mode 0 */
+    if (axis->motor_ctl_sm_output.state == MOTOR_CTL_SM_MOTOR_ENABLE)
+    {
+        return APP_PARAM_WRITE_STATE_ERROR;
+    }
     /* USER CODE END set_app_Brake_control_mode 0 */
     kAppBaseConfig.Brake_control_mode = val;
     /* USER CODE BEGIN set_app_Brake_control_mode 1 */
@@ -1590,6 +1651,10 @@ uint32_t set_app_Brake_rated_voltage(float val)
     if (val < 0.0)
         return APP_PARAM_OUT_OF_RANGE;
     /* USER CODE BEGIN set_app_Brake_rated_voltage 0 */
+    if (axis->motor_ctl_sm_output.state == MOTOR_CTL_SM_MOTOR_ENABLE)
+    {
+        return APP_PARAM_WRITE_STATE_ERROR;
+    }
     /* USER CODE END set_app_Brake_rated_voltage 0 */
     kAppBaseConfig.Brake_rated_voltage = val;
     /* USER CODE BEGIN set_app_Brake_rated_voltage 1 */
@@ -1608,6 +1673,12 @@ uint32_t set_app_Brake_release_action_voltage(float val)
     if (val < 0.0)
         return APP_PARAM_OUT_OF_RANGE;
     /* USER CODE BEGIN set_app_Brake_release_action_voltage 0 */
+    if (val > kAppBaseConfig.Brake_rated_voltage)
+        return APP_PARAM_OUT_OF_RANGE;
+    if (axis->motor_ctl_sm_output.state == MOTOR_CTL_SM_MOTOR_ENABLE)
+    {
+        return APP_PARAM_WRITE_STATE_ERROR;
+    }
     /* USER CODE END set_app_Brake_release_action_voltage 0 */
     kAppBaseConfig.Brake_release_action_voltage = val;
     /* USER CODE BEGIN set_app_Brake_release_action_voltage 1 */
@@ -1626,6 +1697,10 @@ uint32_t set_app_Brake_release_pwm_freq(uint16_t val)
     if (val < 1)
         return APP_PARAM_OUT_OF_RANGE;
     /* USER CODE BEGIN set_app_Brake_release_pwm_freq 0 */
+    if (axis->motor_ctl_sm_output.state == MOTOR_CTL_SM_MOTOR_ENABLE)
+    {
+        return APP_PARAM_WRITE_STATE_ERROR;
+    }
     /* USER CODE END set_app_Brake_release_pwm_freq 0 */
     kAppBaseConfig.Brake_release_pwm_freq = val;
     /* USER CODE BEGIN set_app_Brake_release_pwm_freq 1 */
@@ -2095,6 +2170,72 @@ int8_t get_app_Interp_time_index(void)
     return kAppMotionParam.Interp_time_index;
 }
 
+uint32_t set_app_Homing_speed_search_for_switch(float val)
+{
+    if (val < 0.0)
+        return APP_PARAM_OUT_OF_RANGE;
+    /* USER CODE BEGIN set_app_Homing_speed_search_for_switch 0 */
+    if (val > kAppRestrictParam.Max_profile_velocity)
+    {
+        return APP_PARAM_OUT_OF_RANGE;
+    }
+    /* USER CODE END set_app_Homing_speed_search_for_switch 0 */
+    kAppMotionParam.Homing_speed_search_for_switch = val;
+    /* USER CODE BEGIN set_app_Homing_speed_search_for_switch 1 */
+    /* USER CODE END set_app_Homing_speed_search_for_switch 1 */
+    return APP_PARAM_SUCCESS;
+}
+float get_app_Homing_speed_search_for_switch(void)
+{
+    /* USER CODE BEGIN get_app_Homing_speed_search_for_switch */
+    /* USER CODE END get_app_Homing_speed_search_for_switch */
+    return kAppMotionParam.Homing_speed_search_for_switch;
+}
+
+uint32_t set_app_Homing_speed_search_for_zero(float val)
+{
+    if (val < 0.0)
+        return APP_PARAM_OUT_OF_RANGE;
+    /* USER CODE BEGIN set_app_Homing_speed_search_for_zero 0 */
+    if (val > kAppRestrictParam.Max_profile_velocity)
+    {
+        return APP_PARAM_OUT_OF_RANGE;
+    }
+    /* USER CODE END set_app_Homing_speed_search_for_zero 0 */
+    kAppMotionParam.Homing_speed_search_for_zero = val;
+    /* USER CODE BEGIN set_app_Homing_speed_search_for_zero 1 */
+    /* USER CODE END set_app_Homing_speed_search_for_zero 1 */
+    return APP_PARAM_SUCCESS;
+}
+float get_app_Homing_speed_search_for_zero(void)
+{
+    /* USER CODE BEGIN get_app_Homing_speed_search_for_zero */
+    /* USER CODE END get_app_Homing_speed_search_for_zero */
+    return kAppMotionParam.Homing_speed_search_for_zero;
+}
+
+uint32_t set_app_Homing_acceleration(float val)
+{
+    if (val < 0.0)
+        return APP_PARAM_OUT_OF_RANGE;
+    /* USER CODE BEGIN set_app_Homing_acceleration 0 */
+    if (val > kAppRestrictParam.Max_acceleration)
+    {
+        return APP_PARAM_OUT_OF_RANGE;
+    }
+    /* USER CODE END set_app_Homing_acceleration 0 */
+    kAppMotionParam.Homing_acceleration = val;
+    /* USER CODE BEGIN set_app_Homing_acceleration 1 */
+    /* USER CODE END set_app_Homing_acceleration 1 */
+    return APP_PARAM_SUCCESS;
+}
+float get_app_Homing_acceleration(void)
+{
+    /* USER CODE BEGIN get_app_Homing_acceleration */
+    /* USER CODE END get_app_Homing_acceleration */
+    return kAppMotionParam.Homing_acceleration;
+}
+
 uint32_t set_app_Position_range_limit_Minimal_position_limit(int64_t val)
 {
     /* USER CODE BEGIN set_app_Position_range_limit_Minimal_position_limit 0 */
@@ -2323,12 +2464,11 @@ uint32_t set_app_Position_actual_value_inc(int64_t val)
 int64_t get_app_Position_actual_value_inc(void)
 {
     /* USER CODE BEGIN get_app_Position_actual_value_inc */
-    
     if (bsp_get_encoder_type(ENCODER_ID_LOAD) == 0x00)  //负载端无编码器，内部位置反馈都以电机端编码器为参考
     {
         if (kAppMotorConfig.Reduction_ratio_num == 1) //减速比1:1  直接以电机端编码器位置为反馈
         {
-             kAppMotionInfo.Position_actual_value_inc = axis->motor_pos_sensor_output.enc_sum_p;
+            kAppMotionInfo.Position_actual_value_inc = axis->motor_pos_sensor_output.enc_sum_p;
         }
         else  //减速比不为1:1  将电机端编码器位置经过减速比换算到负载端脉冲数
         {
@@ -2769,6 +2909,54 @@ uint8_t get_app_Target_update_state(void)
     /* USER CODE BEGIN get_app_Target_update_state */
     /* USER CODE END get_app_Target_update_state */
     return kAppMotionInfo.Target_update_state;
+}
+
+uint32_t set_app_Homing_step(int8_t val)
+{
+    /* USER CODE BEGIN set_app_Homing_step 0 */
+    /* USER CODE END set_app_Homing_step 0 */
+    kAppMotionInfo.Homing_step = val;
+    /* USER CODE BEGIN set_app_Homing_step 1 */
+    /* USER CODE END set_app_Homing_step 1 */
+    return APP_PARAM_SUCCESS;
+}
+int8_t get_app_Homing_step(void)
+{
+    /* USER CODE BEGIN get_app_Homing_step */
+    /* USER CODE END get_app_Homing_step */
+    return kAppMotionInfo.Homing_step;
+}
+
+uint32_t set_app_Encoder_zero_crossing_state(uint8_t val)
+{
+    /* USER CODE BEGIN set_app_Encoder_zero_crossing_state 0 */
+    /* USER CODE END set_app_Encoder_zero_crossing_state 0 */
+    kAppMotionInfo.Encoder_zero_crossing_state = val;
+    /* USER CODE BEGIN set_app_Encoder_zero_crossing_state 1 */
+    /* USER CODE END set_app_Encoder_zero_crossing_state 1 */
+    return APP_PARAM_SUCCESS;
+}
+uint8_t get_app_Encoder_zero_crossing_state(void)
+{
+    /* USER CODE BEGIN get_app_Encoder_zero_crossing_state */
+    /* USER CODE END get_app_Encoder_zero_crossing_state */
+    return kAppMotionInfo.Encoder_zero_crossing_state;
+}
+
+uint32_t set_app_Homing_state(int8_t val)
+{
+    /* USER CODE BEGIN set_app_Homing_state 0 */
+    /* USER CODE END set_app_Homing_state 0 */
+    kAppMotionInfo.Homing_state = val;
+    /* USER CODE BEGIN set_app_Homing_state 1 */
+    /* USER CODE END set_app_Homing_state 1 */
+    return APP_PARAM_SUCCESS;
+}
+int8_t get_app_Homing_state(void)
+{
+    /* USER CODE BEGIN get_app_Homing_state */
+    /* USER CODE END get_app_Homing_state */
+    return kAppMotionInfo.Homing_state;
 }
 
 uint32_t set_app_Following_error_window(int64_t val)

@@ -162,7 +162,37 @@ float bsp_get_mcu_temperature(void)
 {
     return 25.0f;
 }
-
+/**
+ * @brief 读取用户ADC采样值
+ * @return uint16_t 用户ADC采样值
+ */
+uint16_t bsp_get_user_adc1_val(void)
+{
+    return 0;
+}
+/**
+ * @brief 计算抱闸PWM定时器配置值
+ * @param[in] is_pwm_adjust 是否调整PWM频率, true:调整, false:不调整(作IO模式)
+ * @param[in] pwm_freq PWM频率，单位Hz
+ * @param[in] rated_voltage 抱闸器额定电压，单位V
+ * @param[in] release_action_voltage 松闸动作电压，单位V
+ * @param[in] release_hold_voltage 松闸保持电压，单位V
+ */
+void bsp_calc_brake_pwm_timer_param(bool is_pwm_adjust, float pwm_freq, float rated_voltage, \
+                                    float release_action_voltage, float release_hold_voltage)
+{
+    return;
+}
+/**
+ * @brief 设置抱闸PWM定时器配置值
+ * @param[in] psc 预分频器值
+ * @param[in] arr 自动重装载寄存器值
+ * @param[in] ccr 比较寄存器值
+ */
+void bsp_set_brake_pwm_timer_config(APP_BRAKE_STATE brake_state)
+{
+    return;
+}
 #pragma endregion
 
 #pragma region 编码器相关
@@ -225,27 +255,32 @@ int64_t bsp_get_encoder_turns(ENCODER_ID const enc_id)
 /**
  * @brief 获取编码器类型
  * @param[in] enc_id 编码器端ID： ENCODER_ID_MOTOR、ENCODER_ID_LOAD
- * @return uint8_t 编码器类型
- *  #define ENCODER_TYPE_NONE               0x00 // 无编码器
-    #define ENCODER_TYPE_INC_AB_ABZ         0x01 // 增量式通用AB/ABZ编码器，注：由于Y01硬件单接口，只可配置电机端/负载端任选一端
-    #define ENCODER_TYPE_ABS_RS485_TAMAGAWA 0x02 // 绝对式通用RS485多摩川编码器
-    #define ENCODER_TYPE_ABS_SPI_MT68XX     0x03 // 绝对式SPI MT68XX 编码器
-    #define ENCODER_TYPE_ABS_SPI_KTM59XX    0x04 // 绝对式SPI KTM59xx 编码器
-    #define ENCODER_TYPE_ABS_BISSC_SMC40S   0x05 // 绝对式SPI BISS-C SMC40S 编码器
+ * @retval type 编码器类型  eg：0x00 ENCODER_TYPE_NONE、ENCODER_TYPE_INC_AB_ABZ...
  */
 uint8_t bsp_get_encoder_type(ENCODER_ID const enc_id)
 {
     if (enc_id == ENCODER_ID_MOTOR)  //虚拟电机默认是 ABZ编码器
     {
-        return 0x01;  
+        return 0x01;
     }
     else if (enc_id == ENCODER_ID_LOAD)  //虚拟电机无负载端编码器
     {
-        return 0x00;  
+        return 0x00;
     }
     return 0x00;
 }
 
+/**
+ * @brief 获取编码器过零点状态
+ * @param[in] enc_id 编码器端ID： ENCODER_ID_MOTOR、ENCODER_ID_LOAD
+ * @retval false 编码器未过零点
+ * @retval true  编码器已过零点
+ * @note 获取后编码器过零点状态会自动被清除
+ */
+bool bsp_get_encoder_zero_crossing_state(ENCODER_ID const enc_id)
+{
+    return false;
+}
 
 #pragma endregion
 
@@ -363,7 +398,7 @@ FLASHDB_STATUS bsp_flashdb_key_delete(FLASHDB_KEY_INDEX const index)
  * @retval true  有效电平
  * @note
  */
-bool bsp_get_digital_input_state(DIGITAL_INPUTS_IO const io)
+bool bsp_get_digital_input_state(DIGITAL_INPUTS_IO_BIT const io)
 {
     return false;
 }
@@ -374,7 +409,7 @@ bool bsp_get_digital_input_state(DIGITAL_INPUTS_IO const io)
  * @return
  * @note
  */
-void bsp_set_digital_output_state(DIGITAL_OUTPUTS_IO const io, bool state)
+void bsp_set_digital_output_state(DIGITAL_OUTPUTS_IO_BIT const io, bool state)
 {
     return;
 }

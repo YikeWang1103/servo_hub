@@ -21,15 +21,18 @@ extern "C"
 #define PMSM_SPEED_MAX_RPM              (4000.0f)                       // 电机最大转速（RPM）
 #define PMSM_TORQUE_CONSTANT_MNM_A      (50.0f)                         // 电机转矩常数（mN*M/A）
 // 编码器类型通过宏定义指定
-#define ENCODER1_TYPE_OPTION            (ENCODER_TYPE_ABS_BISSC_SMC40S) // 电机端编码器类型
+#define ENCODER1_TYPE_OPTION            (ENCODER_TYPE_ABS_BISSC_SMC40S) // 电机端编码器类型 BTR≤10MBps，CPOL=Low，CPHA=1Edge
 #define ENCODER2_TYPE_OPTION            (ENCODER_TYPE_NONE)             // 负载端编码器类型
 // 电机端编码器参数
 #define PMSM_MOTOR_ENC_LINE_ORG         (524288u)                       // 电机端编码器原始分辨率（P/R）
+#if PMSM_MOTOR_ENC_LINE_ORG == 0
+#error "PMSM_MOTOR_ENC_LINE_ORG must be greater than 0"
+#endif /*PMSM_MOTOR_ENC_LINE_ORG == 0*/
 #define PMSM_MOTOR_ENC_LINE_P_N         (PMSM_MOTOR_ENC_LINE_ORG / 1u)  // 电机端编码器控制分辨率（P/R）
 #define PMSM_MOTOR_ENC_MULTI_LINE_P_N   (0u)                            // 电机端编码器多圈分辨率（P/R）
 #define PMSM_MOTOR_ENC_DIR              (0u)                            // 电机端编码器方向（0：不变，1：反向）
 // 负载端编码器参数
-#define PMSM_LOAD_ENC_LINE_ORG          (524288u)                       // 负载端编码器原始分辨率（P/R）
+#define PMSM_LOAD_ENC_LINE_ORG          (0u)                            // 负载端编码器原始分辨率（P/R）
 #define PMSM_LOAD_ENC_LINE_P_N          (PMSM_LOAD_ENC_LINE_ORG / 1u)   // 负载端编码器实际分辨率（P/R）
 #define PMSM_LOAD_ENC_MULTI_LINE_P_N    (0u)                            // 负载端编码器多圈分辨率（P/R）
 #define PMSM_LOAD_ENC_DIR               (0u)                            // 负载端编码器方向（0：不变，1：反向）
@@ -37,6 +40,9 @@ extern "C"
 #define GEAR_RATIO_NUM                  (1u)                            // 减速比分子
 #define GEAR_RATIO_DEN                  (1u)                            // 减速比分母
 #define GEAR_RATIO                      (1.0f)                          // 减速比
+// #define GEAR_BACKLASH_LOAD              (0.03f)                         // 负载端齿轮间隙，负载端间隙 单位：°  eg: 0.03°，表示齿轮间隙会产生±0.03度的误差
+// // 电机端齿轮间隙参数  单位：电机端脉冲数 = GEAR_BACKLASH_LOAD * GEAR_RATIO / 360.0f * PMSM_MOTOR_ENC_LINE_P_N
+// #define GEAR_BACKLASH_MOTOR_PULSE       (GEAR_BACKLASH_LOAD * GEAR_RATIO / 360.0f * PMSM_MOTOR_ENC_LINE_P_N)
 
 // --------------------------
 // 电机保护参数
@@ -50,10 +56,15 @@ extern "C"
 #define MOTOR_HIGH_TEMP_WARING_THRESHOLD    (120.0f)                    // 电机过温警告阈值（℃）
 #define MOTOR_LOW_TEMP_WARING_THRESHOLD     (-20.0f)                    // 电机低温警告阈值（℃）
 // 抱闸相关参数
-#define BRAKE_ENGAGE_TIME                   (0.0f)                      // 抱闸延迟时间（s）
-#define BRAKE_RELEASE_TIME                  (0.0f)                      // 松闸延迟时间（s）
-#define DYNAMIC_BRAKE_SPEED_THRESHOLD       (100.0f)                    // 抱闸制动速度阈值（RPM）
-#define BRAKE_RELEASE_HOLD_VOLTAGE          (12.0f)                     // 松闸保持电压（V）
+#define BRAKE_RATED_VOLTAGE                 (24.0f)                     // 抱闸器额定电压（V）
+#define DYNAMIC_BRAKE_SPEED_THRESHOLD       (10.0f)                     // 抱闸制动速度阈值（RPM）
+#define BRAKE_ENGAGE_DELAY_TIME             (0.0f)                      // 抱闸延迟时间（s）
+#define BRAKE_ENGAGE_ACTION_TIME            (0.0f)                      // 抱闸动作时间（s）
+#define BRAKE_RELEASE_DELAY_TIME            (0.0f)                      // 松闸延迟时间（s）
+#define BRAKE_RELEASE_ACTION_TIME           (0.0f)                      // 松闸动作时间（s）
+#define BRAKE_RELEASE_ACTION_VOLTAGE        (BRAKE_RATED_VOLTAGE * 1.0f)// 松闸动作电压（V）
+#define BRAKE_RELEASE_HOLD_VOLTAGE          (BRAKE_RATED_VOLTAGE * 0.5f)// 松闸保持电压（V）
+#define BRAKE_RELEASE_PWM_FREQ              (10000u)                    // 松闸PWM频率（Hz）
 
 // --------------------------
 // 电机控制参数
@@ -96,6 +107,27 @@ extern "C"
 #define ENC_CALI_SPEED_SW_1             (40.0f)                         // 达到40RPM打开编码器校准模式（RPM）
 #define ENC_CALI_CHECK_CNT              (6u)                            // 编码器状态查询周期（s）
 #define ENC_CALI_TIMEOUT                (600u)                          // 启动app120s后编码器校准模式超时（s）
+
+// 编码器其它附加参数定义
+// 电机端编码器参数
+// BRT38M BISS-C编码器 CF_ID宏定义
+#define BISSC_CF_ID_0                   (0x00)  // 读取单圈数据，无需命令
+
+// BRT38M BISS-C编码器 各CF_ID对应的帧长度定义（单位：BYTE(S)）
+#define BISSC_FRAME_LEN_ID_0            (4u)    // CF_ID_0：读取单圈数据
+
+// BRT38M BISS-C编码器 数据帧位宽定义（单位：BIT(S)）
+#define BISSC_FRAME_LEN_ACK_BW          (6u)    // 数据帧应答位宽
+#define BISSC_FRAME_LEN_START_BW        (1u)    // 数据帧起始位宽
+#define BISSC_FRAME_LEN_CDS_BW          (1u)    // 数据帧命令位宽
+#define BISSC_FRAME_LEN_DATA_BW         (19u)   // 数据帧数据位宽
+#define BISSC_FRAME_LEN_ERROR_BW        (1u)    // 数据帧错误位宽
+#define BISSC_FRAME_LEN_WARNING_BW      (1u)    // 数据帧警告位宽
+#define BISSC_FRAME_LEN_CRC_BW          (6u)    // 数据帧CRC校验位宽
+#define BISSC_FRAME_LEN_TOTAL_BW        (BISSC_FRAME_LEN_DATA_BW + \
+                                         BISSC_FRAME_LEN_ERROR_BW + \
+                                         BISSC_FRAME_LEN_WARNING_BW + \
+                                         BISSC_FRAME_LEN_CRC_BW) // 数据帧总位宽
 
 #ifdef __cplusplus
 }
